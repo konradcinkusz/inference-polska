@@ -91,6 +91,7 @@ text{font-family:var(--sans)}
 .card .tag{font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:999px;align-self:flex-start}
 .tag.ok{background:var(--accent-soft);color:var(--ok)}
 .tag.hy{background:#fdf1d9;color:#855400}
+.tag.no{background:var(--warn-soft);color:var(--warn)}
 .card .big{font-size:120px;font-weight:700;color:var(--accent);letter-spacing:-2px;line-height:1}
 .card h3{font-size:54px;line-height:1.15;font-weight:700;color:var(--ink)}
 .card p{font-size:41px;line-height:1.33;color:var(--text)}
@@ -426,7 +427,16 @@ const S = {
  src: f => ({cls:"panel dark", html:`
    <p class="eyebrow base">${esc(f.e)}</p><h2 class="base">${esc(f.h)}</h2>
    <ul class="srcs it" data-s="1">${f.list.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
-   <div class="col" style="gap:18px"><p class="it" data-s="2" style="font-size:34px">${esc(f.note)}</p><p class="url it" data-s="2">${URL_TXT}</p></div>`})
+   <div class="col" style="gap:18px"><p class="it" data-s="2" style="font-size:34px">${esc(f.note)}</p><p class="url it" data-s="2">${URL_TXT}</p></div>`}),
+ /* ----- film 7: Palantir ----- */
+ g1: f => ({cls:"panel dark side", html:`
+   <div class="col" style="flex:1"><p class="eyebrow base">${esc(f.e)}</p><h1 class="base" style="font-size:88px">${f.h}</h1><p class="it" data-s="3">${esc(f.p)}</p></div>
+   <svg class="sq" viewBox="0 0 640 640">
+     <rect x="40" y="90" width="560" height="460" rx="40" class="zone"/>
+     ${V(1, P(190,320,1.7,I.report)+T(190,480,"umowa","sm"))}
+     ${V(2, L("M290 320H330","ln ac")+P(450,320,1.5,I.chip)+T(450,480,"system Maven","sm"), "up")}
+     ${V(3, pill(320,600,f.pill,"g"), "up", .2)}
+   </svg>`})
 };
 
 const N = {
@@ -477,7 +487,15 @@ const N = {
     "Jak wygląda instalacja. Pobierasz jeden plik. Instalator najpierw sprawdza Twój komputer. Potem mówi wprost, jakiej jakości analizy i jakich mniej więcej czasów możesz się spodziewać. To szacunek, nie obietnica. Dopiero wtedy decydujesz o zakupie licencji, a po zakupie instalator sam pobiera i instaluje resztę.",
     "Wymagania. Orientacyjnie: trzydzieści dwa gigabajty pamięci, czterdzieści gigabajtów wolnego miejsca na dysku i procesor z obsługą AVX2. Najlepiej karta NVIDIA z dwudziestoma czterema gigabajtami pamięci. Bez niej analiza trwa dłużej. Jeśli komputer nie spełni minimum, instalator Ci o tym powie, a wersji lokalnej nie sprzeda.",
     "Licencja kosztuje dwieście dziewięćdziesiąt dziewięć złotych. Sprawdzenie komputera jest bezpłatne i odbywa się przed zakupem. Licencję wydaję ręcznie po zaksięgowaniu płatności, więc po zakupie instalator poczeka na nią i wznowi pracę nawet po ponownym uruchomieniu komputera.",
-    "Pobierz instalator ze strony Inference Polska, sprawdź swój komputer i zdecyduj, czy aplikacja jest dla Ciebie. Dziękuję za uwagę."]
+    "Pobierz instalator ze strony Inference Polska, sprawdź swój komputer i zdecyduj, czy aplikacja jest dla Ciebie. Dziękuję za uwagę."],
+ g:["Dwudziestego siódmego listopada 2026 roku Ministerstwo Obrony Narodowej podpisało umowę z firmą Palantir. Wokół tej umowy jest dużo emocji i uproszczeń. Pokażę, co jest potwierdzone, co jest tylko deklaracją, a czego publicznie nie wiadomo. Stan na dwudziestego ósmego listopada.",
+    "Co podpisano. Pięcioletni kontrakt na system Maven, w Polsce pod kryptonimem Saturn. To oprogramowanie, które zestawia dane z satelitów, dronów i radarów, żeby skrócić czas od wykrycia celu do decyzji. Wartość to około trzystu milionów dolarów. Tę kwotę podał szef MON; według Wolnych Mediów nie ma jej w pisemnym komunikacie.",
+    "Ważne rozróżnienie: to umowa wojskowa. Żadne ze źródeł, które sprawdziłem, nie mówi, że Palantir dostanie dane obywateli z ZUS, NFZ czy rejestru PESEL. Obawy dotyczą danych z pola walki i informacji o żołnierzach. Nie wiadomo natomiast, gdzie system będzie działał: nie ma publicznych informacji o serwerach ani o chmurze. Jest deklaracja szefa MON o wyłącznej kontroli Polski nad danymi.",
+    "Zastrzeżenia są konkretne. Według OKO.press ABW odpowiedziała TVN24, że nie sporządziła oceny ryzyka dla Palantira i Mavena. Minister cyfryzacji żądał audytu przed podpisaniem. Firma ma uczestniczyć we wdrożeniu i szkoleniach, a to, że systemu nie da się zdalnie wyłączyć, jest jej własną deklaracją. MON odpowiada, że umowa przeszła analizę instytucji rządowych.",
+    "Często słychać, że Palantir karze za czyny, których jeszcze nie popełniliśmy. To uproszczenie. Palantir nikogo nie karze: to narzędzie do łączenia i analizy danych, a decyzje podejmują ludzie. Realne ryzyko to profilowanie na podstawie powiązań, także osób niewinnych. Dlatego w 2023 roku niemiecki Trybunał Konstytucyjny uznał za niekonstytucyjne przepisy Hesji i Hamburga o automatycznej analizie danych przez policję. Samego Palantira nie zakazał.",
+    "A sztuczna inteligencja i nasze dane? Przypadku, w którym AI doniosła na kogoś do prokuratury w Polsce, nie znalazłem. Błędne oskarżenia przez algorytmy, na które trafiłem, dotyczą USA i Włoch. W Polsce udokumentowane są inne sprawy: skarga na OpenAI za błędną biografię, ostrzeżenie UODO w sprawie DeepSeek i afera z Grokiem. Największy wyciek, MyDr, był cyberatakiem, a nie wyciekiem z AI.",
+    "Moja ocena: realne ryzyko to nie donos, tylko wyciek albo ujawnienie rozmów. Przez błąd konfiguracji, atak, udostępniony link albo żądanie sądu. Dlatego wyłącz trenowanie na swoich danych, nie udostępniaj rozmów publicznymi linkami i nie wklejaj numerów dokumentów, haseł ani danych medycznych.",
+    "To opracowanie powstało na podstawie wyszukiwań w internecie. Część źródeł znam tylko z fragmentów, a doniesień zagranicznych nie weryfikowałem niezależnie. To nie jest porada prawna. Pełne odnośniki są w opisie filmu. Dziękuję za uwagę."]
 };
 
 const FILMS = [
@@ -595,6 +613,34 @@ const FILMS = [
     {k:"none", big:"0 zł", h:"Sprawdzenie komputera", p:"Bezpłatne, przed zakupem."},
     {k:"none", big:"299 zł", h:"Licencja", p:"Wydawana ręcznie po zaksięgowaniu płatności. Instalator czeka na nią i wznawia pracę."}]},
   {t:"cta", e:"Zacznij", h:"Pobierz instalator", a:"Sprawdź komputer za darmo"}
+]},
+{ id:"palantir", tag:"Film 7", name:"Palantir w Polsce, etyka danych i AI", desc:"Umowa MON: co potwierdzone, co deklarowane, czego nie wiadomo", k:"g", frames:[
+  {t:"g1", e:"Etyka danych · stan na 28.11.2026", h:"Palantir w&nbsp;Polsce, etyka danych i&nbsp;AI", p:"Umowa MON i nasze dane: fakty, deklaracje i to, czego nie wiadomo.", pill:"fakt · deklaracja · nie wiadomo"},
+  {t:"cards", dense:true, e:"Umowa MON–Palantir", h:"Co podpisano 27 listopada 2026", foot:"Pierwszy wiążący zakup po prawie trzech latach testów, memorandum i listu intencyjnego.", cards:[
+    {k:"ok", big:"5 lat", h:"kontrakt z MON", p:"Podpisany w Warszawie z Palantir Technologies Poland."},
+    {k:"ok", big:"Saturn", h:"czyli Maven Smart System", p:"Oprogramowanie wspomagające decyzje wojska z użyciem AI."},
+    {k:"hy", tg:"Wypowiedź szefa MON", big:"300 mln", h:"dolarów, w przybliżeniu", p:"Kwoty nie ma w pisemnym komunikacie MON (wg Wolnych Mediów)."}]},
+  {t:"cards", e:"Jakie dane", h:"Wojsko, nie dane obywateli", cards:[
+    {k:"ok", tg:"Ze źródeł", h:"Dane wojskowe", p:"Pole walki i informacje o żołnierzach. Żadne sprawdzone źródło nie mówi o danych z ZUS, NFZ czy PESEL."},
+    {k:"no", tg:"Nie wiadomo", h:"Gdzie działa system", p:"Brak publicznych informacji o serwerach, chmurze i modelu hostingu."},
+    {k:"hy", tg:"Deklaracja MON", h:"Wyłączna kontrola", p:"Szef MON: wojsko i władze polskie będą miały wyłączną kontrolę nad przekazywanymi danymi."}]},
+  {t:"cards", e:"Zastrzeżenia", h:"Czego brakuje przed zaufaniem", foot:"Stanowisko MON: umowa jest zgodna z przepisami i przeszła analizę instytucji rządowych (RMF24).", cards:[
+    {k:"ok", tg:"Wg OKO.press", h:"Brak oceny ryzyka", p:"ABW odpowiedziała TVN24, że nie wytworzyła ani nie otrzymała analizy ryzyka dla Palantira i Mavena."},
+    {k:"ok", h:"Żądanie audytu", p:"Minister cyfryzacji przed podpisaniem: „Rekomenduję sprawdzenie do dna, jak przechodzą dane”."},
+    {k:"hy", tg:"Deklaracja firmy", h:"Zależność od dostawcy", p:"Palantir ma dać personel i szkolenia. Brak zdalnego wyłącznika to zapewnienie firmy, nie fakt."}]},
+  {t:"cards", dense:true, e:"Korekta mitu", h:"„Karze za niepopełnione czyny”?", foot:"Wyrok zakwestionował podstawę prawną. Samego Palantira nie zakazał.", cards:[
+    {k:"ok", h:"Narzędzie, nie sędzia", p:"Palantir (Gotham, Foundry, Maven) łączy i analizuje dane. Decyzje podejmują ludzie i przepisy."},
+    {k:"ok", h:"Ryzyko: profilowanie", p:"Profil z powiązań, także osób niewinnych, może stać się podstawą działań prewencyjnych."},
+    {k:"ok", big:"2023", h:"niemiecki Trybunał Konstytucyjny", p:"Przepisy Hesji i Hamburga o automatycznej analizie danych przez policję: niekonstytucyjne."}]},
+  {t:"cards", e:"AI a dane osobiste w Polsce", h:"„AI doniosła do prokuratury”?", cards:[
+    {k:"no", tg:"Nie znalazłem", h:"Donos AI w Polsce", p:"Brak potwierdzonego przypadku. Błędne oskarżenia przez algorytmy, na które trafiłem: USA i Włochy."},
+    {k:"ok", h:"Incydenty z AI", p:"Skarga na OpenAI za błędną biografię (2023), ostrzeżenie UODO ws. DeepSeek (2025), Grok zgłoszony do Komisji Europejskiej (2025)."},
+    {k:"ok", h:"MyDr to nie AI", p:"Ok. 19 mln osób: cyberatak na chmurę, a nie wyciek z AI."}]},
+  {t:"cards", e:"Moja ocena · praktyka", h:"Realne ryzyko: wyciek rozmów z AI", cards:[
+    {k:"none", big:"1", h:"Wyłącz trenowanie", p:"Na swoich danych, w ustawieniach czatu."},
+    {k:"none", big:"2", h:"Bez publicznych linków", p:"Nie udostępniaj rozmów odnośnikiem."},
+    {k:"none", big:"3", h:"Nie wklejaj", p:"Numerów dokumentów, haseł i danych medycznych."}]},
+  {t:"src", e:"Źródła i ograniczenia", h:"Skąd to wiem", list:["RMF24","OKO.press","TVN24","CyberDefence24","Wolne Media","XYZ","Polskie Radio","PAP","Netzpolitik.org","Euronews","IAPP","UODO","TechCrunch","Malwarebytes","OECD AI Incidents"], note:"Opracowanie z wyszukiwań internetowych, część źródeł tylko we fragmentach. To nie jest porada prawna. Stan na 28.11.2026."}
 ]}
 ];
 FILMS.forEach(f=>{ if(N[f.k].length!==f.frames.length) console.error("lektor: zła liczba tekstów", f.id); f.frames.forEach((fr,i)=>fr.n=N[f.k][i]); });
@@ -682,7 +728,7 @@ addEventListener("wheel", e=>{
 addEventListener("contextmenu", e=>{ if(film){ e.preventDefault(); prev(); } });
 addEventListener("keydown", e=>{
   const k = e.key;
-  if(!film){ if(k>="1"&&k<="6"&&FILMS[+k-1]&&!FILMS[+k-1].hidden) start(+k-1); return; }
+  if(!film){ if(k>="1"&&k<="9"&&FILMS[+k-1]&&!FILMS[+k-1].hidden) start(+k-1); return; }
   if(k===" "||k==="ArrowRight"||k==="Enter"||k==="PageDown"){ e.preventDefault(); next(); }
   else if(k==="ArrowLeft"||k==="Backspace"||k==="PageUp"){ e.preventDefault(); prev(); }
   else if(k==="Escape") toMenu();
