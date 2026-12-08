@@ -409,11 +409,11 @@ const S = {
  timeline: f => { const xs=[170,505,840,1175,1510];
    return {cls:"", html: head(f)+dg(`
    ${V(1, L("M40 230H1640","ln ac"), "")}
-   ${f.pts.map((p,i)=>V(i+1, `<circle cx="${xs[i]}" cy="230" r="${i==3?30:20}" class="${i==3?"bad":"fa"}"/>`
+   ${f.pts.map((p,i)=>V(i+1, `<circle cx="${xs[i]}" cy="230" r="${i==(f.hl??3)?30:20}" class="${i==(f.hl??3)?"bad":"fa"}"/>`
       + T(xs[i],150,p.d,"lb").replace('class="lb"','class="lb" style="font-size:44px"')
       + T(xs[i],350,p.t)
       + p.l.map((s,j)=>T(xs[i],398+j*42,s,"sm")).join(""), "up", 0)).join("")}
-   ${V(5, pill(840,590,f.foot,"w"), "up", .3)}
+   ${V(5, pill(840,590,f.foot,f.fc===undefined?"w":f.fc), "up", .3)}
  `)}; },
  compare: f => ({cls:"", html: head(f)+dg(`
    ${V(1, `<rect x="20" y="40" width="800" height="580" rx="36" class="badzone"/>${T(60,92,"Publiczny czat AI","zl")}${P(150,290,1.3,I.doc)}${P(560,250,1.9,I.cloud)}`, "up")}
@@ -496,7 +496,24 @@ const N = {
     "A Twoje dane? Tu zagrożenie jest dużo bliżej. UODO ostrzegał, że dane z aplikacji DeepSeek mogą trafiać na serwery w Chinach. W lipcu 2025 roku rozmowy z ChatGPT udostępnione linkiem trafiły do wyszukiwarki Google. A w lutym 2026 z aplikacji Chat and Ask AI wyciekło około trzystu milionów wiadomości.",
     "Moja ocena: realne ryzyko to wyciek albo ujawnienie Twoich rozmów z AI. Przez błąd konfiguracji, atak, udostępniony link albo żądanie sądu. Dlatego wyłącz trenowanie na swoich danych, nie udostępniaj rozmów publicznymi linkami i nie wklejaj numerów dokumentów, haseł ani danych medycznych.",
     "Jest też prostsze rozwiązanie: sztuczna inteligencja, z której nic nie wychodzi. Tym zajmuję się w Inference Polska. Analizuję sprawy w trybie offline, na maszynie bez dostępu do internetu. A w Twoim biurze albo gabinecie instaluję prywatną AI: urządzenie, które stoi u Ciebie i nie łączy się z siecią. To Ty decydujesz, gdzie są Twoje dane.",
-    "Jeśli chcesz korzystać z AI bez wysyłania dokumentów na cudze serwery, umów bezpłatną rozmowę wstępną. Link jest w opisie filmu. Dziękuję za uwagę."]
+    "Jeśli chcesz korzystać z AI bez wysyłania dokumentów na cudze serwery, umów bezpłatną rozmowę wstępną. Link jest w opisie filmu. Dziękuję za uwagę."],
+ h:["Cześć, nazywam się Konrad Cinkusz. To jest pełniejsza wersja opowieści o mnie: skąd się wzięło Inference Polska, co zbudowałem, czego dotyczą moje badania i jak pracuję. Jeśli wolisz krótką wersję, obejrzyj film trzeci.",
+    "W skrócie. Ponad dziesięć lat pisania oprogramowania w C#, .NET i na platformie Azure. Trzy recenzowane publikacje naukowe o systemach wieloagentowych opartych na modelach językowych. I dwie książki, obie w postaci kompletnych szkiców, pisane w Claude Code.",
+    "Moja droga. Zaczęło się w dwa tysiące czternastym od stażu w Oracle, w Javie. Od dwa tysiące piętnastego pracowałem przy dokumentach w bankowości i administracji. W dwa tysiące osiemnastym przeszedłem do przemysłu i pracy na kartach graficznych. Od dwa tysiące dwudziestego byłem w handlu, a od dwa tysiące dwudziestego drugiego pracuję zdalnie dla klientów z Wielkiej Brytanii i Irlandii. Od dwa tysiące dwudziestego piątego mieszkam w Hiszpanii.",
+    "Co budowałem. Przez dwa i pół roku odpowiadałem za backend internetowego marketplace'u spożywczego w Wielkiej Brytanii, także wtedy, gdy coś się psuło. Przeprowadziłem go z monolitu na modułowe usługi bez zatrzymania dostaw. Napisałem usługę contact center w Microsoft Teams. A w regulowanych branżach, w banku, w administracji i dla wojska, budowałem obieg dokumentów.",
+    "Dziś pracuję w Madrycie jako inżynier backendu: .NET, integracje i serwery MCP. Łączę wewnętrzne systemy handlu energią, wyłącznie przez interfejsy API. Obok klasycznych REST API stawiam serwery MCP, dzięki którym firmowa platforma językowa może z tych systemów korzystać. Na co dzień pracuję z Claude Code i Copilotem.",
+    "Badania. Pracowałem nad tym, jak wiele agentów opartych na modelach językowych może razem prowadzić projekt programistyczny w metodyce zwinnej. Z tego powstały trzy publikacje: konferencja IEEE i ACM w Sacramento w dwa tysiące dwudziestym czwartym, konferencja ICAART i czasopismo Electronics w dwa tysiące dwudziestym piątym.",
+    "Wykształcenie. Magister inżynier informatyki na Politechnice Warszawskiej, ze specjalizacją Informatyczne Systemy Wspomagania Zarządzania, a w pracy dyplomowej wieloagentowy system językowy dla metodyk zwinnych. Wcześniej inżynier informatyki na Politechnice Łódzkiej, z pracą o metodzie elementów skończonych na karcie graficznej.",
+    "Mój sposób pracy nazywam inżynierią augmentatywną. Człowiek decyduje i odpowiada za wynik. Model AI przyspiesza pracę. A przed wydaniem sprawdzam wynik: cytaty ze źródłem, daty, terminy i kompletność.",
+    "Moje projekty otwarte, pierwsza grupa: sprawdzanie agentów. CopilotScope pokazuje, czy praca z Claude Code i Copilotem faktycznie przynosi efekt, a nie tylko ile kosztuje. Agent-eval-bench sprawdza, czy agent robi to, co powinien, i nie robi tego, czego mu nie wolno, zanim trafi na produkcję. Claude-scope pokazuje, gdzie poszedł czas i tokeny sesji agenta.",
+    "Druga grupa: prowadzenie agentów. AgentHelm to jeden panel do prowadzenia agentów kodujących, z wglądem w to, co robią i na co dostały zgodę. Architecture-standards to spisane standardy, dzięki którym agent od razu generuje aplikację w dobrym kształcie. Context-pin, w budowie, trzyma standardy w jednym miejscu i pilnuje, której wersji używa repozytorium.",
+    "Trzecia grupa: przyszłość pracy z agentami. Second Key, w budowie, ma dowodzić, że stary system przepisany przez agenta AI nadal robi to, co powinien. Aurelius, prywatny i w budowie, to platforma do prowadzenia agentów AI w firmie: kto z nich co może, co zrobili i ile to kosztuje. Do tego exit-interview-agent, agent prowadzący rozmowy wyjściowe z kontrolą jakości.",
+    "Dwie książki, obie to kompletne szkice dostępne publicznie, pisane w Claude Code. Pierwsza, Microsoft Agent Framework dla inżynierów .NET, pokazuje, jak wdrożyć agenta na produkcję. Druga, Matematyka od zera dla inżyniera AI, wyjaśnia matematykę stojącą za modelami językowymi, od arytmetyki do mechanizmu uwagi. Jest po polsku i po angielsku.",
+    "Narzędzia. Backend to C# i .NET, ASP.NET Core, Entity Framework, bazy SQL Server i PostgreSQL, kolejki RabbitMQ. W AI to Claude Code, Copilot, protokół MCP, Azure AI Foundry, Microsoft Agent Framework i Ollama, czyli modele uruchamiane lokalnie. A wdrożenia to Azure, Bicep, Terraform, Docker i Kubernetes.",
+    "Jak to się łączy z Inference Polska. Dwie usługi, jedna zasada: to Ty decydujesz, gdzie trafiają Twoje dane, a wrażliwe zostają na miejscu. Analiza spraw dla osób prywatnych i firm oraz prywatna sztuczna inteligencja w gabinecie.",
+    "Dlaczego możesz mi zaufać. Nie wydaję wyniku, którego nie sprawdziłem. Raport zawsze wskazuje źródła i datę baz prawnych. Dokumentację medyczną i dane objęte tajemnicą zawodową analizuję wyłącznie offline. A granicę mówię wprost: to jest dobre przygotowanie do rozmowy ze specjalistą, a nie porada.",
+    "Wszystko, co tu pokazałem, możesz sprawdzić. Kod jest na GitHubie, publikacje mają numery DOI i profil ORCID, a doświadczenie opisuje LinkedIn.",
+    "Jeśli masz sprawę, z którą nie wiesz, co zrobić, albo prowadzisz biuro i chcesz bezpiecznie korzystać z AI, umów bezpłatną rozmowę wstępną. Link jest w opisie. Dziękuję za uwagę."]
 };
 
 const FILMS = [
@@ -643,6 +660,61 @@ const FILMS = [
     {k:"none", big:"3", h:"Nie wklejaj", p:"Numerów dokumentów, haseł i danych medycznych."}]},
   {t:"c5", e:"Inference Polska", h:"AI, z której nic nie wychodzi"},
   {t:"cta", e:"Pierwszy krok", h:"Prywatna AI u&nbsp;Ciebie", a:"Rozmowa wstępna: bezpłatna"}
+]}
+,{ id:"omnie-pelna", tag:"Film 8", name:"Kim jestem: pełna prezentacja", desc:"Droga zawodowa, badania, projekty i książki", k:"h", frames:[
+  {t:"c1", e:"Inference Polska · pełna prezentacja", h:"Konrad Cinkusz", p:"Inżynier oprogramowania i AI"},
+  {t:"cards", e:"W skrócie", h:"Dziesięć lat, trzy publikacje, dwie książki", cards:[
+    {k:"none", big:"10+ lat", h:"w oprogramowaniu", p:"C#, .NET i chmura Azure, od banków i administracji po handel i energetykę."},
+    {k:"none", big:"3", h:"publikacje recenzowane", p:"Systemy wieloagentowe oparte na modelach językowych, 2024–2025."},
+    {k:"none", big:"2", h:"książki", p:"Kompletne szkice, publicznie dostępne, pisane w Claude Code."}]},
+  {t:"timeline", hl:-1, fc:"g", e:"Droga zawodowa", h:"Od stażu do pracy zdalnej z Hiszpanii", foot:"Od 2025 roku mieszkam w Hiszpanii, dziś w Madrycie", pts:[
+    {d:"2014", t:"Staż", l:["Java, aplikacja mobilna"]},
+    {d:"2015", t:"Banki i urzędy", l:["obieg dokumentów"]},
+    {d:"2018", t:"Przemysł", l:["GPU, rozpoznawanie","produktów"]},
+    {d:"2020", t:"Handel", l:["analityka dla","ponad 1000 sklepów"]},
+    {d:"2022", t:"Zdalnie", l:["klienci z UK","i Irlandii"]}]},
+  {t:"cards", dense:true, e:"Co budowałem", h:"Systemy, które musiały działać", cards:[
+    {k:"none", h:"Marketplace spożywczy w UK", p:"Dwa i pół roku odpowiedzialności za backend, z incydentami włącznie. Migracja z monolitu .NET Framework do modułowych usług bez zatrzymania dostaw."},
+    {k:"none", h:"Contact center w Teams", p:"Usługa SaaS na Azure: .NET, CQRS, SignalR i DDD, z integracją przez Microsoft Graph."},
+    {k:"none", h:"Dokumenty w regulowanych branżach", p:"Kredyt konsumencki w banku, CRM bankowy, administracja miejska i system obiegu dokumentów dla MON."}]},
+  {t:"cards", e:"Dziś", h:"Backend Engineer (.NET, integracje, MCP)", foot:"Madryt, od 2026 roku. Codziennie pracuję z Claude Code i Copilotem.", cards:[
+    {k:"none", h:"Integracje", p:"Wewnętrzne systemy handlu energią łączone wyłącznie przez API."},
+    {k:"none", h:"Serwery MCP", p:"Obok REST API, tak aby firmowa platforma językowa mogła z nich korzystać."},
+    {k:"none", h:"Wdrożenia", p:"Bezpośrednia praca z klientami wewnętrznymi i wydania w ustalonym procesie."}]},
+  {t:"cards", dense:true, e:"Badania", h:"Wiele agentów, jeden projekt", foot:"Współautorzy: Jarosław A. Chudziak (wszystkie trzy prace), Ewa Niewiadomska-Szynkiewicz (Electronics).", cards:[
+    {k:"none", big:"2024", h:"IEEE/ACM ASE ’24", p:"Towards LLM-augmented multiagent systems for agile software engineering. DOI 10.1145/3691620.3695336"},
+    {k:"none", big:"2025", h:"ICAART 2025", p:"Agile Software Management with Cognitive Multi-Agent Systems. DOI 10.5220/0013153000003890"},
+    {k:"none", big:"2025", h:"Electronics", p:"Cognitive Agents Powered by Large Language Models for Agile Software Project Management. DOI 10.3390/electronics14010087"}]},
+  {t:"cards", e:"Wykształcenie", h:"Dwie politechniki", cards:[
+    {k:"none", big:"mgr inż.", h:"Politechnika Warszawska", p:"Informatyka, specjalizacja Informatyczne Systemy Wspomagania Zarządzania. Praca: wieloagentowy system LLM dla metodyk zwinnych."},
+    {k:"none", big:"inż.", h:"Politechnika Łódzka", p:"Informatyka. Praca: metoda elementów skończonych na karcie graficznej, CUDA."}]},
+  {t:"c4", e:"Jak pracuję", h:"Inżynieria augmentatywna"},
+  {t:"cards", e:"Projekty otwarte · 1", h:"Sprawdzanie agentów", cards:[
+    {k:"none", h:"CopilotScope", p:"Pokazuje, czy praca z Claude Code i Copilotem faktycznie przynosi efekt, a nie tylko ile kosztuje."},
+    {k:"none", h:"agent-eval-bench", p:"Sprawdza, czy agent AI robi to, co powinien, i nie robi tego, czego mu nie wolno, zanim trafi na produkcję."},
+    {k:"none", h:"claude-scope", p:"Pokazuje, gdzie w sesji agenta poszedł czas i tokeny."}]},
+  {t:"cards", e:"Projekty otwarte · 2", h:"Prowadzenie agentów", cards:[
+    {k:"none", h:"AgentHelm", p:"Jeden panel do prowadzenia agentów kodujących, z wglądem w to, co robią i na co dostały zgodę."},
+    {k:"none", h:"architecture-standards", p:"Spisane standardy, dzięki którym agent od razu generuje aplikację w dobrym kształcie."},
+    {k:"none", tg:"w budowie", h:"context-pin", p:"Standardy dla agentów w jednym miejscu; repozytorium wie, której wersji używa."}]},
+  {t:"cards", e:"Projekty · 3", h:"Przyszłość pracy z agentami", cards:[
+    {k:"none", h:"Second Key (w budowie)", p:"Dowód, że stary system przepisany przez agenta AI nadal robi to, co powinien."},
+    {k:"none", h:"Aurelius (prywatny, w budowie)", p:"Platforma do prowadzenia agentów AI w firmie: kto z nich co może, co zrobili i ile to kosztuje."},
+    {k:"none", h:"exit-interview-agent", p:"Agent AI prowadzący rozmowy wyjściowe, z serwerem MCP i kontrolą jakości."}]},
+  {t:"cards", e:"Książki", h:"Dwie książki, pisane w Claude Code", foot:"Obie to kompletne szkice, publicznie dostępne w repozytoriach na GitHubie.", cards:[
+    {k:"none", h:"Microsoft Agent Framework for .NET Engineers", p:"Jak wdrożyć agenta na produkcję w .NET."},
+    {k:"none", h:"Matematyka od zera dla inżyniera AI", p:"Matematyka za modelami językowymi, od arytmetyki do mechanizmu uwagi. Po polsku i po angielsku."}]},
+  {t:"cards", dense:true, e:"Narzędzia", h:"Czym pracuję", cards:[
+    {k:"none", h:"Backend", p:"C#, .NET, ASP.NET Core, Entity Framework, Aspire, SQL Server, PostgreSQL, Redis, RabbitMQ, SignalR, DDD i CQRS."},
+    {k:"none", h:"AI i agenci", p:"Claude Code, GitHub Copilot, MCP, Azure AI Foundry, Microsoft Agent Framework, LangChain, Ollama, OpenTelemetry."},
+    {k:"none", h:"Wdrożenia", p:"Azure, Bicep, Terraform, Docker, Kubernetes, Azure DevOps, GitHub Actions."}]},
+  {t:"c5", e:"Inference Polska", h:"Dwie usługi, jedna zasada"},
+  {t:"cards", e:"Dlaczego mi zaufać", h:"Sprawdzam, zanim wydam", foot:"Raport to dobre przygotowanie do rozmowy ze specjalistą, nie porada.", cards:[
+    {k:"none", h:"Weryfikacja", p:"Zgodność cytatów ze źródłem, daty, terminy i kompletność materiału."},
+    {k:"none", h:"Źródła", p:"Raport wskazuje źródła i datę baz prawnych."},
+    {k:"none", h:"Dane wrażliwe", p:"Dokumentacja medyczna i tajemnica zawodowa: wyłącznie tryb offline."}]},
+  {t:"src", e:"Sprawdź sam", h:"Gdzie mnie znaleźć", list:["GitHub","LinkedIn","ORCID","Strona osobista","Publikacje (DOI)","Książki (GitHub)"], note:"Odnośniki są w sekcji „Kim jestem” na stronie Inference Polska."},
+  {t:"cta", e:"Porozmawiajmy", h:"Umów rozmowę wstępną", a:"Bezpłatnie"}
 ]}
 ];
 FILMS.forEach(f=>{ if(N[f.k].length!==f.frames.length) console.error("lektor: zła liczba tekstów", f.id); f.frames.forEach((fr,i)=>fr.n=N[f.k][i]); });
