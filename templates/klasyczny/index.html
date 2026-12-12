@@ -210,6 +210,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.55)}
 .pop-x:hover{border-color:var(--ink)}
 .pop-row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:22px 0 0}
 .pop-row .btn{min-height:40px;padding:6px 14px;font-size:.95rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px 12px;margin:26px 0 12px}
+@media (max-width:560px){.cta-row .btn{flex:1 1 100%;text-align:center}}
 html:not(.js) dialog.pop{display:block;position:static;margin:16px 0;max-width:none;max-height:none}
 html:not(.js) .pop-x,html:not(.js) .pop-row{display:none}
 
@@ -343,6 +345,7 @@ footer p{margin:0 0 6px}
     <!--offer:prototyp:desc--><a href="#poc" data-spy="poc">Prototyp</a><!--/offer:prototyp:desc-->
     <!--offer:ksiazka:desc--><a href="#ksiazka" data-spy="ksiazka">Książki</a><!--/offer:ksiazka:desc-->
     <!--offer:kontrakt:desc--><a href="#kontrakt" data-spy="kontrakt">Kontrakt</a><!--/offer:kontrakt:desc-->
+    <!--offer:rynek:desc--><a href="#rynek" data-spy="rynek">Rynek spraw</a><!--/offer:rynek:desc-->
     <!--app:link--><a href="aplikacja/">Aplikacja dla przedsiębiorcy</a><!--/app:link-->
     <a href="#o-mnie" data-spy="o-mnie">O mnie</a>
     <a class="nav-cta" href="#rozmowa" target="_blank" rel="noopener" data-book><img class="gi" src="assets/google-calendar.png" alt="" width="22" height="24">Umów darmową rozmowę wstępną<span class="vh"> (otwiera Kalendarz Google w nowej karcie)</span></a>
@@ -521,6 +524,7 @@ footer p{margin:0 0 6px}
       <!--offer:prototyp:row--><a href="#poc"><span class="t">Prototyp w tydzień</span><span class="m">wycena po rozmowie<br>offline lub online</span></a><!--/offer:prototyp:row-->
       <!--offer:ksiazka:row--><a href="#ksiazka"><span class="t">Książka na zamówienie</span><span class="m">wycena po rozmowie<br>offline lub online</span></a><!--/offer:ksiazka:row-->
       <!--offer:kontrakt:row--><a href="#kontrakt"><span class="t">Kontrakt programistyczny</span><span class="m">125–180 zł brutto / godz.<br>offline lub online</span></a><!--/offer:kontrakt:row-->
+      <!--offer:rynek:row--><a href="#rynek"><span class="t">Rynek spraw: zapisy</span><span class="m">zapis jednym e-mailem<br>platforma w przygotowaniu</span></a><!--/offer:rynek:row-->
     </div>
   </div>
 </section>
@@ -777,6 +781,28 @@ footer p{margin:0 0 6px}
 })();
 </script>
 <!--/offer:kontrakt:desc-->
+
+<!--offer:rynek:desc-->
+<section id="rynek" data-spy="rynek">
+  <div class="wrap">
+    <p class="label">Zapisy · platforma w przygotowaniu</p>
+    <h2>Rynek spraw</h2>
+    <p class="say">Ogłaszasz sprawę anonimowo, a oferty składają wyłącznie zweryfikowani adwokaci i radcowie prawni.</p>
+      <p>Przygotowuję platformę, na której osoba szukająca pomocy prawnej opisuje swoją sprawę bez ujawniania, kim jest, a kancelarie odpowiadają ofertami. Zanim ją zbuduję, sprawdzam, ile osób po obu stronach chce z niej korzystać.</p>
+      <ol class="steps">
+        <li><div><h3>Anonimowe ogłoszenie</h3><p>Opisujesz sprawę bez danych osobowych. Ogłoszenie nie zdradza, czyje jest.</p></div></li>
+        <li><div><h3>Oferty od zweryfikowanych</h3><p>Ofertę może złożyć tylko adwokat albo radca prawny po sprawdzeniu uprawnień zawodowych.</p></div></li>
+        <li><div><h3>Twój wybór</h3><p>Porównujesz oferty i decydujesz, z kim się skontaktować. Dane kontaktowe przekazujesz dopiero wybranej kancelarii.</p></div></li>
+      </ol>
+      <p class="note">Kancelarie płacą stały abonament, bez prowizji od spraw, więc platforma nie zarabia na wysokości honorarium. <strong>Status: zapisy, platforma w przygotowaniu.</strong> Zapis to jeden e-mail. Adres wykorzystam tylko po to, żeby dać znać o starcie platformy, i usunę go na Twoją prośbę.</p>
+    <div class="cta-row">
+      <a class="btn" href="mailto:{{EMAIL_KONTAKT}}?subject=Rynek%20spraw%3A%20zapis%20%28prawnik%29&amp;body=Dzie%C5%84%20dobry%2C%0D%0A%0D%0Aprosz%C4%99%20o%20wiadomo%C5%9B%C4%87%2C%20gdy%20platforma%20ruszy.%0D%0A%0D%0AZaw%C3%B3d%3A%20adwokat%20%2F%20radca%20prawny%20%28prosz%C4%99%20zostawi%C4%87%20w%C5%82a%C5%9Bciwe%29%0D%0AIzba%3A%20%0D%0ASpecjalizacje%3A%20%0D%0A%0D%0APozdrawiam">Prowadzę praktykę prawniczą: zapisz mnie</a>
+      <a class="btn ghost" href="mailto:{{EMAIL_KONTAKT}}?subject=Rynek%20spraw%3A%20zapis%20%28klient%29&amp;body=Dzie%C5%84%20dobry%2C%0D%0A%0D%0Aprosz%C4%99%20o%20wiadomo%C5%9B%C4%87%2C%20gdy%20platforma%20ruszy.%0D%0A%0D%0ARodzaj%20sprawy%20%28opcjonalnie%2C%20bez%20danych%20osobowych%29%3A%20%0D%0A%0D%0APozdrawiam">Szukam pomocy prawnej: zapisz mnie</a>
+    </div>
+    <p class="muted small">Przyciski otwierają program pocztowy z gotowym tematem i treścią. Bez formularza i bez cookies.</p>
+  </div>
+</section>
+<!--/offer:rynek:desc-->
 
 <section id="o-mnie" data-spy="o-mnie">
   <div class="wrap">

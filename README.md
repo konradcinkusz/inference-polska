@@ -54,8 +54,9 @@ Każdą usługę można ukryć bez zmiany kodu: wiersz na liście oferty (`SHOW_
 | `SHOW_PROTOTYP`, `SHOW_PROTOTYP_OPIS` | „Prototyp w tydzień” |
 | `SHOW_KSIAZKA`, `SHOW_KSIAZKA_OPIS` | „Książka na zamówienie” |
 | `SHOW_KONTRAKT`, `SHOW_KONTRAKT_OPIS` | „Kontrakt programistyczny” razem z kalkulatorem stawek |
+| `SHOW_RYNEK`, `SHOW_RYNEK_OPIS` | „Rynek spraw”: zapisy prawników i klientów przez e-mail (dwa przyciski `mailto` na adres kontaktowy strony), platforma w przygotowaniu. **Domyślnie ukryte**: sekcja pojawia się dopiero po ustawieniu obu zmiennych na `true` |
 
-Wartość `true` albo `false`; brak zmiennej oznacza widoczne; inna wartość przerywa publikację. Wszystkie wzmianki o danej usłudze (też w menu, tekście i skryptach) są w blokach `<!--offer:KLUCZ:row|desc-->`. Build przerywa się, jeśli frazy ukrytych usług zostały poza takimi blokami.
+Wartość `true` albo `false`; brak zmiennej oznacza widoczne (wyjątek: `SHOW_RYNEK` i `SHOW_RYNEK_OPIS`, które bez zmiennej są ukryte); inna wartość przerywa publikację. Wszystkie wzmianki o danej usłudze (też w menu, tekście i skryptach) są w blokach `<!--offer:KLUCZ:row|desc-->`. Build przerywa się, jeśli frazy ukrytych usług zostały poza takimi blokami.
 
 ## Podgląd lokalny
 

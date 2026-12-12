@@ -44,6 +44,8 @@ jobs:
           SHOW_KSIAZKA_OPIS: ${{ vars.SHOW_KSIAZKA_OPIS }}
           SHOW_KONTRAKT: ${{ vars.SHOW_KONTRAKT }}
           SHOW_KONTRAKT_OPIS: ${{ vars.SHOW_KONTRAKT_OPIS }}
+          SHOW_RYNEK: ${{ vars.SHOW_RYNEK }}
+          SHOW_RYNEK_OPIS: ${{ vars.SHOW_RYNEK_OPIS }}
         run: python3 scripts/build-site.py _site
       - name: Pobierz PDF-y dokumentów z wydania docs-latest
         env:
