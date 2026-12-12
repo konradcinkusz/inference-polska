@@ -103,7 +103,9 @@ text{font-family:var(--sans)}
 .srcs{columns:3;column-gap:40px;font-size:38px;line-height:1.75;color:#cfe3da;list-style:none;flex:1}
 .srcs li::before{content:"· ";color:var(--mint)}
 /* interfejs */
-#menu{position:fixed;inset:0;background:var(--dark);color:var(--paper);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5vh;z-index:20;cursor:default;padding:4vh 4vw}
+#menu{position:fixed;inset:0;background:var(--dark);color:var(--paper);display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:5vh;z-index:20;cursor:default;padding:4vh 4vw;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* środkowanie przez auto-marginesy: gdy kafelki się nie mieszczą, menu przewija się od góry zamiast ucinać nagłówek */
+#menu>:first-child{margin-top:auto} #menu>:last-child{margin-bottom:auto}
 #menu.hide{display:none}
 #menu h1{font-size:min(6vw,72px);text-align:center;letter-spacing:-1px}
 #menu .films{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center}
@@ -778,7 +780,7 @@ const FILMS = [
   {t:"src", e:"Sprawdź sam", h:"Gdzie mnie znaleźć", list:["GitHub","LinkedIn","ORCID","Strona osobista","Publikacje (DOI)","Książki (GitHub)"], note:"Odnośniki są w sekcji „Kim jestem” na stronie Inference Polska."},
   {t:"cta", e:"Porozmawiajmy", h:"Umów rozmowę wstępną", a:"Bezpłatnie"}
 ]}
-,{ id:"wyplaszczenie", tag:"Film 9", name:"Wypłaszczenie kompetencji", desc:"Dla prawników: z modelu pionowego do poziomego", k:"i", hidden:/*APP_HIDDEN*/true, frames:[
+,{ id:"wyplaszczenie", tag:"Film 9", name:"Wypłaszczenie kompetencji", desc:"Dla prawników: z modelu pionowego do poziomego", k:"i", frames:[
   {t:"i1", e:"Dla prawników · wypłaszczenie kompetencji", h:"Z&nbsp;piramidy do&nbsp;sieci", p:"Narzędzia AI wyrównują dostęp do wykonania. Osąd i zaufanie klientów zostają Twoje.", pill:"model pionowy → model poziomy"},
   {t:"vh", e:"Dwa modele", h:"Pionowy i poziomy"},
   {t:"i2", e:"Model pionowy", h:"Zysk z godzin zespołu"},
