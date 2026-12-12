@@ -456,6 +456,15 @@ const S = {
    ${V(3, L("M1100 180H1440","lbad"), "", 1.4)}
    ${V(3, pill(1270,590,"agent AI przejmuje podstawę","w"), "up", 1.6)}
  `)}; },
+ vh: f => { const g = I.person.replace(/class="fw"/g,'class="fa"'), s=.8, rx=[1000,1173,1346,1520];
+   return {cls:"", html: head(f)+dg(`
+   ${V(1, `<rect x="20" y="20" width="800" height="530" rx="36" class="dash"/>`+T(60,72,"Model pionowy","zl").replace('class="zl"','class="zl" style="text-anchor:start"')
+      +`<path class="dash" d="M420 100L740 520H100z"/>`+P(420,190,s,g)+[310,530].map(x=>P(x,320,s,I.person)).join("")+[210,350,490,630].map(x=>P(x,450,s,I.person)).join(""), "up")}
+   ${V(2, `<rect x="860" y="20" width="800" height="530" rx="36" class="zone"/>`+T(900,72,"Model poziomy","zl").replace('class="zl"','class="zl" style="text-anchor:start"')
+      +rx.map(x=>P(x,250,.9,I.person)+`<path class="ln ac" d="M${x} 305V350"/>`+P(x,400,.42,I.chip)).join(""), "up")}
+   ${V(3, pill(420,600,"zespół = warunek dużej sprawy","w"), "up")}
+   ${V(3, pill(1260,600,"każdy z narzędziem, każdy na swoim","g"), "up", .3)}
+ `)}; },
  i3: f => ({cls:"", html: head(f)+dg(`
    ${V(1, P(300,280,2.6,I.person)+T(300,515,"Ty")+T(300,561,"osąd, klient i podpis","sm"), "up")}
    ${V(2, `<text x="620" y="320" class="bigt">+</text>`, "pop")}
@@ -540,16 +549,17 @@ const N = {
     "Dlaczego możesz mi zaufać. Nie wydaję wyniku, którego nie sprawdziłem. Raport zawsze wskazuje źródła i datę baz prawnych. Dokumentację medyczną i dane objęte tajemnicą zawodową analizuję wyłącznie offline. A granicę mówię wprost: to jest dobre przygotowanie do rozmowy ze specjalistą, a nie porada.",
     "Wszystko, co tu pokazałem, możesz sprawdzić. Kod jest na GitHubie, publikacje mają numery DOI i profil ORCID, a doświadczenie opisuje LinkedIn.",
     "Jeśli masz sprawę, z którą nie wiesz, co zrobić, albo prowadzisz biuro i chcesz bezpiecznie korzystać z AI, umów bezpłatną rozmowę wstępną. Link jest w opisie. Dziękuję za uwagę."],
- i:["Jeśli Twoją pracę w kancelarii ma przejąć agent AI, ten film jest dla Ciebie. Pokażę, co się naprawdę zmienia, gdzie jest Twoja szansa i czego agent nie zrobi za nikogo.",
-    "Tradycyjna kancelaria to piramida. Na górze partner, ekspert z nazwiskiem i klientami. Pod nim młodsi prawnicy, którzy wykonują większość pracy. Zysk bierze się z prostego równania: godziny zespołu razy stawka kancelarii. Agent AI przejmuje właśnie podstawę tej piramidy: wyszukiwanie przepisów, pierwsze wersje pism i przegląd akt.",
-    "Co to znaczy dla Twojego byłego szefa? Moja ocena jest taka: na początku zyska, bo płaci mniej pensji przy tych samych stawkach. Później klienci zorientują się, że pracę wykonuje maszyna, i nie będą płacić za godziny, których nie było. A za kilka lat zabraknie następców, bo bez młodszych prawników nie ma przyszłych partnerów. To trend, nie pewność.",
-    "Często słyszę: postawienie agenta jest banalnie proste, każdy to zrobi. To zdanie działa w obie strony. Jeśli to proste, Twój były szef też to zrobi. Jeśli trudne, Ty też potrzebujesz pomocy. Prawda jest pośrodku: inżynierię da się dziś kupić jako gotowy produkt, więc bariera znika dla wszystkich. Przewagę daje to, jak z agentem pracujesz.",
-    "Czy szef przestanie być guru? W tym, co najważniejsze, nie. Agent nie zabiera relacji z klientami, odpowiedzialności zawodowej ani osądu w trudnych sprawach. Zabiera godziny. I to dotyczy także Ciebie: Twoja wiedza i Twój osąd nadal są tym, za co klient płaci.",
-    "Na tym polega wypłaszczenie kompetencji. Ty wnosisz osąd, kontakt z klientem i podpis. Agent lokalny robi research, pierwsze wersje i przegląd akt. Razem dostajesz siłę małego zespołu przy kosztach jednej osoby. Dźwignię, którą dotąd miał tylko partner, masz teraz Ty.",
-    "Co to daje w praktyce? Niskie koszty stałe, więc opłacają się sprawy za małe dla dużej kancelarii. Możesz brać ryczałt zamiast godzin: klient płaci mniej, a Ty zarabiasz więcej na godzinie pracy. A ponieważ agent działa na Twoim komputerze, akta objęte tajemnicą zawodową nie trafiają na cudze serwery.",
-    "Uczciwie o granicach. Agent nie da Ci uprawnień: reprezentowanie klienta przed sądem w wielu sprawach wymaga wpisu na listę adwokatów albo radców prawnych. Nie przyprowadzi klientów. I nie jest nieomylny: każdy cytat, przepis i termin trzeba sprawdzić przed wysłaniem.",
+ i:["Przez dziesięciolecia kancelaria działała jak piramida. Dziś narzędzia AI pozwalają ją spłaszczyć. Pokażę, co się wyrównuje, co zostaje po Twojej stronie i jak zbudować praktykę w modelu poziomym.",
+    "Dwa modele. W pionowym na górze jest partner z nazwiskiem i klientami, a pod nim zespół, bez którego dużej sprawy nie da się obsłużyć. W poziomym każdy prawnik ma własne narzędzie i pracuje na swoim. Zespół przestaje być warunkiem.",
+    "Skąd bierze się zysk w modelu pionowym? Z prostego równania: godziny zespołu razy stawka kancelarii. Agent AI przejmuje właśnie podstawę piramidy: wyszukiwanie przepisów, pierwsze wersje pism i przegląd akt. Tych godzin będzie coraz mniej.",
+    "Co wyrównują narzędzia? Wyszukanie i zestawienie przepisów oraz orzeczeń. Pierwsze wersje pism, umów i opinii. Przegląd akt: streszczenie, chronologię i sprzeczności. Badania pokazują, że w takich rutynowych zadaniach AI najbardziej pomaga osobom mniej doświadczonym. Wykonanie jest dziś dla wszystkich.",
+    "Ale nie wszystko się wyrównuje. Osąd w sprawach niejednoznacznych, specjalizacja i zaufanie klienta zostają po stronie człowieka. Poza swoim zasięgiem model potrafi pewnie się mylić, a o jakości decyduje ten, kto to wychwyci. Dlatego mówię o tej samej jakości warsztatu, a nie o tym, że wszyscy są tak samo dobrzy.",
+    "Tak wygląda model poziomy w praktyce. Ty wnosisz osąd, kontakt z klientem i podpis. Agent lokalny robi research, pierwsze wersje i przegląd akt. Razem dostajesz siłę małego zespołu przy kosztach jednej osoby.",
+    "Co to daje? Niskie koszty stałe, więc opłacają się sprawy za małe dla dużej kancelarii. Możesz brać ryczałt zamiast godzin: klient płaci mniej, a Ty zarabiasz więcej na godzinie pracy. A ponieważ agent działa na Twoim komputerze, akta objęte tajemnicą zawodową nie trafiają na cudze serwery.",
+    "Uczciwie: płaski rynek ma swoje reguły. Narzędzie ma każdy, także Twój były szef, więc przewagą jest to, jak z nim pracujesz. Ceny będą spadać i część zysku trafi do klientów. A hierarchia nie znika, tylko się zmienia: liczy się marka osobista, nie struktura firmy. To moja ocena, nie pewność.",
+    "I granice samego narzędzia. Agent nie da Ci uprawnień: reprezentowanie klienta przed sądem w wielu sprawach wymaga wpisu na listę adwokatów albo radców prawnych. Nie przyprowadzi klientów. I nie jest nieomylny: każdy cytat, przepis i termin trzeba sprawdzić przed wysłaniem.",
     "Inference Polska daje agenta, który działa na Twoim komputerze. Licencja kosztuje dwieście dziewięćdziesiąt dziewięć złotych na rok. Przed zakupem instalator bezpłatnie sprawdzi, czy komputer da radę: potrzeba co najmniej trzydziestu dwóch gigabajtów pamięci, a bez karty graficznej analiza trwa dłużej. Agent przygotowuje materiał, decyzja należy do Ciebie.",
-    "Jeśli zaczynasz własną praktykę i chcesz pracować z AI bez wysyłania akt na cudze serwery, umów bezpłatną rozmowę wstępną. Link jest w opisie. Dziękuję za uwagę."]
+    "Jeśli chcesz zbudować własną praktykę w modelu poziomym i pracować z AI bez wysyłania akt na cudze serwery, umów bezpłatną rozmowę wstępną. Link jest w opisie. Dziękuję za uwagę."]
 };
 
 const FILMS = [
@@ -752,35 +762,36 @@ const FILMS = [
   {t:"src", e:"Sprawdź sam", h:"Gdzie mnie znaleźć", list:["GitHub","LinkedIn","ORCID","Strona osobista","Publikacje (DOI)","Książki (GitHub)"], note:"Odnośniki są w sekcji „Kim jestem” na stronie Inference Polska."},
   {t:"cta", e:"Porozmawiajmy", h:"Umów rozmowę wstępną", a:"Bezpłatnie"}
 ]}
-,{ id:"wyplaszczenie", tag:"Film 9", name:"Wypłaszczenie kompetencji", desc:"Dla prawników, których pracę ma przejąć agent AI", k:"i", hidden:/*APP_HIDDEN*/true, frames:[
-  {t:"i1", e:"Dla prawników · wypłaszczenie kompetencji", h:"Zastąpił Cię agent&nbsp;AI?", p:"To nie koniec kariery. To koniec piramidy, w której na drzwiach było cudze nazwisko.", pill:"z piramidy do własnej praktyki"},
-  {t:"i2", e:"Stary model", h:"Kancelaria jako piramida"},
-  {t:"cards", e:"Co się naprawdę zmienia", h:"Najpierw zysk, potem presja cen", foot:"To ocena trendu, nie pewność. Najwięcej tracą ci, którzy żyją ze sprzedaży godzin.", cards:[
-    {k:"hy", tg:"Na początku", h:"Wyższa marża", p:"Mniej pensji, te same stawki. Na krótką metę zastąpienie Cię agentem się opłaca."},
-    {k:"hy", tg:"Później", h:"Klienci płacą mniej", p:"Skoro pracę wykonuje maszyna, klient nie zapłaci za godziny, których nie było."},
-    {k:"hy", tg:"Za kilka lat", h:"Brak następców", p:"Bez młodszych prawników nie ma przyszłych partnerów. Piramida traci podstawę."}]},
-  {t:"cards", e:"Pułapka myślenia", h:"„Każdy postawi agenta” działa w obie strony", foot:"Przewaga nie bierze się z samego agenta, tylko z tego, jak z nim pracujesz.", cards:[
-    {k:"none", h:"Jeśli to proste", p:"Twój były szef też to zrobi albo kupi gotowe narzędzie."},
-    {k:"none", h:"Jeśli to trudne", p:"Ty też potrzebujesz kogoś, kto to zrobi za Ciebie."},
-    {k:"none", h:"Jak jest naprawdę", p:"Inżynierię da się kupić jako gotowy produkt. Bariera znika dla wszystkich."}]},
-  {t:"cards", e:"Guru zostaje guru", h:"Czego agent nie zabiera", foot:"Agent zabiera godziny, nie zaufanie. To dotyczy szefa i Ciebie.", cards:[
-    {k:"none", h:"Klientów", p:"Relacje i zaufanie budowane latami. Klient kupuje człowieka, nie model."},
-    {k:"none", h:"Odpowiedzialności", p:"Podpis, ubezpieczenie OC i uprawnienia zawodowe ma człowiek."},
-    {k:"none", h:"Osądu", p:"W sprawach niejednoznacznych decyduje doświadczenie, nie statystyka."}]},
-  {t:"i3", e:"Wypłaszczenie kompetencji", h:"Jedna osoba z siłą zespołu"},
+,{ id:"wyplaszczenie", tag:"Film 9", name:"Wypłaszczenie kompetencji", desc:"Dla prawników: z modelu pionowego do poziomego", k:"i", hidden:/*APP_HIDDEN*/true, frames:[
+  {t:"i1", e:"Dla prawników · wypłaszczenie kompetencji", h:"Z&nbsp;piramidy do&nbsp;sieci", p:"Narzędzia AI wyrównują dostęp do wykonania. Osąd i zaufanie klientów zostają Twoje.", pill:"model pionowy → model poziomy"},
+  {t:"vh", e:"Dwa modele", h:"Pionowy i poziomy"},
+  {t:"i2", e:"Model pionowy", h:"Zysk z godzin zespołu"},
+  {t:"cards", e:"Co wyrównują narzędzia", h:"Wykonanie jest dziś dla wszystkich", foot:"Badania pokazują, że w zadaniach rutynowych AI najbardziej pomaga mniej doświadczonym.", cards:[
+    {k:"ok", tg:"Wyrównuje się", h:"Przepisy i orzeczenia", p:"Wyszukanie i zestawienie źródeł, które zajmowało młodszemu prawnikowi dzień."},
+    {k:"ok", tg:"Wyrównuje się", h:"Pierwsze wersje", p:"Projekt pisma, umowy albo opinii, gotowy do Twojej poprawki."},
+    {k:"ok", tg:"Wyrównuje się", h:"Przegląd akt", p:"Streszczenie, chronologia i lista sprzeczności w dokumentach."}]},
+  {t:"cards", e:"Co się nie wyrównuje", h:"Osąd zostaje po Twojej stronie", foot:"Poza zasięgiem modelu AI potrafi pewnie się mylić. O jakości decyduje człowiek, który to wychwyci.", cards:[
+    {k:"ok", tg:"Twoje", h:"Osąd", p:"W sprawach niejednoznacznych decyduje doświadczenie, nie statystyka."},
+    {k:"ok", tg:"Twoje", h:"Specjalizacja", p:"Znajomość branży i praktyki sądów, której model nie ma."},
+    {k:"ok", tg:"Twoje", h:"Zaufanie", p:"Klient kupuje człowieka, który podpisuje się pod wynikiem."}]},
+  {t:"i3", e:"Model poziomy", h:"Jedna osoba z siłą zespołu"},
   {t:"cards", e:"Twoja praktyka", h:"Co działa na Twoją korzyść", cards:[
     {k:"none", h:"Niskie koszty stałe", p:"Bez biura w centrum i bez zespołu. Opłacają się sprawy za małe dla dużej kancelarii."},
     {k:"none", h:"Cena za wynik", p:"Ryczałt zamiast godzin: klient płaci mniej, a Ty zarabiasz więcej na godzinie pracy."},
     {k:"none", h:"Tajemnica zawodowa", p:"Agent działa na Twoim komputerze. Akta nie trafiają na cudze serwery."}]},
-  {t:"cards", e:"Uczciwie", h:"Czego agent Ci nie da", cards:[
+  {t:"cards", e:"Uczciwie", h:"Płaski rynek ma swoje reguły", cards:[
+    {k:"hy", tg:"Moja ocena", h:"Narzędzie ma każdy", p:"Także Twój były szef. Przewagą jest to, jak z nim pracujesz."},
+    {k:"hy", tg:"Moja ocena", h:"Ceny spadają", p:"Część zysku trafi do klientów. Wygrywa niski koszt i specjalizacja."},
+    {k:"hy", tg:"Moja ocena", h:"Nowa hierarchia", p:"Liczy się marka osobista, nie struktura firmy. Budujesz ją od pierwszej sprawy."}]},
+  {t:"cards", e:"Granice", h:"Czego agent Ci nie da", cards:[
     {k:"none", h:"Uprawnień", p:"Reprezentowanie klienta przed sądem w wielu sprawach wymaga wpisu na listę adwokatów lub radców prawnych."},
     {k:"none", h:"Klientów", p:"Agent nie przyprowadzi zleceń. Pierwszych klientów zdobędziesz własną pracą."},
     {k:"none", h:"Nieomylności", p:"Model się myli. Każdy cytat, przepis i termin sprawdzasz przed wysłaniem."}]},
-  {t:"cards", e:"Inference Polska", h:"Agent na Twoim komputerze", foot:"Agent nie jest prawnikiem: przygotowuje materiał, decyzja należy do Ciebie.", cards:[
-    {k:"none", big:"299 zł", h:"Licencja na rok", p:"Agent działa lokalnie, dokumenty zostają u Ciebie."},
+  {t:"cards", e:"Inference Polska", h:"Wykonanie lokalnie, akta u Ciebie", foot:"Agent nie jest prawnikiem: przygotowuje materiał, decyzja należy do Ciebie.", cards:[
+    {k:"none", big:"299 zł", h:"Licencja na rok", p:"Agent działa na Twoim komputerze, bez wysyłania akt."},
     {k:"none", big:"0 zł", h:"Sprawdzenie komputera", p:"Przed zakupem. Instalator powie, czy komputer da radę."},
     {k:"none", big:"32 GB", h:"Pamięć RAM", p:"Minimum. Bez karty graficznej analiza trwa dłużej."}]},
-  {t:"cta", e:"Pierwszy krok", h:"Twoja praktyka, Twoja dźwignia", a:"Rozmowa wstępna: bezpłatna"}
+  {t:"cta", e:"Pierwszy krok", h:"Twoja praktyka w&nbsp;modelu poziomym", a:"Rozmowa wstępna: bezpłatna"}
 ]}
 ];
 FILMS.forEach(f=>{ if(N[f.k].length!==f.frames.length) console.error("lektor: zła liczba tekstów", f.id); f.frames.forEach((fr,i)=>fr.n=N[f.k][i]); });
