@@ -436,7 +436,55 @@ const S = {
      ${V(1, P(190,320,1.7,I.report)+T(190,480,"umowa","sm"))}
      ${V(2, L("M290 320H330","ln ac")+P(450,320,1.5,I.chip)+T(450,480,"system Maven","sm"), "up")}
      ${V(3, pill(320,600,f.pill,"g"), "up", .2)}
-   </svg>`})
+   </svg>`}),
+ /* ----- film 9: wypłaszczenie kompetencji ----- */
+ i1: f => { const g = I.person.replace(/class="fw"/g,'class="fa"'), s=.85;
+   const pts = [[140,440,-45,-120,0],[230,310,-45,10,0],[320,440,-45,-120,0],[320,180,45,140,1],[410,310,45,10,0],[500,440,45,-120,0]];
+   return {cls:"panel dark side", html:`
+   <div class="col" style="flex:1"><p class="eyebrow base">${esc(f.e)}</p><h1 class="base" style="font-size:88px">${f.h}</h1><p class="it" data-s="3">${esc(f.p)}</p></div>
+   <svg class="sq" viewBox="0 0 640 640">
+     <rect x="40" y="90" width="560" height="460" rx="40" class="zone"/>
+     ${V(1, pts.map(([x,y,tx,ty,top])=>MV(2,tx,ty,P(x,y,s,top?g:I.person),false)).join(""), "up")}
+     ${V(3, pill(320,600,f.pill,"g"), "up", .2)}
+   </svg>`}; },
+ i2: f => { const g = I.person.replace(/class="fw"/g,'class="fa"'), low=[180,340,500,660];
+   return {cls:"", html: head(f)+dg(`
+   ${V(1, `<path class="dash" d="M420 20L790 520H50z"/>`+P(420,110,1,g)+[300,540].map(x=>P(x,270,1,I.person)).join("")+T(420,590,"Partner i zespół"), "up")}
+   ${V(1, low.map(x=>MV(3,0,0,P(x,430,1,I.person))).join(""), "up")}
+   ${V(2, pill(1270,180,"godziny zespołu")+T(1270,272,"×","bigt").replace('class="bigt"','class="bigt" style="font-size:80px"')+pill(1270,330,"stawka kancelarii")+T(1270,422,"=","bigt").replace('class="bigt"','class="bigt" style="font-size:80px"')+pill(1270,480,"zysk partnera","g"), "up")}
+   ${V(3, low.map(x=>P(x,430,.62,I.chip)).join(""), "pop", 1.2)}
+   ${V(3, L("M1100 180H1440","lbad"), "", 1.4)}
+   ${V(3, pill(1270,590,"agent AI przejmuje podstawę","w"), "up", 1.6)}
+ `)}; },
+ vh: f => { const g = I.person.replace(/class="fw"/g,'class="fa"'), s=.8, rx=[1000,1173,1346,1520];
+   return {cls:"", html: head(f)+dg(`
+   ${V(1, `<rect x="20" y="20" width="800" height="530" rx="36" class="dash"/>`+T(60,72,"Model pionowy","zl").replace('class="zl"','class="zl" style="text-anchor:start"')
+      +`<path class="dash" d="M420 100L740 520H100z"/>`+P(420,190,s,g)+[310,530].map(x=>P(x,320,s,I.person)).join("")+[210,350,490,630].map(x=>P(x,450,s,I.person)).join(""), "up")}
+   ${V(2, `<rect x="860" y="20" width="800" height="530" rx="36" class="zone"/>`+T(900,72,"Model poziomy","zl").replace('class="zl"','class="zl" style="text-anchor:start"')
+      +rx.map(x=>P(x,250,.9,I.person)+`<path class="ln ac" d="M${x} 305V350"/>`+P(x,400,.42,I.chip)).join(""), "up")}
+   ${V(3, pill(420,600,"zespół = warunek dużej sprawy","w"), "up")}
+   ${V(3, pill(1260,600,"każdy z narzędziem, każdy na swoim","g"), "up", .3)}
+ `)}; },
+ ex: f => { const g = I.person.replace(/class="fw"/g,'class="fa"'), s=.8,
+     bad = I.person.replace(/class="fw"/g,'class="fw" style="fill:#fbeaea;stroke:#a12a2a"');
+   return {cls:"", html: head(f)+dg(`
+   ${V(1, `<rect x="20" y="20" width="800" height="530" rx="36" class="dash"/>`+T(60,72,"Model pionowy","zl").replace('class="zl"','class="zl" style="text-anchor:start"')
+      +`<path class="dash" d="M420 100L740 520H100z"/>`+P(420,190,s,g)+[310,530].map(x=>P(x,320,s,I.person)).join("")+[210,350,490].map(x=>P(x,450,s,I.person)).join(""), "up")}
+   ${V(3, P(630,450,.5,I.chip), "pop", 1.3)}
+   ${V(1, MV(3,500,-150,P(630,450,s,I.person)+V(2,P(630,450,s,bad),"pop"),false), "up")}
+   ${V(2, pill(420,600,"Twoje miejsce zajmuje agent","w"), "up", .2)}
+   ${V(3, `<rect x="900" y="20" width="760" height="530" rx="36" class="zone"/>`+T(940,72,"Własna praktyka","zl").replace('class="zl"','class="zl" style="text-anchor:start"'), "up")}
+   ${V(4, L("M1190 300H1330","ln ac")+P(1420,300,.9,I.chip)+P(1420,160,.7,I.lock), "pop")}
+   ${V(4, pill(1280,470,"Twój osąd + lokalna AI","g"), "up", .3)}
+   ${V(4, pill(1280,600,"szansa, jeśli AI działa lokalnie","g"), "up", .6)}
+ `)}; },
+ i3: f => ({cls:"", html: head(f)+dg(`
+   ${V(1, P(300,280,2.6,I.person)+T(300,515,"Ty")+T(300,561,"osąd, klient i podpis","sm"), "up")}
+   ${V(2, `<text x="620" y="320" class="bigt">+</text>`, "pop")}
+   ${V(2, P(940,280,2,I.chip)+T(940,515,"Agent lokalny")+T(940,561,"research, projekty, przegląd akt","sm"), "up", .2)}
+   ${V(3, L("M1130 280H1300","ln ac"), "")}
+   ${V(3, P(1470,280,2.4,I.report), "pop", .6)}${V(3, T(1470,515,"Twoja praktyka")+T(1470,561,"siła zespołu, Twoje koszty","sm"), "up", .8)}
+ `)})
 };
 
 const N = {
@@ -513,7 +561,21 @@ const N = {
     "Jak to się łączy z Inference Polska. Dwie usługi, jedna zasada: to Ty decydujesz, gdzie trafiają Twoje dane, a wrażliwe zostają na miejscu. Analiza spraw dla osób prywatnych i firm oraz prywatna sztuczna inteligencja w gabinecie.",
     "Dlaczego możesz mi zaufać. Nie wydaję wyniku, którego nie sprawdziłem. Raport zawsze wskazuje źródła i datę baz prawnych. Dokumentację medyczną i dane objęte tajemnicą zawodową analizuję wyłącznie offline. A granicę mówię wprost: to jest dobre przygotowanie do rozmowy ze specjalistą, a nie porada.",
     "Wszystko, co tu pokazałem, możesz sprawdzić. Kod jest na GitHubie, publikacje mają numery DOI i profil ORCID, a doświadczenie opisuje LinkedIn.",
-    "Jeśli masz sprawę, z którą nie wiesz, co zrobić, albo prowadzisz biuro i chcesz bezpiecznie korzystać z AI, umów bezpłatną rozmowę wstępną. Link jest w opisie. Dziękuję za uwagę."]
+    "Jeśli masz sprawę, z którą nie wiesz, co zrobić, albo prowadzisz biuro i chcesz bezpiecznie korzystać z AI, umów bezpłatną rozmowę wstępną. Link jest w opisie. Dziękuję za uwagę."],
+ i:["Przez dziesięciolecia kancelaria działała jak piramida. Dziś narzędzia AI pozwalają ją spłaszczyć. Pokażę, co się wyrównuje, co zostaje po Twojej stronie i dlaczego zwolnienie z kancelarii może być początkiem własnej praktyki.",
+    "Dwa modele. W pionowym na górze jest partner z nazwiskiem i klientami, a pod nim zespół, bez którego dużej sprawy nie da się obsłużyć. W poziomym każdy prawnik ma własne narzędzie i pracuje na swoim. Zespół przestaje być warunkiem.",
+    "Skąd bierze się zysk w modelu pionowym? Z prostego równania: godziny zespołu razy stawka kancelarii. Agent AI przejmuje właśnie podstawę piramidy: wyszukiwanie przepisów, pierwsze wersje pism i przegląd akt. Tych godzin będzie coraz mniej.",
+    "Tak wygląda zwolnienie w modelu pionowym. Kancelaria zastępuje agentem podstawę piramidy, czyli Ciebie. Ale z kancelarii wychodzisz z tym, czego agent nie przejął: z wiedzą, doświadczeniem i osądem. Jeśli po drugiej stronie postawisz lokalną AI, zwolnienie staje się początkiem własnej praktyki.",
+    "Ten proces ma cztery kroki. Zwolnienie: Twoje miejsce zajmuje agent. Wyjście: wiedza i doświadczenie idą z Tobą. Lokalna AI: narzędzie, które działa na Twoim komputerze, więc akta nie opuszczają biura. I własna praktyka: Twój osąd plus agent, który wykonuje pracę dawnego zespołu.",
+    "Co wyrównują narzędzia? Wyszukanie i zestawienie przepisów oraz orzeczeń. Pierwsze wersje pism, umów i opinii. Przegląd akt: streszczenie, chronologię i sprzeczności. Badania pokazują, że w takich rutynowych zadaniach AI najbardziej pomaga osobom mniej doświadczonym. Wykonanie jest dziś dla wszystkich.",
+    "Ale nie wszystko się wyrównuje. Osąd w sprawach niejednoznacznych, specjalizacja i zaufanie klienta zostają po stronie człowieka. Poza swoim zasięgiem model potrafi pewnie się mylić, a o jakości decyduje ten, kto to wychwyci. Dlatego mówię o tej samej jakości warsztatu, a nie o tym, że wszyscy są tak samo dobrzy.",
+    "Tak wygląda model poziomy w praktyce. Ty wnosisz osąd, kontakt z klientem i podpis. Agent lokalny robi research, pierwsze wersje i przegląd akt. Razem dostajesz siłę małego zespołu przy kosztach jednej osoby.",
+    "Ale to szansa tylko pod warunkiem, że używasz AI właściwie. Po pierwsze, akta zostają u Ciebie: model działa na Twoim komputerze, więc tajemnica zawodowa nie wyjeżdża do chmury. Po drugie, to Ty zatwierdzasz: nic nie trafia do klienta bez Twojego sprawdzenia i podpisu. Po trzecie, specjalizacja: agent wzmacnia osąd tam, gdzie go masz, ale nie zastąpi go tam, gdzie go brak. Bez tych warunków zwolnienie zostaje tylko zwolnieniem.",
+    "Co to daje? Niskie koszty stałe, więc opłacają się sprawy za małe dla dużej kancelarii. Możesz brać ryczałt zamiast godzin: klient płaci mniej, a Ty zarabiasz więcej na godzinie pracy. A ponieważ agent działa na Twoim komputerze, akta objęte tajemnicą zawodową nie trafiają na cudze serwery.",
+    "Uczciwie: płaski rynek ma swoje reguły. Narzędzie ma każdy, także Twój były szef, więc przewagą jest to, jak z nim pracujesz. Ceny będą spadać i część zysku trafi do klientów. A hierarchia nie znika, tylko się zmienia: liczy się marka osobista, nie struktura firmy. To moja ocena, nie pewność.",
+    "I granice samego narzędzia. Agent nie da Ci uprawnień: reprezentowanie klienta przed sądem w wielu sprawach wymaga wpisu na listę adwokatów albo radców prawnych. Nie przyprowadzi klientów. I nie jest nieomylny: każdy cytat, przepis i termin trzeba sprawdzić przed wysłaniem.",
+    "Inference Polska daje agenta, który działa na Twoim komputerze. Licencja kosztuje dwieście dziewięćdziesiąt dziewięć złotych na rok. Przed zakupem instalator bezpłatnie sprawdzi, czy komputer da radę: potrzeba co najmniej trzydziestu dwóch gigabajtów pamięci, a bez karty graficznej analiza trwa dłużej. Agent przygotowuje materiał, decyzja należy do Ciebie.",
+    "Jeśli chcesz zbudować własną praktykę w modelu poziomym i pracować z AI bez wysyłania akt na cudze serwery, umów bezpłatną rozmowę wstępną. Link jest w opisie. Dziękuję za uwagę."]
 };
 
 const FILMS = [
@@ -715,6 +777,45 @@ const FILMS = [
     {k:"none", h:"Dane wrażliwe", p:"Dokumentacja medyczna i tajemnica zawodowa: wyłącznie tryb offline."}]},
   {t:"src", e:"Sprawdź sam", h:"Gdzie mnie znaleźć", list:["GitHub","LinkedIn","ORCID","Strona osobista","Publikacje (DOI)","Książki (GitHub)"], note:"Odnośniki są w sekcji „Kim jestem” na stronie Inference Polska."},
   {t:"cta", e:"Porozmawiajmy", h:"Umów rozmowę wstępną", a:"Bezpłatnie"}
+]}
+,{ id:"wyplaszczenie", tag:"Film 9", name:"Wypłaszczenie kompetencji", desc:"Dla prawników: z modelu pionowego do poziomego", k:"i", hidden:/*APP_HIDDEN*/true, frames:[
+  {t:"i1", e:"Dla prawników · wypłaszczenie kompetencji", h:"Z&nbsp;piramidy do&nbsp;sieci", p:"Narzędzia AI wyrównują dostęp do wykonania. Osąd i zaufanie klientów zostają Twoje.", pill:"model pionowy → model poziomy"},
+  {t:"vh", e:"Dwa modele", h:"Pionowy i poziomy"},
+  {t:"i2", e:"Model pionowy", h:"Zysk z godzin zespołu"},
+  {t:"ex", e:"Zwolnienie", h:"Koniec etatu, początek praktyki"},
+  {t:"line4", e:"Proces", h:"Od zwolnienia do własnej praktyki", nodes:[
+    {icon:I.warn,t:"Zwolnienie",d:"miejsce zajmuje agent"},{icon:I.folder,t:"Wyjście",d:"wiedza idzie z Tobą"},
+    {icon:I.lock,t:"Lokalna AI",d:"akta na Twoim komputerze"},{icon:I.offer,t:"Własna praktyka",d:"Twój osąd + agent"}]},
+  {t:"cards", e:"Co wyrównują narzędzia", h:"Wykonanie jest dziś dla wszystkich", foot:"Badania pokazują, że w zadaniach rutynowych AI najbardziej pomaga mniej doświadczonym.", cards:[
+    {k:"ok", tg:"Wyrównuje się", h:"Przepisy i orzeczenia", p:"Wyszukanie i zestawienie źródeł, które zajmowało młodszemu prawnikowi dzień."},
+    {k:"ok", tg:"Wyrównuje się", h:"Pierwsze wersje", p:"Projekt pisma, umowy albo opinii, gotowy do Twojej poprawki."},
+    {k:"ok", tg:"Wyrównuje się", h:"Przegląd akt", p:"Streszczenie, chronologia i lista sprzeczności w dokumentach."}]},
+  {t:"cards", e:"Co się nie wyrównuje", h:"Osąd zostaje po Twojej stronie", foot:"Poza zasięgiem modelu AI potrafi pewnie się mylić. O jakości decyduje człowiek, który to wychwyci.", cards:[
+    {k:"ok", tg:"Twoje", h:"Osąd", p:"W sprawach niejednoznacznych decyduje doświadczenie, nie statystyka."},
+    {k:"ok", tg:"Twoje", h:"Specjalizacja", p:"Znajomość branży i praktyki sądów, której model nie ma."},
+    {k:"ok", tg:"Twoje", h:"Zaufanie", p:"Klient kupuje człowieka, który podpisuje się pod wynikiem."}]},
+  {t:"i3", e:"Model poziomy", h:"Jedna osoba z siłą zespołu"},
+  {t:"cards", e:"Warunek", h:"Właściwe użycie lokalnej AI", foot:"Bez tych warunków zwolnienie zostaje zwolnieniem. Z nimi staje się początkiem praktyki.", cards:[
+    {k:"none", h:"Akta zostają u Ciebie", p:"Model działa na Twoim komputerze. Tajemnica zawodowa nie wyjeżdża do chmury."},
+    {k:"none", h:"Ty zatwierdzasz", p:"Nic nie trafia do klienta bez Twojego sprawdzenia i podpisu."},
+    {k:"none", h:"Jedna specjalizacja", p:"Agent wzmacnia osąd tam, gdzie go masz. Nie zastąpi go tam, gdzie go brak."}]},
+  {t:"cards", e:"Twoja praktyka", h:"Co działa na Twoją korzyść", cards:[
+    {k:"none", h:"Niskie koszty stałe", p:"Bez biura w centrum i bez zespołu. Opłacają się sprawy za małe dla dużej kancelarii."},
+    {k:"none", h:"Cena za wynik", p:"Ryczałt zamiast godzin: klient płaci mniej, a Ty zarabiasz więcej na godzinie pracy."},
+    {k:"none", h:"Tajemnica zawodowa", p:"Agent działa na Twoim komputerze. Akta nie trafiają na cudze serwery."}]},
+  {t:"cards", e:"Uczciwie", h:"Płaski rynek ma swoje reguły", cards:[
+    {k:"hy", tg:"Moja ocena", h:"Narzędzie ma każdy", p:"Także Twój były szef. Przewagą jest to, jak z nim pracujesz."},
+    {k:"hy", tg:"Moja ocena", h:"Ceny spadają", p:"Część zysku trafi do klientów. Wygrywa niski koszt i specjalizacja."},
+    {k:"hy", tg:"Moja ocena", h:"Nowa hierarchia", p:"Liczy się marka osobista, nie struktura firmy. Budujesz ją od pierwszej sprawy."}]},
+  {t:"cards", e:"Granice", h:"Czego agent Ci nie da", cards:[
+    {k:"none", h:"Uprawnień", p:"Reprezentowanie klienta przed sądem w wielu sprawach wymaga wpisu na listę adwokatów lub radców prawnych."},
+    {k:"none", h:"Klientów", p:"Agent nie przyprowadzi zleceń. Pierwszych klientów zdobędziesz własną pracą."},
+    {k:"none", h:"Nieomylności", p:"Model się myli. Każdy cytat, przepis i termin sprawdzasz przed wysłaniem."}]},
+  {t:"cards", e:"Inference Polska", h:"Wykonanie lokalnie, akta u Ciebie", foot:"Agent nie jest prawnikiem: przygotowuje materiał, decyzja należy do Ciebie.", cards:[
+    {k:"none", big:"299 zł", h:"Licencja na rok", p:"Agent działa na Twoim komputerze, bez wysyłania akt."},
+    {k:"none", big:"0 zł", h:"Sprawdzenie komputera", p:"Przed zakupem. Instalator powie, czy komputer da radę."},
+    {k:"none", big:"32 GB", h:"Pamięć RAM", p:"Minimum. Bez karty graficznej analiza trwa dłużej."}]},
+  {t:"cta", e:"Pierwszy krok", h:"Twoja praktyka w&nbsp;modelu poziomym", a:"Rozmowa wstępna: bezpłatna"}
 ]}
 ];
 FILMS.forEach(f=>{ if(N[f.k].length!==f.frames.length) console.error("lektor: zła liczba tekstów", f.id); f.frames.forEach((fr,i)=>fr.n=N[f.k][i]); });
