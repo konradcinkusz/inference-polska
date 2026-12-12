@@ -7,10 +7,11 @@
 2. Usuwa z szablonu elementy oferty wyłączone zmiennymi SHOW_* (GitHub: Settings ->
    Secrets and variables -> Actions -> Variables). Zmienna ma wartość true
    (widoczne) lub false (niewidoczne), wielkość liter nie ma znaczenia. Brak
-   zmiennej oznacza, że element jest widoczny. Inna wartość przerywa budowanie,
+   zmiennej oznacza, że element jest widoczny (wyjątek: DEFAULT_HIDDEN, czyli
+   SHOW_RYNEK i SHOW_RYNEK_OPIS: bez zmiennej ukryte). Inna wartość przerywa budowanie,
    żeby literówka nie zostawiła na stronie elementu, który miał być ukryty.
 3. Sprawdza, czy poza blokami ofert nie zostały frazy ukrytych usług
-   (prototyp, książka, kontrakt programistyczny, szybkie pytanie). Jeśli
+   (prototyp, książka, kontrakt programistyczny, szybkie pytanie, rynek spraw). Jeśli
    zostały, przerywa budowanie z listą miejsc.
 4. Podstawia dane firmy i adres strony (zmienne środowiskowe albo wartości
    domyślne poniżej). Puste pole zamienia się w widoczny znacznik [[TODO: pole]],
@@ -58,18 +59,24 @@ OFFER = {
     "prototyp": "PROTOTYP",
     "ksiazka": "KSIAZKA",
     "kontrakt": "KONTRAKT",
+    "rynek": "RYNEK",
 }
+# zmienne, których brak oznacza "ukryte": nowa sekcja czeka, aż właściciel ją włączy
+DEFAULT_HIDDEN = {"SHOW_RYNEK", "SHOW_RYNEK_OPIS"}
 PAIR = re.compile(r"<!--offer:(\w+):(row|desc)-->(.*?)<!--/offer:\1:\2-->", re.S)
 ANCHOR = re.compile(r'<a\b[^>]*?href="#([^"]+)"[^>]*>(.*?)</a>', re.S)
 EMPTY_OFFER = re.compile(r'<div class="offer">\s*</div>')
 # frazy usług, które nie mogą zostać poza blokami <!--offer:...-->
-HIDDEN_PHRASES = ("prototyp", "książk", "kontrakt programistyczny", "szybkie pytanie", "RATE_SHORT")
+HIDDEN_PHRASES = ("prototyp", "książk", "kontrakt programistyczny", "szybkie pytanie", "RATE_SHORT",
+                  "rynek", "rynku", "ogłoszenie sprawy", "abonament", "prowizj")
 TODO_RE = re.compile(r"\[\[TODO: [^\]]+\]\]")
 
 
 def enabled(name):
     value = os.environ.get(name, "").strip().lower()
-    if value in ("", "true"):
+    if value == "":
+        return name not in DEFAULT_HIDDEN
+    if value == "true":
         return True
     if value == "false":
         return False
