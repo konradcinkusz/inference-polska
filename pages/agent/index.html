@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zatrudnij agenta .NET | Inference Polska</title>
-<meta name="description" content="Agent AI do zadań w C# i .NET pod nadzorem Konrada Cinkusza. Zobacz, jak wygląda zlecenie w Microsoft Teams, przegląd kodu i dwutygodniowy pilotaż B2B.">
+<title>Super zespoły | Inference Polska</title>
+<meta name="description" content="Super zespoły: Twoi pracownicy zarządzają zespołem agentów AI. Agenci pracują w repozytorium, Jira lub Azure Boards i pipeline'ach przez dedykowane MCP. Inference Polska dostarcza środowisko, bezpieczeństwo i utrzymanie.">
 <link rel="canonical" href="{{SITE_URL}}agent/">
 <style>
 :root{--paper:#f7f6f3;--ink:#14171a;--green:#1c5a48;--tint:#eceee8;--rule:#d9d6ce;--muted:#505953;color-scheme:light dark}
@@ -13,6 +13,7 @@
 header,nav,.actions,footer{display:flex;align-items:center;justify-content:space-between;gap:1.3rem;flex-wrap:wrap}header,footer{padding:1.15rem 0;font-size:1rem}a{color:var(--green);text-underline-offset:.25em;display:inline-flex;align-items:center;min-height:44px}a:hover{text-decoration-thickness:3px}a:focus-visible{outline:3px solid var(--green);outline-offset:4px}.brand{font: bold 1.45rem Georgia,serif;text-decoration:none}
 section{border-top:1px solid var(--rule);display:grid;grid-template-columns:31% 1fr;gap:6%;padding:clamp(2rem,5vw,5rem) 0}.intro{grid-template-columns:1.25fr 1fr;align-items:center}h1,h2{font:normal clamp(2rem,3.3vw,3rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:.4em 0;text-wrap:balance}h1{font-size:clamp(3rem,6.6vw,6rem);margin:.24em 0}em{color:var(--green)}p{margin:.5em 0 1em;text-wrap:pretty}.lead{font-size:1.2em;max-width:47ch}.actions{justify-content:flex-start;gap:1.2rem;margin-top:1.6em}.cta{background:var(--green);color:var(--paper);padding:.7em 1.1em;border-radius:4px;text-decoration:none;font-weight:600}.cta:hover{text-decoration:underline}
 small,.label{color:var(--muted);font-size:.92rem}.label{letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--green);font-size:.8rem}aside{background:var(--tint);padding:clamp(1.3rem,3vw,2.7rem);font-size:1rem}aside p,dl>div{border-top:1px solid var(--rule);margin:1em 0 0;padding-top:1em}strong,dt{color:var(--green);font-weight:650}aside strong{display:block;margin-bottom:.3em}dl{margin:0}dl>div{display:grid;grid-template-columns:12rem 1fr;gap:1rem}dl>div:first-child{border:0;margin:0;padding:0}dd{margin:0}dt span{display:block;color:var(--ink)}footer{border-top:1px solid var(--rule)}
+.flow{list-style:none;margin:1.1rem 0 0;padding:0}.flow li{position:relative;display:grid;grid-template-columns:2rem 1fr;gap:.65rem;align-items:start;padding:.8rem 0;border-top:1px solid var(--rule)}.flow li:first-child{border-top:0;padding-top:0}.flow li:last-child{padding-bottom:0}.flow .num{display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--green);color:var(--paper);font-weight:700;font-size:.82rem}.flow b{display:block;color:var(--green);font-size:.98rem}.flow li div span{display:block;font-size:.95rem;color:var(--ink)}.flow li:not(:last-child)::after{content:"↓";position:absolute;left:.62rem;bottom:-.7rem;z-index:1;background:var(--tint);color:var(--green);line-height:1;font-size:.95rem;padding:0 .08rem}.loop-note{border-top:0;padding-top:0;margin:1.1rem 0 0;color:var(--green);font-size:.95rem;font-weight:600}
 @media(max-width:850px){section,dl>div,.intro{grid-template-columns:1fr;gap:1rem}dl>div{gap:.35rem}nav,header,footer,.actions{gap:.2rem 1rem}body{font-size:17px}dt span{display:inline;margin-left:.5em}}
 @media print{body{font-size:12pt}header,footer,.actions{display:none}section{display:block;padding:1em 0}aside,dl>div{break-inside:avoid}h1{font-size:36pt}h2{font-size:22pt}}
 </style>
@@ -21,45 +22,50 @@ small,.label{color:var(--muted);font-size:.92rem}.label{letter-spacing:.1em;text
 <header><a class="brand" href="../">Inference Polska</a><nav aria-label="Oferta"><a href="#praca">Jak pracujemy</a><a href="#mcp">MCP</a><a href="#ceny">Ceny</a><a href="prezentacja/">Prezentacja ↗</a></nav></header>
 <main>
 <section class="intro">
-<div><div class="label">Usługa B2B dla zespołów .NET</div>
-<h1>Zatrudnij<br><em>agenta .NET</em></h1>
-<p class="lead">Zlecasz zadanie w Microsoft Teams. Agent AI przygotowuje kod i testy, korzystając z repozytoriów, zgłoszeń i narzędzi wdrożeniowych przez dedykowane MCP. Osobiście sprawdzam każdą zmianę, zanim trafi do Twojego zespołu.</p>
-<p>Konrad Cinkusz · ponad 10 lat pracy w .NET</p>
+<div><div class="label">Usługa B2B · zarządzane zespoły agentów AI</div>
+<h1>Super<br><em>zespoły</em></h1>
+<p class="lead">Twoi pracownicy zarządzają zespołem agentów AI. Agenci czytają zadania z Jiry lub Azure Boards, pracują w repozytorium i przygotowują pull request. Wy decydujecie, co trafia do kodu.</p>
+<p>Inference Polska · platforma, integracje MCP, bezpieczeństwo i utrzymanie</p>
 <div class="actions"><a class="cta" href="#pilot">Zacznij od pilotażu</a><a href="#ceny">Od 4 900 zł netto / mies.</a></div></div>
-<aside aria-label="Przykładowa rozmowa"><div class="label">Microsoft Teams · przykład rozmowy</div>
-<p><strong>Marta · zespół klienta</strong>Po ponowieniu płatności w koszyku widzę dwa zamówienia. Możesz sprawdzić zgłoszenie ZAM-42?</p>
-<p><strong>Agent .NET · AI</strong>Czy przy ponowieniu z tym samym kluczem API ma zwrócić numer pierwszego zamówienia?</p>
-<p><strong>Marta</strong>Tak. Nowy klucz nadal oznacza nowe zamówienie.</p>
-<p><strong>Konrad · nadzór techniczny</strong>Sprawdziłem oba przypadki i test równoległych żądań. W pull requeście znajdziecie też instrukcję odtworzenia błędu.</p></aside>
+<aside aria-label="Diagram pracy zespołu agentów"><div class="label">Diagram pracy · od zadania do pull requesta</div>
+<ol class="flow">
+<li><span class="num" aria-hidden="true">1</span><div><b>Zadanie</b><span>Jira lub Azure Boards</span></div></li>
+<li><span class="num" aria-hidden="true">2</span><div><b>Analiza</b><span>Agent czyta kod i kryteria</span></div></li>
+<li><span class="num" aria-hidden="true">3</span><div><b>Akceptacja</b><span>Twój pracownik zatwierdza plan</span></div></li>
+<li><span class="num" aria-hidden="true">4</span><div><b>Implementacja</b><span>Agent zmienia kod i pisze testy</span></div></li>
+<li><span class="num" aria-hidden="true">5</span><div><b>Odbiór</b><span>Pull request i decyzja człowieka</span></div></li>
+</ol>
+<p class="loop-note">↺ Przegląd może zawrócić do implementacji.</p></aside>
 </section>
-<section id="praca"><div><div class="label">01 / Współpraca</div><h2>Od zgłoszenia do zmiany w kodzie</h2><a href="prezentacja/">Pokaż prezentację zespołowi →</a></div>
-<dl><div><dt>Twój zespół</dt><dd>Wskazujecie zadanie w Azure DevOps lub Jira i ustalacie kryteria odbioru. Na czacie z agentem możecie dopytać o postęp lub wyjaśnić wymagania.</dd></div>
-<div><dt>Agent .NET</dt><dd>Analizuje kod, proponuje plan i pracuje na osobnej gałęzi. Odtwarza błędy, rozwija integracje REST API i pisze testy regresyjne. Uruchamia kompilację i uzgodnione testy.</dd></div>
-<div><dt>Procedura</dt><dd>Każde zadanie przechodzi przez analizę architektoniczną, plan, implementację, testy, przegląd pull requesta i domknięcie poprawkami. Bramki jakości są częścią workflow, nie dodatkiem.</dd></div>
-<div><dt>Konrad Cinkusz</dt><dd>Z własnego komputera nadzoruję stanowisko, wyjaśniam wątpliwości i sprawdzam kod oraz wyniki testów. Odpowiadam za dostarczone rozwiązanie i poprawki po przeglądzie.</dd></div>
-<div><dt>Odbiór</dt><dd>Dostajecie pull request z opisem zmiany, wynikami kontroli i listą tego, czego nie udało się sprawdzić. Tylko Wasz zespół decyduje o scaleniu i wdrożeniu.</dd></div></dl></section>
+<section id="praca"><div><div class="label">01 / Współpraca</div><h2>Od zadania do pull requesta</h2><a href="prezentacja/">Pokaż prezentację zespołowi →</a></div>
+<dl><div><dt>Twój pracownik</dt><dd>Wskazuje zadanie w Jira lub Azure Boards, opisuje kryteria i odpowiada na pytania. Zarządza priorytetem i odbiera wynik. Drobne błędy może zgłosić przez Teams.</dd></div>
+<div><dt>Start</dt><dd>Polecenie: „Masz zrobić to, co opisałem w zadaniu na Jirze w tym elemencie”. Agent pobiera zgłoszenie przez MCP i od razu wchodzi w pętlę pracy.</dd></div>
+<div><dt>Zespół agentów AI</dt><dd>Analityk, programista, tester i reviewer pracują na osobnej gałęzi. Korzystają z repozytorium, zgłoszeń i pipeline'ów przez MCP.</dd></div>
+<div><dt>Procedura</dt><dd>Każde zadanie przechodzi przez analizę architektoniczną, plan, implementację, testy, przegląd pull requesta i domknięcie poprawkami. Bramki jakości są częścią workflow.</dd></div>
+<div><dt>Inference Polska</dt><dd>Dostarcza dedykowane stanowisko, agentów, integracje, zabezpieczenia i utrzymanie. Zapewnia, że agenci działają w granicach uprawnień.</dd></div>
+<div><dt>Odbiór</dt><dd>Pull request z opisem, testami i listą ryzyk. Twój pracownik decyduje o scaleniu i wdrożeniu.</dd></div></dl></section>
 <section><div><div class="label">02 / Stanowisko</div><h2>Dedykowana maszyna fizyczna</h2></div>
-<div><p><strong>Standard: bare metal.</strong> Każdy klient ma osobną fizyczną maszynę, nie współdzieloną z innymi. Zapewniam komputer, środowisko programistyczne, uzgodnione licencje, modele i utrzymanie. Oddzielam kod, sesje oraz pamięć klientów.</p>
-<p>Lokalne modele na tej maszynie obniżają koszt tokenów i mogą zwiększyć liczbę równoległych zadań. Limit wyznacza sprzęt, czas testów i mój nadzór; trudniejsze zadania mogą korzystać z zatwierdzonego API.</p>
-<p><strong>Teams i Microsoft Entra ID.</strong> W pilotażu proponuję czat bezpośredni z aplikacją oznaczoną jako AI. Jej instalację, tożsamość techniczną, VPN i dostęp do repozytorium uzgadniamy z Waszym IT. Ja korzystam z osobnego, imiennego konta. Aplikacja nie jest kontem gościa.</p>
-<p><strong>Granice dostępu.</strong> Agent pracuje tylko w uzgodnionych zasobach, bez dostępu do produkcji i bez prawa zatwierdzania własnych zmian. Ustalamy szyfrowanie dysku, ochronę urządzenia, rejestr działań, odcięcie dostępu i usunięcie danych po współpracy.</p>
+<div><p><strong>Standard: bare metal.</strong> Każdy zespół agentów ma osobną fizyczną maszynę, nie współdzieloną z innymi klientami. Zapewniamy komputer, środowisko programistyczne, uzgodnione licencje, modele i utrzymanie. Kod, sesje i pamięć klientów są rozdzielone.</p>
+<p>Lokalne modele na tej maszynie obniżają koszt tokenów i mogą zwiększyć liczbę równoległych zadań. Limit wyznacza sprzęt, czas testów i dostępność zespołu; trudniejsze zadania mogą korzystać z zatwierdzonego API.</p>
+<p><strong>Teams i Microsoft Entra ID.</strong> W pilotażu proponujemy czat bezpośredni z aplikacją oznaczoną jako AI. Jej instalację, tożsamość techniczną, VPN i dostęp do repozytorium uzgadniamy z Waszym IT. Inference Polska korzysta z osobnego, imiennego konta. Aplikacja nie jest kontem gościa.</p>
+<p><strong>Granice dostępu.</strong> Agenci pracują tylko w uzgodnionych zasobach, bez dostępu do produkcji i bez prawa zatwierdzania własnych zmian. Ustalamy szyfrowanie dysku, ochronę urządzenia, rejestr działań, odcięcie dostępu i usunięcie danych po współpracy.</p>
 <p><strong>Gdzie trafia kod?</strong> Przed startem wybieramy model lokalny albo zatwierdzonego dostawcę i określamy, co wolno do niego wysłać. Lokalny model nie oznacza pracy offline: Teams i zdalne repozytorium nadal korzystają z sieci.</p></div></section>
 <section id="mcp"><div><div class="label">03 / Dedykowane MCP</div><h2>Cała infrastruktura, nie tylko czat</h2><small>Model Context Protocol: każdy system ma osobny serwer MCP i własne uprawnienia.</small></div>
-<div><dl><div><dt>Repozytoria</dt><dd>GitHub, Bitbucket, Azure Repos: kod, historia, gałęzie, pull requesty i komentarze. Agent pracuje na osobnej gałęzi; scalenie należy do Waszego zespołu.</dd></div>
+<div><dl><div><dt>Repozytoria</dt><dd>GitHub, Bitbucket, Azure Repos: kod, historia, gałęzie, pull requesty i komentarze. Agenci pracują na osobnej gałęzi; scalenie należy do Twojego pracownika.</dd></div>
 <div><dt>Praca</dt><dd>Jira, Azure Boards: czytanie zgłoszeń i komentarzy, zadawanie pytań biznesowych, aktualizacja opisu po akceptacji. Zmiana priorytetu lub zakresu wymaga zgody.</dd></div>
 <div><dt>Dostawa</dt><dd>AKS, TeamCity, Octopus: logi, statusy, manifesty i propozycje zmian pipeline'ów. Wdrożenia produkcyjne przechodzą przez zatwierdzony pipeline.</dd></div>
-<div><dt>Zasady</dt><dd>Agent nie dostaje surowych kluczy. Każde wywołanie przechodzi przez bramkę MCP z rejestrem, limitem projektu i odczytem domyślnym. Zapisy wymagają polityki lub mojej akceptacji.</dd></div></dl></div></section>
-<section id="ceny"><div><div class="label">04 / Abonament B2B</div><h2>Wybierz zakres prac</h2><small>Proponowane ceny miesięczne netto. Każdy wariant obejmuje dedykowaną maszynę fizyczną i mój nadzór.</small></div>
-<div><dl><div><dt>Agent Maintenance<span>4 900 zł</span></dt><dd>Poprawki błędów, uzupełnianie testów, dokumentacja i niewielkie zmiany w istniejących modułach.</dd></div>
-<div><dt>Agent Developer<span>8 900 zł</span></dt><dd>Regularna praca nad funkcjami z backlogu, integracje API i refaktoryzacja w C#, ASP.NET Core, EF Core i SQL Server.</dd></div>
-<div><dt>Agent Dedicated<span>12 900 zł</span></dt><dd>Rozszerzony nadzór inżynierski, indywidualna konfiguracja narzędzi i ustalony czas reakcji.</dd></div>
-<div><dt>Agent Private<span>Wycena indywidualna</span></dt><dd>Lokalne modele oraz infrastruktura dostosowana do wymagań bezpieczeństwa klienta.</dd></div></dl>
-<p><strong>Budżet modeli.</strong> Abonament zawiera ustalony miesięczny limit zużycia modeli. W panelu widzisz koszt każdego zadania i pozostały budżet; po wyczerpaniu zadania zatrzymują się do Twojej decyzji. Klucze dostawców zostają po mojej stronie, więc nie musisz zakładać konta u dostawcy modeli.</p>
-<p>W ofercie określamy limit równoległych zadań, budżet modeli i czas mojego zaangażowania. Abonament nie gwarantuje wydajności pełnego etatu ani nieograniczonego użycia API.</p></div></section>
+<div><dt>Zasady</dt><dd>Agenci nie dostają surowych kluczy. Każde wywołanie przechodzi przez bramkę MCP z rejestrem, limitem projektu i odczytem domyślnym. Zapisy wymagają polityki lub akceptacji człowieka.</dd></div></dl></div></section>
+<section id="ceny"><div><div class="label">04 / Abonament B2B</div><h2>Wybierz zakres prac</h2><small>Proponowane ceny miesięczne netto. Każdy wariant obejmuje dedykowaną maszynę fizyczną i utrzymanie.</small></div>
+<div><dl><div><dt>Zespół Maintenance<span>4 900 zł</span></dt><dd>Poprawki błędów, uzupełnianie testów, dokumentacja i niewielkie zmiany w istniejących modułach.</dd></div>
+<div><dt>Zespół Developer<span>8 900 zł</span></dt><dd>Regularna praca nad funkcjami z backlogu, integracje API i refaktoryzacja w C#, ASP.NET Core, EF Core i SQL Server.</dd></div>
+<div><dt>Zespół Dedicated<span>12 900 zł</span></dt><dd>Rozszerzony zakres agentów, indywidualna konfiguracja narzędzi i ustalony czas reakcji.</dd></div>
+<div><dt>Zespół Private<span>Wycena indywidualna</span></dt><dd>Lokalne modele oraz infrastruktura dostosowana do wymagań bezpieczeństwa klienta.</dd></div></dl>
+<p><strong>Budżet modeli.</strong> Abonament zawiera ustalony miesięczny limit zużycia modeli. W panelu widzisz koszt każdego zadania i pozostały budżet; po wyczerpaniu zadania zatrzymują się do Twojej decyzji. Klucze dostawców zostają po stronie Inference Polska, więc nie musisz zakładać konta u dostawcy modeli.</p>
+<p>W ofercie określamy limit równoległych zadań, budżet modeli i zakres wsparcia. Abonament nie gwarantuje wydajności pełnego etatu ani nieograniczonego użycia API.</p></div></section>
 <section id="pilot"><div><div class="label">05 / Płatny pilotaż</div><h2>Dwa tygodnie w jednym module</h2></div>
-<div><p>Na bezpłatną rozmowę przynieś opis jednego błędu bez kodu i danych klientów. Przed rozpoczęciem uzgodnimy cenę pilotażu, kryteria odbioru, poufność, prawa do kodu i odpowiedzialność za poprawki.</p>
-<p>Po dwóch tygodniach porównamy liczbę ukończonych i przyjętych zadań, poprawki po przeglądzie, czas mojego nadzoru oraz koszt przyjętej zmiany. Na tej podstawie zdecydujesz, czy warto kontynuować.</p>
-<div class="actions"><a class="cta" href="https://calendar.app.google/HVZyAXuq3Zz44hgc6">Umów rozmowę wstępną</a><a href="mailto:{{EMAIL_KONTAKT}}?subject=Pilota%C5%BC%20.NET">{{EMAIL_KONTAKT}}</a></div></div></section>
+<div><p>Na bezpłatną rozmowę przynieś opis jednego zadania bez kodu i danych klientów. Przed rozpoczęciem uzgodnimy cenę pilotażu, kryteria odbioru, poufność, prawa do kodu i odpowiedzialność za poprawki.</p>
+<p>Po dwóch tygodniach porównamy liczbę ukończonych i przyjętych zadań, poprawki po przeglądzie, czas pracy Twojego pracownika oraz koszt przyjętej zmiany. Na tej podstawie zdecydujesz, czy warto kontynuować.</p>
+<div class="actions"><a class="cta" href="https://calendar.app.google/HVZyAXuq3Zz44hgc6">Umów rozmowę wstępną</a><a href="mailto:{{EMAIL_KONTAKT}}?subject=Super%20zespo%C5%82y">{{EMAIL_KONTAKT}}</a></div></div></section>
 </main>
 <footer><span>{{FIRMA_NAZWA_CEIDG}} · NIP {{NIP}}</span><span><a href="prezentacja/">Prezentacja usługi ↗</a> · <a href="../prywatnosc/">Informacja o przetwarzaniu danych</a></span></footer>
 </body></html>

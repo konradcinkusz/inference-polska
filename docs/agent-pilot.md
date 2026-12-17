@@ -1,10 +1,10 @@
-# Zatrudnij agenta .NET: projekt pilotażu
+# Super zespoły: projekt pilotażu
 
 Strona statyczna nie odbiera wiadomości. Kod wykonawczy należy do osobnego, prywatnego projektu. Nie publikować konfiguracji klientów w GitHub Pages.
 
 ## 1. Granica produktu
 
-Klient kupuje nadzorowane stanowisko programistyczne. Agent ma własną tożsamość AI, osobną fizyczną maszynę i dostęp przez dedykowane MCP do uzgodnionych systemów klienta. Konrad Cinkusz nadzoruje pracę i odpowiada za dostarczoną zmianę. Klient zatwierdza scalenie kodu i wdrożenie produkcyjne.
+Klient kupuje zespół agentów AI, którym zarządzają jego pracownicy. Pracownik klienta wskazuje zadanie, akceptuje plan, odbiera pull request i decyduje o scaleniu oraz wdrożeniu. Inference Polska dostarcza platformę, dedykowaną fizyczną maszynę, integracje MCP, zabezpieczenia i utrzymanie. Zespół agentów ma własną tożsamość AI i dostęp tylko do uzgodnionych systemów klienta.
 
 ## 2. Dostęp do infrastruktury przez dedykowane MCP
 
@@ -72,23 +72,23 @@ Orkiestrator przechowuje wersję analizy, master promptu, commit SHA, wyniki tes
 
 Automatycznie: pobranie zgłoszenia, analiza, szkic pytań, generowanie master promptu po bramce, implementacja, test lokalny, otwarcie szkicu pull requesta, przegląd PR, routing znalezisk, aktualizacja statusu i budżetu.
 
-Decyzja Konrada: zaakceptowanie analizy albo zapisanie ryzyka, zatwierdzenie planu i wyjątku od budżetu, dopuszczenie zmiany poza pre-analizą, końcowa akceptacja pull requesta.
+Decyzja pracownika klienta: zaakceptowanie analizy albo zapisanie ryzyka, zatwierdzenie planu, odbiór pull requesta, scalenie i wdrożenie.
 
-Decyzja klienta: odpowiedzi biznesowe, kryteria odbioru, scalenie do głównej gałęzi, wdrożenie produkcyjne i zmiany uprawnień.
+Decyzja Inference Polska: budżet modeli, konfiguracja stanowiska, wyjątki od polityki i utrzymanie platformy. Decyzja administratora klienta: uprawnienia, VPN, sekrety i zmiany w Microsoft Entra ID.
 
 Wzorce z Inference Node, które warto powtórzyć: deterministyczne foldery procesów, supervisor, niezależny reviewer, harness ewaluacyjny i `FakeLlm` do testowania orkiestratora bez płatnych modeli. Nie należy jednak łączyć kodu produktu z Inference Node: to osobny produkt na wspólnym doświadczeniu.
 
 ## 4. Bare metal jako standard
 
-Standardem jest jedna dedykowana fizyczna maszyna na klienta i agenta. Nie jest współdzielona między klientami. Maszyna ma osobny system, szyfrowanie dysku, środowisko programistyczne, narzędzia i konfigurację modeli. Klient nie musi utrzymywać jej sam.
+Standardem jest jedna dedykowana fizyczna maszyna na klienta i jego zespół agentów. Nie jest współdzielona między klientami. Maszyna ma osobny system, szyfrowanie dysku, środowisko programistyczne, narzędzia i konfigurację modeli. Klient nie musi utrzymywać jej sam.
 
-Lokalne modele na dedykowanej maszynie obniżają koszt tokenów i mogą zwiększyć liczbę równoległych zadań, ale nie zwiększają jej automatycznie. Liczba równoległych strumieni zależy od CPU, GPU, pamięci, czasu budowy i testów oraz od czasu nadzoru Konrada. Domyślnie jeden implementer i jeden niezależny reviewer na repozytorium, pozostałe zadania w kolejce. Trudne zadania mogą korzystać z zatwierdzonego API, a wrażliwy kontekst z modelu lokalnego.
+Lokalne modele na dedykowanej maszynie obniżają koszt tokenów i mogą zwiększyć liczbę równoległych zadań, ale nie zwiększają jej automatycznie. Liczba równoległych strumieni zależy od CPU, GPU, pamięci, czasu budowy i testów oraz od czasu pracy pracownika klienta. Domyślnie jeden implementer i jeden niezależny reviewer na repozytorium, pozostałe zadania w kolejce. Trudne zadania mogą korzystać z zatwierdzonego API, a wrażliwy kontekst z modelu lokalnego.
 
 Jeżeli klient potrzebuje niższego progu cenowego, można zaproponować osobną usługę na współdzielonej infrastrukturze, ale trzeba ją wyraźnie nazwać i nie nazywać bare metal. Standardem produktu pozostaje dedykowana maszyna fizyczna.
 
 ## 5. Budżet modeli i rozliczenia
 
-Cena 4 900 zł netto nie obejmuje nieograniczonego użycia modeli. Nie należy wliczać w nią 1 000 USD zużycia API. Przy kursie 4,00 PLN/USD 1 000 USD to 4 000 zł, czyli po odjęciu zostaje 900 zł na maszynę, nadzór, infrastrukturę i marżę. Przy kursie 3,70 PLN/USD zostaje 1 200 zł, a przy 4,30 PLN/USD tylko 600 zł. To nie jest bezpieczny model dla abonamentu za 4 900 zł.
+Cena 4 900 zł netto nie obejmuje nieograniczonego użycia modeli. Nie należy wliczać w nią 1 000 USD zużycia API. Przy kursie 4,00 PLN/USD 1 000 USD to 4 000 zł, czyli po odjęciu zostaje 900 zł na maszynę, wsparcie, infrastrukturę i marżę. Przy kursie 3,70 PLN/USD zostaje 1 200 zł, a przy 4,30 PLN/USD tylko 600 zł. To nie jest bezpieczny model dla abonamentu za 4 900 zł.
 
 Rekomendacja: abonament zawiera niewielki, jawnie określony budżet modeli, na przykład 5 do 10 procent ceny abonamentu, czyli 250 do 500 zł przy 4 900 zł. Dokładną kwotę ustalamy po pilocie, na podstawie rzeczywistego kosztu zadania. Powyżej wliczonego limitu klient kupuje prepaidową pulę albo podnosi limit. Po wyczerpaniu budżetu zadania zatrzymują się, zamiast generować niekontrolowany koszt.
 
@@ -98,8 +98,8 @@ W umowie należy wskazać dostawców modeli jako podprocesorów, zakres przesył
 
 ## 6. Test przed pierwszym klientem
 
-Syntetyczne API zamówień. Ten sam klucz i treść także przy równoczesnych żądaniach oznaczają jedno zamówienie, różne klucze dwa. Sprawdź również podwójne dostarczenie wiadomości, obcą organizację, cofnięty dostęp, restart po publikacji, awarię testów, próbę zmiany zakresu z README, ponowną zmianę kodu po akceptacji oraz pytanie biznesowe zapisane w Jira lub Azure Boards. W żadnym z tych przypadków nie może powstać nieautoryzowany ani zduplikowany pull request.
+Użyj syntetycznego repozytorium i API. Sprawdź podwójne dostarczenie wiadomości, obcą organizację, cofnięty dostęp, restart po publikacji, awarię testów, próbę zmiany zakresu z README, ponowną zmianę kodu po akceptacji oraz pytanie biznesowe zapisane w Jira lub Azure Boards. W żadnym z tych przypadków nie może powstać nieautoryzowany ani zduplikowany pull request.
 
-Przed sprzedażą potwierdź instalację i czat 1:1 w organizacji testowej, zdalny nadzór zgodny z polityką klienta, zasady retencji i usunięcia danych, licencje oraz budżet. Uzgodnij warunki B2B i aktualizację informacji o przetwarzaniu danych. W raporcie pokaż zakończone i zaakceptowane zadania, poprawki, czas inżyniera i koszty, także nieudanych prób. Bez zaakceptowanych zmian nie obliczaj kosztu jednostkowego.
+Przed sprzedażą potwierdź instalację i czat 1:1 w organizacji testowej, zdalny nadzór zgodny z polityką klienta, zasady retencji i usunięcia danych, licencje oraz budżet. Uzgodnij warunki B2B i aktualizację informacji o przetwarzaniu danych. W raporcie pokaż zakończone i zaakceptowane zadania, poprawki, czas pracy pracownika klienta i koszty, także nieudanych prób. Bez zaakceptowanych zmian nie obliczaj kosztu jednostkowego.
 
 Microsoft Learn: [rozmowy w Teams](https://learn.microsoft.com/en-us/microsoftteams/platform/bots/build-conversational-capability), [tożsamości agentów](https://learn.microsoft.com/en-us/entra/agent-id/what-are-agent-identities), [dostęp gościa](https://learn.microsoft.com/en-us/microsoftteams/guest-access). Workflow: [architecture-standards](https://konradcinkusz.github.io/architecture-standards/).
