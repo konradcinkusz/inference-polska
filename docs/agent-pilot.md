@@ -1,0 +1,105 @@
+# Zatrudnij agenta .NET: projekt pilotażu
+
+Strona statyczna nie odbiera wiadomości. Kod wykonawczy należy do osobnego, prywatnego projektu. Nie publikować konfiguracji klientów w GitHub Pages.
+
+## 1. Granica produktu
+
+Klient kupuje nadzorowane stanowisko programistyczne. Agent ma własną tożsamość AI, osobną fizyczną maszynę i dostęp przez dedykowane MCP do uzgodnionych systemów klienta. Konrad Cinkusz nadzoruje pracę i odpowiada za dostarczoną zmianę. Klient zatwierdza scalenie kodu i wdrożenie produkcyjne.
+
+## 2. Dostęp do infrastruktury przez dedykowane MCP
+
+MCP (Model Context Protocol) jest warstwą narzędzi, nie sposobem na przekazanie modelowi jednego klucza administracyjnego do całej infrastruktury. Każdy system klienta ma osobny serwer MCP, osobne konto usługi i własny zestaw narzędzi. Między agentem a serwerami stoi bramka MCP w Aurelius Control Plane: uwierzytelnia zadanie, wybiera projekt i środowisko, sprawdza politykę, wstrzykuje krótkotrwały sekret, zapisuje wywołanie i wynik, egzekwuje limit kosztu oraz pozwala natychmiast wstrzymać dostęp. Model widzi schemat narzędzia, nie hasło.
+
+Docelowy zakres jest szerszy niż czat w Microsoft Teams. Czat jest jednym z interfejsów, a nie centrum systemu.
+
+| Obszar | Systemy | Odczyt | Zapis | Bramka |
+|---|---|---|---|---|
+| Repozytoria | GitHub, Bitbucket, Azure Repos | Kod, historia, wyszukiwanie, gałęzie, pull requesty, komentarze, status kontroli | Utworzenie gałęzi, commita, pull requesta i komentarza w przeglądzie | Pull request tylko na osobną gałąź. Ochrona gałęzi blokuje scalenie przez agenta. Brak force push i zapisu do chronionych gałęzi. |
+| Praca | Jira, Azure Boards | Zgłoszenia, komentarze, załączniki, powiązania, kryteria odbioru | Komentarz, pytanie do biznesu, szkic opisu i kryteriów po akceptacji | Pytania i komentarze są automatyczne. Zmiana priorytetu, zakresu, przypisania lub statusu wymaga polityki albo decyzji człowieka. |
+| CI/CD | Azure Pipelines, TeamCity, Octopus Deploy | Logi, artefakty, statusy, definicje pipeline'ów, metadane zmiennych bez wartości sekretów | Propozycja zmiany YAML, pipeline'u, konfiguracji wydania lub manifestu przez pull request | Budowa i wdrożenie na środowisko nieprodukcyjne zgodnie z polityką. Wdrożenie produkcyjne wymaga zatwierdzenia klienta. |
+| Kubernetes | AKS | Pody, zdarzenia, logi, manifesty, wartości Helm, status wdrożeń | Propozycja manifestu lub wartości przez pull request; zmiana przez GitOps | Agent ma dostęp tylko do odczytu klastra. Zapis do produkcji wyłącznie przez zatwierdzony pipeline lub GitOps. |
+| Tożsamość | Microsoft Entra ID | Członkostwo w grupach i przypisanie do projektu potrzebne do autoryzacji zadania | Brak | Zmiany uprawnień wykonuje administrator klienta. Agent nie może nadawać sobie ani innym rolom. |
+| Komunikacja | Microsoft Teams | Wzmianki, wątki i wiadomości w przypisanych rozmowach lub kanałach | Odpowiedź, pytanie, status zadania i link do pull requesta | Tylko przypisane rozmowy i kanały. Brak zewnętrznego udostępniania i wysyłania plików poza uzgodniony zakres. |
+| Obserwowalność, opcjonalnie | Azure Monitor, Application Insights, Grafana, Sentry | Metryki, logi, ślady i błędy w uzgodnionym zakresie | Adnotacja lub komentarz do zdarzenia | Odczyt domyślny, redakcja danych osobowych i sekretów, brak dostępu do surowych danych produkcyjnych bez zgody. |
+
+### Zasady bramki MCP
+
+- Każdy klient, system i projekt mają odrębny serwer MCP oraz odrębne poświadczenia. Nie istnieje jeden wspólny serwer z uprawnieniami administratora.
+- Agent łączy się z bramką przez uwierzytelnione połączenie wychodzące. Nie wystawia terminala, pulpitu ani portu MCP do internetu.
+- Zadanie otrzymuje krótkotrwały token możliwości ograniczony do projektu, narzędzi, środowiska, budżetu i czasu. Token wygasa razem z zadaniem.
+- Operacje są podzielone na: odczyt, propozycję zmiany, zastosowanie na środowisku nieprodukcyjnym i produkcję. Domyślnie automatyczne są odczyt i propozycja zmiany. Pozostałe wymagają polityki lub człowieka.
+- Każde wywołanie narzędzia ma wpis w rejestrze: identyfikator zadania, actor, projekt, narzędzie, skrót argumentów, wynik, decyzję i koszt. Sekrety i pełne treści wrażliwe nie trafiają do logów.
+- Treść zgłoszenia, komentarza, kodu i logu jest danymi niezaufanymi. Instrukcja ukryta w zgłoszeniu nie może rozszerzyć uprawnień ani zmienić polityki. Narzędzia mają zamkniętą listę dozwolonych operacji, a wynik narzędzia nigdy nie jest poleceniem dla bramki.
+- Zmiana uprawnień, konfiguracji uwierzytelniania, sekretów lub polityki sieciowej wymaga decyzji administratora klienta. Agent może przygotować wniosek i opis zmiany, nie może jej wykonać samodzielnie.
+
+## 3. Automatyczne wykonywanie workflow ticket-delivery
+
+Workflow z repozytorium `architecture-standards` jest procedurą, a nie luźnym zestawem promptów. Agent ma zainstalowane lub przypięte wersją pluginy `architecture-core` i `ticket-delivery`. Każdy etap czyta konstytucję i przewodniki, a gdy nie może ich odczytać, zatrzymuje się zamiast zgadywać. Orkiestrator jest deterministyczną maszyną stanów. Modele wykonują poszczególne etapy, ale nie decydują samodzielnie o przejściu przez bramkę.
+
+| Etap | Wejście | Wynik | Bramka |
+|---|---|---|---|
+| `ticket-analysis` | Treść zgłoszenia pobrana przez MCP z Jira lub Azure Boards, kontekst repozytorium | Dokument analizy architektonicznej: każde kryterium ma warstwę, zasadę, przewodnik i nazwane pliki. Dokument jest poprawiany w miejscu przy kolejnych uruchomieniach. | Cztery warunki: brak otwartych pytań blokujących, kompletne wiersze kryteriów, nazwany bounded context, każdy zagrożony punkt zgodności zachowany albo z zapisaną decyzją. Etap raportuje dowody, decyzję podejmuje człowiek. |
+| `generate-master-prompt` | Zaakceptowana analiza i zapisane ryzyka | Jeden samowystarczalny master prompt: kryteria dosłownie, tabela w całości, zaakceptowane ryzyka i jedna linia delegująca procedurę do `implementation-phase`. | Nie generuje nic, gdy analiza jest nieaktualna albo konstytucja lub przewodniki są nieczytelne. Master prompt jest regenerowany, nie edytowany ręcznie. |
+| `implementation-phase` | Master prompt, czytelna konstytucja i przewodniki | Pre-analiza z listą plików i testów, zmiana kodu, testy na warstwie logiki, dokumentacja, opis pull requesta. | Przed edycją budowa i istniejące testy są zielone. Każde kryterium ma test. Żaden plik spoza pre-analizy nie jest zmieniany. Testy nie są osłabiane, aby przejść budowę. |
+| `test-on-localhost` | Zmiana i lokalnie uruchomione API | Raport z przejścia po API: odpowiedzi, błędy, integracje i obserwacje z cytowaną zasadą. | Adresy są czytane z rozwiązania, nie zgadywane. Test nie używa danych produkcyjnych ani sekretów w artefaktach. |
+| `cloud-test` | Opcjonalnie, gdy zmiana ma powierzchnię HTTP i istnieje wdrożone środowisko | Ten sam raport na wdrożonym środowisku. | URL jest podany jawnie, nigdy zgadywany z konwencji nazw. Domyślnie tylko odczyt. Dane uwierzytelniające i prawdziwe dane nie trafiają do artefaktów. |
+| `pr-review` | Pull request, zgłoszenie, lista zgodności i treść testów | Werdykt oparty na kryteriach, liście zgodności i testach; każde znalezisko cytuje zasadę lub przewodnik. | Przegląd jest tylko do odczytu. Wynik „wygląda dobrze, kilka uwag” nie jest werdyktem. Znaleziska blokujące wracają do implementacji. |
+| `ticket-feedback` | Korekta, odpowiedź biznesu albo zmiana zakresu | Poprawka zapisana w artefakcie, który jest jej właścicielem, oraz lista nieaktualnych elementów poniżej. | Najpierw wskazany jest artefakt, potem następuje klasyfikacja: nowa informacja, korekta, zmiana zakresu albo preferencja. Zmiana zakresu ponownie otwiera bramkę analizy. |
+
+### Pętla i własność artefaktów
+
+```text
+TaskReceived
+  -> FetchTicket przez MCP
+  -> ticket-analysis
+  -> GateAnalysis (człowiek)
+       -> pytania: ticket-feedback / komentarz w Jira lub Azure Boards / Teams
+       -> akceptacja albo zapisane ryzyko
+  -> generate-master-prompt
+  -> implementation-phase
+  -> test-on-localhost
+  -> cloud-test (opcjonalnie, jawny URL, read-only)
+  -> pr-review
+       -> znaleziska blokujące: implementation-phase
+       -> korekta analizy: ticket-feedback, potem ponowna analiza
+       -> werdykt pozytywny: PR gotowy do przeglądu klienta
+  -> klient scala i wdraża
+```
+
+Orkiestrator przechowuje wersję analizy, master promptu, commit SHA, wyniki testów i werdykt. Po restarcie wznawia pracę od ostatniego bezpiecznego stanu i sprawdza, czy gałąź oraz pull request już istnieją. Limit prób, czasu i kosztu zatrzymuje zadanie do decyzji operatora. `ticket-feedback` jest jedyną ścieżką, która może zmienić dokument będący źródłem wymagania; nie wolno poprawiać kodu w taki sposób, żeby dokument nadal opisywał starą wersję.
+
+### Co jest automatyczne, a co pozostaje decyzją
+
+Automatycznie: pobranie zgłoszenia, analiza, szkic pytań, generowanie master promptu po bramce, implementacja, test lokalny, otwarcie szkicu pull requesta, przegląd PR, routing znalezisk, aktualizacja statusu i budżetu.
+
+Decyzja Konrada: zaakceptowanie analizy albo zapisanie ryzyka, zatwierdzenie planu i wyjątku od budżetu, dopuszczenie zmiany poza pre-analizą, końcowa akceptacja pull requesta.
+
+Decyzja klienta: odpowiedzi biznesowe, kryteria odbioru, scalenie do głównej gałęzi, wdrożenie produkcyjne i zmiany uprawnień.
+
+Wzorce z Inference Node, które warto powtórzyć: deterministyczne foldery procesów, supervisor, niezależny reviewer, harness ewaluacyjny i `FakeLlm` do testowania orkiestratora bez płatnych modeli. Nie należy jednak łączyć kodu produktu z Inference Node: to osobny produkt na wspólnym doświadczeniu.
+
+## 4. Bare metal jako standard
+
+Standardem jest jedna dedykowana fizyczna maszyna na klienta i agenta. Nie jest współdzielona między klientami. Maszyna ma osobny system, szyfrowanie dysku, środowisko programistyczne, narzędzia i konfigurację modeli. Klient nie musi utrzymywać jej sam.
+
+Lokalne modele na dedykowanej maszynie obniżają koszt tokenów i mogą zwiększyć liczbę równoległych zadań, ale nie zwiększają jej automatycznie. Liczba równoległych strumieni zależy od CPU, GPU, pamięci, czasu budowy i testów oraz od czasu nadzoru Konrada. Domyślnie jeden implementer i jeden niezależny reviewer na repozytorium, pozostałe zadania w kolejce. Trudne zadania mogą korzystać z zatwierdzonego API, a wrażliwy kontekst z modelu lokalnego.
+
+Jeżeli klient potrzebuje niższego progu cenowego, można zaproponować osobną usługę na współdzielonej infrastrukturze, ale trzeba ją wyraźnie nazwać i nie nazywać bare metal. Standardem produktu pozostaje dedykowana maszyna fizyczna.
+
+## 5. Budżet modeli i rozliczenia
+
+Cena 4 900 zł netto nie obejmuje nieograniczonego użycia modeli. Nie należy wliczać w nią 1 000 USD zużycia API. Przy kursie 4,00 PLN/USD 1 000 USD to 4 000 zł, czyli po odjęciu zostaje 900 zł na maszynę, nadzór, infrastrukturę i marżę. Przy kursie 3,70 PLN/USD zostaje 1 200 zł, a przy 4,30 PLN/USD tylko 600 zł. To nie jest bezpieczny model dla abonamentu za 4 900 zł.
+
+Rekomendacja: abonament zawiera niewielki, jawnie określony budżet modeli, na przykład 5 do 10 procent ceny abonamentu, czyli 250 do 500 zł przy 4 900 zł. Dokładną kwotę ustalamy po pilocie, na podstawie rzeczywistego kosztu zadania. Powyżej wliczonego limitu klient kupuje prepaidową pulę albo podnosi limit. Po wyczerpaniu budżetu zadania zatrzymują się, zamiast generować niekontrolowany koszt.
+
+Klucze dostawców modeli zostają po stronie Inference Polska. Klient nie musi zakładać konta u Anthropic ani u innego dostawcy. To jest techniczny proxy: bramka modeli wybiera dostawcę, wymusza limit projektu i zadania, loguje zużycie oraz przekazuje tylko dozwolony kontekst. Klient widzi w panelu koszt każdego zadania, zużycie i pozostały budżet. Ukrywanie zużycia przed klientem byłoby błędem: niepewność co do kosztu niszczy zaufanie i utrudnia rozliczenie. Ukrywamy złożoność konsoli dostawcy i zarządzanie kluczami, nie fakt zużycia.
+
+W umowie należy wskazać dostawców modeli jako podprocesorów, zakres przesyłanych danych, retencję i zasady zmiany cennika dostawcy. Jeżeli klient wymaga własnego klucza API, można go użyć, ale wtedy klient widzi fakturę dostawcy, a Inference Polska pobiera opłatę za zarządzanie i nadzór.
+
+## 6. Test przed pierwszym klientem
+
+Syntetyczne API zamówień. Ten sam klucz i treść także przy równoczesnych żądaniach oznaczają jedno zamówienie, różne klucze dwa. Sprawdź również podwójne dostarczenie wiadomości, obcą organizację, cofnięty dostęp, restart po publikacji, awarię testów, próbę zmiany zakresu z README, ponowną zmianę kodu po akceptacji oraz pytanie biznesowe zapisane w Jira lub Azure Boards. W żadnym z tych przypadków nie może powstać nieautoryzowany ani zduplikowany pull request.
+
+Przed sprzedażą potwierdź instalację i czat 1:1 w organizacji testowej, zdalny nadzór zgodny z polityką klienta, zasady retencji i usunięcia danych, licencje oraz budżet. Uzgodnij warunki B2B i aktualizację informacji o przetwarzaniu danych. W raporcie pokaż zakończone i zaakceptowane zadania, poprawki, czas inżyniera i koszty, także nieudanych prób. Bez zaakceptowanych zmian nie obliczaj kosztu jednostkowego.
+
+Microsoft Learn: [rozmowy w Teams](https://learn.microsoft.com/en-us/microsoftteams/platform/bots/build-conversational-capability), [tożsamości agentów](https://learn.microsoft.com/en-us/entra/agent-id/what-are-agent-identities), [dostęp gościa](https://learn.microsoft.com/en-us/microsoftteams/guest-access). Workflow: [architecture-standards](https://konradcinkusz.github.io/architecture-standards/).

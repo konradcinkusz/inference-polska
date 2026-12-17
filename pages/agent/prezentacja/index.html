@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zatrudnij agenta .NET | Prezentacja Inference Polska</title>
+<link rel="canonical" href="{{SITE_URL}}agent/prezentacja/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101412;color:#f7f6f3;font:17px 'Segoe UI',sans-serif}main{min-height:calc(100dvh - 74px);display:grid;place-items:center}article{width:min(100vw,calc((100dvh - 74px)*16/9));aspect-ratio:16/9;background:#f7f6f3;color:#14171a;--accent:#1c5a48;padding:5% 7%;display:flex;flex-direction:column;justify-content:center;container-type:inline-size}article[hidden]{display:none}article:nth-child(3n+1){background:#1c5a48;color:#f7f6f3;--accent:#d2ebcb}small{font-size:2cqw;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);font-weight:bold}h1,h2{font:normal 6.4cqw/1.05 Georgia,serif;letter-spacing:-.04em;margin:.48em 0;text-wrap:balance}h1{font-size:9cqw}p{font-size:3cqw;line-height:1.35;max-width:51ch;margin:.4em 0}b{color:var(--accent)}dl{margin:0}dl div{display:grid;grid-template-columns:31% 1fr;border-top:1px solid currentColor;padding:.55em 0;font-size:2.55cqw}dt{font-weight:bold;color:var(--accent)}dd{margin:0}a{color:inherit;text-underline-offset:.2em}nav{display:flex;gap:1em;align-items:center;justify-content:center;min-height:74px;flex-wrap:wrap}button,nav a{font:inherit;background:none;color:inherit;padding:.5em;min-height:44px;min-width:44px;border:1px solid #72887b;cursor:pointer;border-radius:4px;text-align:center}button:hover:enabled,nav a:hover{background:#1c5a48}button:disabled{opacity:.45;cursor:default}
+@media screen and (max-aspect-ratio:5/4){main{align-items:start}article{width:100%;aspect-ratio:auto;min-height:calc(100dvh - 74px);padding:6vw}small{font-size:.82rem}h1,h2{font-size:clamp(2rem,8vw,4rem)}p,dl div{font-size:clamp(1rem,4vw,1.55rem)}dl div{display:block}nav{gap:.4em;font-size:.95rem;position:sticky;bottom:0;background:#101412}}
+@page{size:16in 9in;margin:0}
+@media print{body{print-color-adjust:exact}main{display:block}article,article[hidden]{display:flex;width:16in;height:9in;break-after:page}article:last-child{break-after:auto}nav{display:none}}
+</style>
+</head>
+<body>
+<main>
+<article id="start"><small>Inference Polska / Usługa B2B</small><h1>Zatrudnij agenta .NET</h1><p>Zespół zleca pracę przez Microsoft Teams. Agent przygotowuje kod i korzysta z repozytoriów, zgłoszeń oraz narzędzi wdrożeniowych przez dedykowane MCP. Ja sprawdzam zmianę przed przekazaniem do Waszego repozytorium.</p><p><b>Konrad Cinkusz</b> · ponad 10 lat pracy w .NET</p></article>
+<article id="zadanie"><small>Przykład / Microsoft Teams</small><h2>„Dlaczego mam dwa zamówienia?”</h2><dl><div><dt>Marta</dt><dd>Po ponowieniu żądania API tworzy drugie zamówienie. Sprawdź ZAM-42.</dd></div><div><dt>Agent .NET · AI</dt><dd>Czy dla tego samego klucza mam zwrócić numer pierwszego zamówienia?</dd></div><div><dt>Marta</dt><dd>Tak. Inny klucz ma utworzyć nowe zamówienie.</dd></div></dl></article>
+<article id="test"><small>Przykład / Kryteria odbioru</small><h2>Jak sprawdzimy poprawkę?</h2><dl><div><dt>Ponowienie</dt><dd>Ten sam klucz i te same dane: jeden rekord i ten sam numer zamówienia.</dd></div><div><dt>Nowy zakup</dt><dd>Inny klucz: dwa odrębne zamówienia.</dd></div><div><dt>Równoległe żądania</dt><dd>Oba trafiają do API w tej samej chwili. W bazie nadal ma być tylko jeden rekord dla danego klucza.</dd></div></dl></article>
+<article id="odbior"><small>Podział odpowiedzialności</small><h2>Kto zatwierdza kod?</h2><dl><div><dt>Agent AI</dt><dd>Odtwarza błąd, pisze test, zmienia kod na osobnej gałęzi i uruchamia testy.</dd></div><div><dt>Konrad Cinkusz</dt><dd>Sprawdzam zmiany i wyniki. Przekazuję pull request z instrukcją weryfikacji. Odpowiadam za poprawki.</dd></div><div><dt>Wasz zespół</dt><dd>Ocenia rozwiązanie. Tylko Wy decydujecie o scaleniu i wdrożeniu.</dd></div></dl></article>
+<article id="dostep"><small>Stanowisko / Microsoft Entra ID</small><h2>Bare metal jest standardem</h2><p><b>Jeden klient, jedna fizyczna maszyna.</b> Zapewniam komputer, narzędzia, modele i utrzymanie. Kod i pamięć klientów są rozdzielone.</p><p>Lokalne modele obniżają koszt tokenów i mogą zwiększyć liczbę równoległych zadań. Limit wyznacza sprzęt, testy i mój nadzór. Trudniejsze zadania mogą korzystać z zatwierdzonego API.</p><p>Wasz dział IT zatwierdza aplikację AI w Teams, tożsamość techniczną, VPN i zakres dostępu. Agent nie korzysta z konta pracownika ani z produkcji.</p></article>
+<article id="mcp"><small>Dostęp / Dedykowane MCP</small><h2>Nie tylko czat w Teams</h2><dl><div><dt>Repozytoria</dt><dd>GitHub, Bitbucket, Azure Repos: kod, historia, gałęzie, pull requesty i komentarze.</dd></div><div><dt>Praca</dt><dd>Jira, Azure Boards: zgłoszenia, komentarze, pytania do biznesu i odpowiedzi.</dd></div><div><dt>Dostawa</dt><dd>AKS, TeamCity, Octopus: logi, statusy, manifesty i propozycje pipeline'ów.</dd></div><div><dt>Zasada</dt><dd>Osobny serwer MCP i uprawnienia dla każdego systemu. Odczyt domyślny, zapis i produkcja za zgodą.</dd></div></dl></article>
+<article id="workflow-1"><small>Procedura / ticket-delivery</small><h2>Od zgłoszenia do implementacji</h2><dl><div><dt>01 / ticket-analysis</dt><dd>Zgłoszenie staje się analizą architektoniczną: kryteria, warstwy, zasady i pliki. Dokument jest poprawiany w miejscu.</dd></div><div><dt>02 / generate-master-prompt</dt><dd>Po akceptacji analizy powstaje jeden kompletny prompt z kryteriami, tabelą i zaakceptowanymi ryzykami.</dd></div><div><dt>03 / implementation-phase</dt><dd>Pre-analiza, zmiana, testy na warstwie logiki, dokumentacja i pull request. Bez czytelnej konstytucji etap się nie zaczyna.</dd></div></dl><p>Automat prowadzi sekwencję, ale nie przechodzi bramki bez wymaganego wejścia.</p></article>
+<article id="workflow-2"><small>Procedura / weryfikacja i domknięcie</small><h2>Testy, przegląd, poprawka</h2><dl><div><dt>04 / test-on-localhost</dt><dd>Test zmiany na lokalnie uruchomionym API. Adresy są czytane z rozwiązania, nie zgadywane.</dd></div><div><dt>05 / cloud-test</dt><dd>Ten sam test na wdrożonym środowisku. URL podany jawnie, domyślnie tylko odczyt.</dd></div><div><dt>06 / pr-review</dt><dd>Przegląd pull requesta względem zgłoszenia i listy zgodności. Etap kończy się werdyktem.</dd></div><div><dt>07 / ticket-feedback</dt><dd>Poprawka trafia do dokumentu, który ją posiada. Automatyka wskazuje nieaktualne elementy poniżej.</dd></div></dl></article>
+<article id="dane"><small>Ochrona kodu</small><h2>Co może opuścić stanowisko?</h2><p><b>Przed pierwszym zadaniem</b> uzgadniamy model lokalny albo konkretnego dostawcę i dozwolony zakres danych. Teams, repozytorium i systemy klienta rozpatrujemy osobno.</p><p>Ustalamy zasady szyfrowania, rejestrowania działań, natychmiastowego cofnięcia uprawnień i usuwania danych po zakończeniu współpracy. Agent nie dostaje surowych kluczy.</p></article>
+<article id="pakiety"><small>Propozycje abonamentów / netto miesięcznie</small><h2>Zakres i koszt</h2><dl><div><dt>Maintenance</dt><dd>4 900 zł · błędy, testy i dokumentacja</dd></div><div><dt>Developer</dt><dd>8 900 zł · nowe funkcje i integracje API</dd></div><div><dt>Dedicated</dt><dd>12 900 zł · więcej czasu inżyniera i uzgodniony czas reakcji</dd></div><div><dt>Private</dt><dd>Wycena indywidualna · modele lokalne</dd></div></dl><p>Każdy pakiet obejmuje dedykowaną maszynę. Ustalamy limit zadań równoległych, budżet modeli i czas nadzoru.</p></article>
+<article id="billing"><small>Rozliczenia / Budżet modeli</small><h2>Abonament plus jawny limit zużycia</h2><dl><div><dt>W abonamencie</dt><dd>Dedykowana maszyna, środowisko, nadzór i ustalony miesięczny budżet modeli.</dd></div><div><dt>W panelu</dt><dd>Koszt każdego zadania, zużycie i pozostały budżet. Bez ukrytych pozycji.</dd></div><div><dt>Po wyczerpaniu</dt><dd>Zadania zatrzymują się do decyzji klienta. Można dokupić pulę albo podnieść limit.</dd></div><div><dt>Klucze API</dt><dd>Zostają po stronie Inference Polska. Klient nie musi zakładać konta u dostawcy modeli.</dd></div></dl><p>Nie sprzedaję nieograniczonego użycia modeli. Limit ustalamy po pilocie.</p></article>
+<article id="pilot"><small>Płatny pilotaż / Dwa tygodnie</small><h2>Wybierzcie jeden moduł</h2><p>Na bezpłatnej rozmowie omówimy zadanie bez udostępniania kodu. Cenę i warunki odbioru ustalimy przed startem.</p><p>Po pilotażu porównamy ukończone i przyjęte zadania, liczbę poprawek, czas nadzoru i koszt przyjętej zmiany.</p><p><a href="mailto:{{EMAIL_KONTAKT}}">{{EMAIL_KONTAKT}}</a></p></article>
+</main>
+<nav aria-label="Sterowanie prezentacją" hidden><a href="../">Oferta</a><button id="prev" aria-label="Poprzedni slajd">←</button><output aria-live="polite"></output><button id="next" aria-label="Następny slajd">→</button><button id="print">Drukuj</button></nav>
+<script>
+const slides = [...document.querySelectorAll('article')];
+const prev = document.querySelector('#prev'), next = document.querySelector('#next');
+const key = 'inference.agent.slide';
+let current = 0;
+function show(index) {
+  current = Math.max(0, Math.min(index, slides.length - 1));
+  slides.forEach((slide, i) => slide.hidden = i !== current);
+  document.querySelector('output').textContent = `${current + 1} / ${slides.length}`;
+  prev.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  try { localStorage.setItem(key, slides[current].id); } catch {}
+  window.scrollTo(0, 0);
+}
+let initial = location.hash.slice(1);
+try { initial ||= localStorage.getItem(key); } catch {}
+show(slides.findIndex(slide => slide.id === initial));
+document.querySelector('nav').hidden = false;
+prev.onclick = () => show(current - 1);
+next.onclick = () => show(current + 1);
+document.querySelector('#print').onclick = () => window.print();
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const targets = {ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1};
+  if (Object.hasOwn(targets, event.key)) {
+    event.preventDefault();
+    show(targets[event.key]);
+  }
+});
+</script>
+</body></html>

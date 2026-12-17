@@ -232,6 +232,10 @@ def main(dst):
     index = process(template, v, hide)
     index = APP_LINK.sub(lambda m: m.group(1) if app["widoczna"] else "", index)
     pages = {"index.html": index}
+    agent_paths = ("agent/", "agent/prezentacja/")
+    for path in agent_paths:
+        source = ROOT / "pages" / path / "index.html"
+        pages[path + "index.html"] = substitute(source.read_text(encoding="utf-8"), v)
     priv = ROOT / "pages" / "prywatnosc" / "index.html"
     pages["prywatnosc/index.html"] = substitute(priv.read_text(encoding="utf-8"), v)
     pages["aplikacja/index.html"] = app_page((ROOT / "pages" / "aplikacja" / "index.html").read_text(encoding="utf-8"), v, app)
@@ -254,6 +258,7 @@ def main(dst):
 
     base = v["SITE_URL"]
     urls = [base, base + "prywatnosc/", base + "filmy/"] + ([base + "aplikacja/"] if app["widoczna"] else [])
+    urls.extend(base + path for path in agent_paths)
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += "".join("  <url><loc>%s</loc></url>\n" % u for u in urls) + "</urlset>\n"
     (out / "sitemap.xml").write_text(sitemap, encoding="utf-8")
