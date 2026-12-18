@@ -19,7 +19,7 @@ small,.label{color:var(--muted);font-size:.92rem}.label{letter-spacing:.1em;text
 </style>
 </head>
 <body>
-<header><a class="brand" href="../">Inference Polska</a><nav aria-label="Oferta"><a href="#praca">Jak pracujemy</a><a href="#mcp">MCP</a><a href="#ceny">Ceny</a><a href="prezentacja/">Prezentacja ↗</a></nav></header>
+<header><a class="brand" href="../">Inference Polska</a><nav aria-label="Oferta"><a href="#praca">Jak pracujemy</a><a href="#mcp">MCP</a><a href="przeplyw/">Diagram</a><a href="#ceny">Ceny</a><a href="prezentacja/">Prezentacja ↗</a></nav></header>
 <main>
 <section class="intro">
 <div><div class="label">Usługa B2B · zarządzane zespoły agentów AI</div>
@@ -27,15 +27,16 @@ small,.label{color:var(--muted);font-size:.92rem}.label{letter-spacing:.1em;text
 <p class="lead">Twoi pracownicy zarządzają zespołem agentów AI. Agenci czytają zadania z Jiry lub Azure Boards, pracują w repozytorium i przygotowują pull request. Wy decydujecie, co trafia do kodu.</p>
 <p>Inference Polska · platforma, integracje MCP, bezpieczeństwo i utrzymanie</p>
 <div class="actions"><a class="cta" href="#pilot">Zacznij od pilotażu</a><a href="#ceny">Od 4 900 zł netto / mies.</a></div></div>
-<aside aria-label="Diagram pracy zespołu agentów"><div class="label">Diagram pracy · od zadania do pull requesta</div>
+<aside aria-label="Diagram pracy zespołu agentów"><div class="label">Diagram pracy · 6 faz i bramki człowieka</div>
 <ol class="flow">
-<li><span class="num" aria-hidden="true">1</span><div><b>Zadanie</b><span>Jira lub Azure Boards</span></div></li>
-<li><span class="num" aria-hidden="true">2</span><div><b>Analiza</b><span>Agent czyta kod i kryteria</span></div></li>
-<li><span class="num" aria-hidden="true">3</span><div><b>Akceptacja</b><span>Twój pracownik zatwierdza plan</span></div></li>
-<li><span class="num" aria-hidden="true">4</span><div><b>Implementacja</b><span>Agent zmienia kod i pisze testy</span></div></li>
-<li><span class="num" aria-hidden="true">5</span><div><b>Odbiór</b><span>Pull request i decyzja człowieka</span></div></li>
+<li><span class="num" aria-hidden="true">1</span><div><b>Analiza i pytania</b><span>Agent czyta ticket, kod i design. Developer akceptuje pytania i estymatę; BA odpowiada.</span></div></li>
+<li><span class="num" aria-hidden="true">2</span><div><b>Implementacja</b><span>Test najpierw, potem kod. Developer decyduje i mówi „push”.</span></div></li>
+<li><span class="num" aria-hidden="true">3</span><div><b>Wdrożenie i autoweryfikacja</b><span>Developer wdraża środowisko. Agent sprawdza API, UI, design i regresję.</span></div></li>
+<li><span class="num" aria-hidden="true">4</span><div><b>Testy biznesowe</b><span>BA testuje i wydaje werdykt: passed albo feedback.</span></div></li>
+<li><span class="num" aria-hidden="true">5</span><div><b>Triage feedbacku</b><span>Agent klasyfikuje uwagę: bug, UX, wymaganie, środowisko, konfiguracja, biblioteka, osobny ticket.</span></div></li>
+<li><span class="num" aria-hidden="true">6</span><div><b>Domknięcie</b><span>Agent sprząta i przegląda PR. Developer scala; niezgodny PR wraca do implementacji.</span></div></li>
 </ol>
-<p class="loop-note">↺ Przegląd może zawrócić do implementacji.</p></aside>
+<p class="loop-note">↺ Feedback → triage → implementacja. <a href="przeplyw/">Pełny diagram pracy →</a></p></aside>
 </section>
 <section id="praca"><div><div class="label">01 / Współpraca</div><h2>Od zadania do pull requesta</h2><a href="prezentacja/">Pokaż prezentację zespołowi →</a></div>
 <dl><div><dt>Twój pracownik</dt><dd>Wskazuje zadanie w Jira lub Azure Boards, opisuje kryteria i odpowiada na pytania. Zarządza priorytetem i odbiera wynik. Drobne błędy może zgłosić przez Teams.</dd></div>

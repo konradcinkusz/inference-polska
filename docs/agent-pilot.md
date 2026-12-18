@@ -46,6 +46,18 @@ Workflow z repozytorium `architecture-standards` jest procedurą, a nie luźnym 
 | `pr-review` | Pull request, zgłoszenie, lista zgodności i treść testów | Werdykt oparty na kryteriach, liście zgodności i testach; każde znalezisko cytuje zasadę lub przewodnik. | Przegląd jest tylko do odczytu. Wynik „wygląda dobrze, kilka uwag” nie jest werdyktem. Znaleziska blokujące wracają do implementacji. |
 | `ticket-feedback` | Korekta, odpowiedź biznesu albo zmiana zakresu | Poprawka zapisana w artefakcie, który jest jej właścicielem, oraz lista nieaktualnych elementów poniżej. | Najpierw wskazany jest artefakt, potem następuje klasyfikacja: nowa informacja, korekta, zmiana zakresu albo preferencja. Zmiana zakresu ponownie otwiera bramkę analizy. |
 
+### Bramki człowieka
+
+Diagram pracy nie jest w pełni automatyczny. Człowiek otwiera każdą bramkę, a agent przygotowuje materiał do decyzji.
+
+- Developer: wybór zadania, akceptacja pytań do BA, zatwierdzenie estymaty, decyzja projektowa przy alternatywach, wyraźne „push”, wdrożenie środowiska testowego, akceptacja statusu i komentarza oraz scalenie pull requesta.
+- Business Analyst: odpowiedź na pytania, testy na środowisku testowym, werdykt passed albo feedback.
+- Library owner: scalenie i publikacja nowej wersji wspólnej biblioteki.
+- Agent AI: proponuje, implementuje, testuje, weryfikuje i klasyfikuje feedback. Nie pushuje, nie scala i nie publikuje samodzielnie.
+- Automatyka: sprawdza build, testy, środowisko i aktualność wdrożonego builda.
+
+Pętle: feedback z testów BA wraca przez triage do implementacji, pytań do BA, wdrożenia albo nowego ticketu; nieudana autoweryfikacja i niezgodny z ticketem pull request wracają do implementacji.
+
 ### Pętla i własność artefaktów
 
 ```text
