@@ -22,14 +22,20 @@ li span{position:absolute;top:calc(50% + 14px);background:var(--paper);line-heig
 li.agent span{top:auto;bottom:calc(50% + 14px)}li b{display:none}
 .track{grid-column:2;grid-row:1;position:relative}.track svg{position:absolute;width:100%;height:100%;color:var(--ink)}
 details{margin-top:1.6rem;border-block:1px solid var(--line)}summary{padding:.9rem 0;cursor:pointer;font-weight:600;color:var(--green)}details b{display:inline;font-size:inherit}details p{max-width:72ch;margin:0 0 1em}summary:hover,a:hover{text-decoration:underline} :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.feedback{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.7rem 0 2.4rem}.feedback article{border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;background:var(--ai)}.feedback h2{font:normal 1.35rem/1.15 Georgia,serif;margin:.5rem 0;letter-spacing:-.02em}.feedback p{font-size:.95rem;margin:0;max-width:52ch}.feedback .eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.feedback .client .eyebrow,.feedback .client h2{color:var(--green)}.feedback .engineer .eyebrow,.feedback .engineer h2{color:var(--blue)}
 @media(max-width:950px){body{font-size:16px}.score{display:block;margin:1.4rem 0}.roles,.track svg,.score:before{display:none}ol{display:block;text-align:left;border-left:2px solid var(--line);margin-left:.5rem}li{display:block;padding:.45rem 0 .45rem 1.5rem}li:before{position:absolute;left:-8px;top:.8rem}li b{display:block;font-size:.85rem}li span{position:static;color:var(--ink);font-weight:400;padding:0}}
+@media(max-width:680px){.feedback{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><a class="brand" href="../../">Inference Polska</a><nav><a href="../">Super zespoły</a><a href="../prezentacja/">Prezentacja</a></nav></header>
 <main>
 <h1>Od zgłoszenia do odbioru</h1>
-<p>Wskazujesz zadanie w Jirze lub Azure Boards. Wracamy do Ciebie z wersją do sprawdzenia.</p>
+<p>Wskazujesz zadanie w Jirze lub Azure Boards. Wracamy do Ciebie z wersją do sprawdzenia. Dwie rzeczy mogą zawrócić zadanie: pytanie biznesowe wraca do strony klienta, a poprawka techniczna do inżyniera.</p>
+<section class="feedback" aria-label="Pętle feedbacku">
+<article class="client"><div class="eyebrow">Pętla biznesowa · wraca do strony klienta</div><h2>Brakuje decyzji biznesowej</h2><p>Agent zadaje konkretne pytanie w zgłoszeniu lub Teams. Klient odpowiada, agent aktualizuje plan, a inżynier zatwierdza go ponownie.</p></article>
+<article class="engineer"><div class="eyebrow">Pętla techniczna · wraca do inżyniera</div><h2>Test lub kontrola wykryje błąd</h2><p>Agenci poprawiają kod. Inżynier sprawdza wynik i dopiero po jego akceptacji zmiana trafia do klienta.</p></article>
+</section>
 <div class="score">
 <div class="roles" aria-hidden="true"><b class="client">Strona klienta</b><b>Agenci AI</b><b class="engineer">Inżynier<small>Inference Polska</small></b></div>
 <div class="track">
