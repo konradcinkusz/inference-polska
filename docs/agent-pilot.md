@@ -50,13 +50,12 @@ Workflow z repozytorium `architecture-standards` jest procedurą, a nie luźnym 
 
 Diagram pracy nie jest w pełni automatyczny. Człowiek otwiera każdą bramkę, a agent przygotowuje materiał do decyzji.
 
-- Developer: wybór zadania, akceptacja pytań do BA, zatwierdzenie estymaty, decyzja projektowa przy alternatywach, wyraźne „push”, wdrożenie środowiska testowego, akceptacja statusu i komentarza oraz scalenie pull requesta.
-- Business Analyst: odpowiedź na pytania, testy na środowisku testowym, werdykt passed albo feedback.
-- Library owner: scalenie i publikacja nowej wersji wspólnej biblioteki.
+- Strona klienta: wybór zadania, kryteria odbioru, odpowiedzi biznesowe, potwierdzenie zmiany zakresu, odbiór wersji testowej oraz decyzja o scaleniu i wdrożeniu produkcyjnym.
+- Inżynier Inference Polska: akceptacja planu i ryzyka technicznego, kontrola zmian i testów, zgoda na wysłanie kodu oraz udostępnienie wersji testowej. Zgoda dotyczy konkretnej wersji kodu i wygasa po jej zmianie.
 - Agent AI: proponuje, implementuje, testuje, weryfikuje i klasyfikuje feedback. Nie pushuje, nie scala i nie publikuje samodzielnie.
 - Automatyka: sprawdza build, testy, środowisko i aktualność wdrożonego builda.
 
-Pętle: feedback z testów BA wraca przez triage do implementacji, pytań do BA, wdrożenia albo nowego ticketu; nieudana autoweryfikacja i niezgodny z ticketem pull request wracają do implementacji.
+Uwagi klienta: błędy wracają do implementacji i ponownej kontroli, problemy środowiska do inżyniera, a zmiany wymagań do klienta i ponownej analizy.
 
 ### Pętla i własność artefaktów
 
@@ -64,12 +63,13 @@ Pętle: feedback z testów BA wraca przez triage do implementacji, pytań do BA,
 TaskReceived
   -> FetchTicket przez MCP
   -> ticket-analysis
-  -> GateAnalysis (człowiek)
+  -> GateAnalysis (inżynier)
        -> pytania: ticket-feedback / komentarz w Jira lub Azure Boards / Teams
        -> akceptacja albo zapisane ryzyko
   -> generate-master-prompt
   -> implementation-phase
   -> test-on-localhost
+  -> zgoda inżyniera na wysłanie kodu i wersję testową
   -> cloud-test (opcjonalnie, jawny URL, read-only)
   -> pr-review
        -> znaleziska blokujące: implementation-phase
@@ -84,9 +84,9 @@ Orkiestrator przechowuje wersję analizy, master promptu, commit SHA, wyniki tes
 
 Automatycznie: pobranie zgłoszenia, analiza, szkic pytań, generowanie master promptu po bramce, implementacja, test lokalny, otwarcie szkicu pull requesta, przegląd PR, routing znalezisk, aktualizacja statusu i budżetu.
 
-Decyzja pracownika klienta: zaakceptowanie analizy albo zapisanie ryzyka, zatwierdzenie planu, odbiór pull requesta, scalenie i wdrożenie.
+Decyzja strony klienta: zakres, budżet, odbiór pull requesta, scalenie i wdrożenie.
 
-Decyzja Inference Polska: budżet modeli, konfiguracja stanowiska, wyjątki od polityki i utrzymanie platformy. Decyzja administratora klienta: uprawnienia, VPN, sekrety i zmiany w Microsoft Entra ID.
+Inżynier Inference Polska zatwierdza plan i kontroluje wykonanie w ramach uzgodnionego budżetu. Administrator klienta określa uprawnienia, VPN, sekrety i zmiany w Microsoft Entra ID.
 
 Wzorce z Inference Node, które warto powtórzyć: deterministyczne foldery procesów, supervisor, niezależny reviewer, harness ewaluacyjny i `FakeLlm` do testowania orkiestratora bez płatnych modeli. Nie należy jednak łączyć kodu produktu z Inference Node: to osobny produkt na wspólnym doświadczeniu.
 
