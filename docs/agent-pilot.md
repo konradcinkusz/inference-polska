@@ -92,9 +92,11 @@ Wzorce z Inference Node, które warto powtórzyć: deterministyczne foldery proc
 
 ## 4. Bare metal jako standard
 
+W ofercie głównej agent korzysta z modeli Claude przez Anthropic API, a kod i testy uruchamia na dedykowanej maszynie. Klient zatwierdza zakres danych wysyłanych do API. Azure AI Foundry jest opisany osobno w [wariancie v2](agent-pilot-v2.md).
+
 Standardem jest jedna dedykowana fizyczna maszyna na klienta i jego zespół agentów. Nie jest współdzielona między klientami. Maszyna ma osobny system, szyfrowanie dysku, środowisko programistyczne, narzędzia i konfigurację modeli. Klient nie musi utrzymywać jej sam.
 
-Lokalne modele na dedykowanej maszynie obniżają koszt tokenów i mogą zwiększyć liczbę równoległych zadań, ale nie zwiększają jej automatycznie. Liczba równoległych strumieni zależy od CPU, GPU, pamięci, czasu budowy i testów oraz od czasu pracy pracownika klienta. Domyślnie jeden implementer i jeden niezależny reviewer na repozytorium, pozostałe zadania w kolejce. Trudne zadania mogą korzystać z zatwierdzonego API, a wrażliwy kontekst z modelu lokalnego.
+Modele lokalne są opcją w indywidualnie wycenianym pakiecie Private, nie domyślną ścieżką. Liczba równoległych strumieni zależy od sprzętu, czasu budowy i testów oraz dostępności pracownika klienta. Domyślnie jeden implementer i jeden niezależny reviewer na repozytorium, pozostałe zadania w kolejce.
 
 Jeżeli klient potrzebuje niższego progu cenowego, można zaproponować osobną usługę na współdzielonej infrastrukturze, ale trzeba ją wyraźnie nazwać i nie nazywać bare metal. Standardem produktu pozostaje dedykowana maszyna fizyczna.
 

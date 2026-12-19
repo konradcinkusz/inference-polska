@@ -10,12 +10,31 @@ Sekcja „Przykładowy raport” jest w szablonie ukryta komentarzem HTML (znacz
 
 Dodatkowe strony: `prywatnosc/index.html` (szkielet informacji o przetwarzaniu danych z Załącznika nr 1 regulaminu, źródło: `pages/prywatnosc/index.html`) `aplikacja/index.html` (strona aplikacji dla przedsiębiorcy: pierwszy ekran z logo, przyciskiem pobrania i strzałką do opisu; źródło: `pages/aplikacja/index.html`, ustawienia w `pages/aplikacja/instalator.json`) oraz `filmy/index.html` (dziewięć interaktywnych prezentacji).
 
+## Adresy stron
+
+Ścieżki są względem adresu witryny `SITE_URL`, domyślnie [konradcinkusz.github.io/inference-polska/](https://konradcinkusz.github.io/inference-polska/). Widoczność aplikacji w menu i sitemap zależy od `pages/aplikacja/instalator.json`.
+
+| Strona | Adres | Plik źródłowy |
+|---|---|---|
+| Strona główna | [`/`](https://konradcinkusz.github.io/inference-polska/) | `templates/ekrany/index.html` lub `templates/klasyczny/index.html`, zgodnie z `SITE_TEMPLATE` |
+| Informacja o przetwarzaniu danych | [`prywatnosc/`](https://konradcinkusz.github.io/inference-polska/prywatnosc/) | `pages/prywatnosc/index.html` |
+| Aplikacja dla przedsiębiorcy | [`aplikacja/`](https://konradcinkusz.github.io/inference-polska/aplikacja/) | `pages/aplikacja/index.html` |
+| Filmy i prezentacje | [`filmy/`](https://konradcinkusz.github.io/inference-polska/filmy/) | `filmy/index.html` |
+| Super zespoły: oferta główna, maszyna i Anthropic API | [`agent/`](https://konradcinkusz.github.io/inference-polska/agent/) | `pages/agent/index.html` |
+| Agent: widok interaktywny | [`agent/interaktywny/`](https://konradcinkusz.github.io/inference-polska/agent/interaktywny/) | `pages/agent/interaktywny/index.html` |
+| Agent: diagram decyzji i pętle feedbacku | [`agent/przeplyw/`](https://konradcinkusz.github.io/inference-polska/agent/przeplyw/) | `pages/agent/przeplyw/index.html` |
+| Oferta główna: prezentacja | [`agent/prezentacja/`](https://konradcinkusz.github.io/inference-polska/agent/prezentacja/) | `pages/agent/prezentacja/index.html` |
+| Super zespoły v2: Azure AI Foundry | [`agent/v2/`](https://konradcinkusz.github.io/inference-polska/agent/v2/) | `pages/agent/v2/index.html` |
+| Azure AI Foundry v2: prezentacja | [`agent/v2/prezentacja/`](https://konradcinkusz.github.io/inference-polska/agent/v2/prezentacja/) | `pages/agent/v2/prezentacja/index.html` |
+
 ## Co jest w repozytorium
 
 | Plik | Opis |
 |---|---|
 | `templates/klasyczny/index.html` | Szablon strony głównej. |
-| `pages/agent/` | Oferta B2B „Super zespoły” oraz prezentacja pod `agent/prezentacja/` (strzałki, Home/End, druk do PDF). Opisuje zespół agentów zarządzany przez pracowników klienta, diagram pracy, dedykowane MCP do repozytoriów, zgłoszeń i wdrożeń, workflow `ticket-delivery`, standard bare metal oraz budżet modeli. Wszystkie trzy strony trafiają do sitemap. Proponowane ceny i zasady budżetu aktualizuj w obu plikach oraz w `docs/agent-pilot.md`. |
+| `pages/agent/` | Oferta główna „Super zespoły”: dedykowana maszyna, Anthropic API, diagram pracy i prezentacja. Projekt pilotażu: `docs/agent-pilot.md`. |
+| `pages/agent/v2/` | Osobny wariant Azure AI Foundry, linkowany ze stopki oferty głównej, z własną prezentacją i projektem `docs/agent-pilot-v2.md`. |
+| `pages/agent/interaktywny/` | Samodzielny interaktywny widok agenta, ze schematami pracy i drogi kodu. Linkowany z oferty i dodawany do sitemap. |
 | `pages/agent/przeplyw/` | Diagram decyzji strony klienta i inżyniera Inference Polska. Na początku pokazuje dwie pętle feedbacku: biznesową do klienta i techniczną do inżyniera. Szczegóły wyjątków są rozwijane pod diagramem. |
 | `pages/prywatnosc/index.html` | Szkielet strony z informacją o przetwarzaniu danych (pola `[[TODO: ...]]` do uzupełnienia). |
 | `pages/aplikacja/` | Strona `aplikacja/` i jej ustawienia `instalator.json`: `widoczna` (false = strona jest zbudowana, ale bez odnośnika w menu i w sitemap, z `noindex`), `url` (https adres instalatora; pusty = przycisk „Instalator wkrótce”), `wersja`, `rozmiar`, `sha256` (przy ustawionym `url` wersja i suma kontrolna są wymagane, build przerywa się bez nich). Aby opublikować: wgraj instalator (np. do wydania w repozytorium albo na hosting plików), wpisz `url`, `wersja`, `sha256`, ustaw `widoczna: true`, uzupełnij znacznik `[[TODO: warunki licencji ...]]` i zrób commit do `main`. |

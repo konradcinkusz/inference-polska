@@ -19,13 +19,13 @@ small,.label{color:var(--muted);font-size:.92rem}.label{letter-spacing:.1em;text
 </style>
 </head>
 <body>
-<header><a class="brand" href="../">Inference Polska</a><nav aria-label="Oferta"><a href="#praca">Jak pracujemy</a><a href="#mcp">MCP</a><a href="przeplyw/">Diagram</a><a href="#ceny">Ceny</a><a href="prezentacja/">Prezentacja ↗</a></nav></header>
+<header><a class="brand" href="../">Inference Polska</a><nav aria-label="Oferta"><a href="#praca">Jak pracujemy</a><a href="#mcp">MCP</a><a href="przeplyw/">Diagram</a><a href="interaktywny/">Widok interaktywny</a><a href="#ceny">Ceny</a><a href="prezentacja/">Prezentacja ↗</a></nav></header>
 <main>
 <section class="intro">
 <div><div class="label">Agenci AI dla firm</div><h1>Super<br><em>zespoły</em></h1></div>
 <div><p class="lead">Twoi pracownicy kierują zespołem agentów AI. Wskazują zadanie w Jirze lub Azure Boards i odbierają gotową zmianę.</p>
 <p>Agenci piszą kod i testy. Inżynier Inference Polska zatwierdza plan i sprawdza wynik. Pytania biznesowe wracają do Ciebie, poprawki techniczne do inżyniera. O wdrożeniu decydujesz Ty.</p>
-<div class="actions"><a class="cta" href="#pilot">Zacznij od pilotażu</a><a href="przeplyw/">Kto o czym decyduje? →</a></div>
+<div class="actions"><a class="cta" href="#pilot">Zacznij od pilotażu</a><a href="interaktywny/">Poznaj agenta →</a><a href="przeplyw/">Kto o czym decyduje? →</a></div>
 <small>Od 4 900 zł netto miesięcznie</small></div>
 </section>
 <section id="praca"><div><div class="label">01 / Współpraca</div><h2>Od zadania do pull requesta</h2><a href="prezentacja/">Pokaż prezentację zespołowi →</a></div>
@@ -34,10 +34,10 @@ small,.label{color:var(--muted);font-size:.92rem}.label{letter-spacing:.1em;text
 <div><dt>Odbiór</dt><dd>Po kontroli technicznej dostajesz wersję testową i pull request z wynikami testów. Tylko Twój zespół może scalić kod i zdecydować o wdrożeniu.</dd></div></dl></section>
 <section><div><div class="label">02 / Stanowisko</div><h2>Dedykowana maszyna fizyczna</h2></div>
 <div><p><strong>Standard: bare metal.</strong> Każdy zespół agentów ma osobną fizyczną maszynę, nie współdzieloną z innymi klientami. Zapewniamy komputer, środowisko programistyczne, uzgodnione licencje, modele i utrzymanie. Kod, sesje i pamięć klientów są rozdzielone.</p>
-<p>Lokalne modele na tej maszynie obniżają koszt tokenów i mogą zwiększyć liczbę równoległych zadań. Limit wyznacza sprzęt, czas testów i dostępność zespołu; trudniejsze zadania mogą korzystać z zatwierdzonego API.</p>
+<p>Agent korzysta z modeli Claude przez Anthropic API. Kod i testy uruchamia na dedykowanej maszynie; inferencję wykonuje Anthropic.</p>
 <p><strong>Teams i Microsoft Entra ID.</strong> W pilotażu proponujemy czat bezpośredni z aplikacją oznaczoną jako AI. Jej instalację, tożsamość techniczną, VPN i dostęp do repozytorium uzgadniamy z Waszym IT. Inference Polska korzysta z osobnego, imiennego konta. Aplikacja nie jest kontem gościa.</p>
 <p><strong>Granice dostępu.</strong> Agenci pracują tylko w uzgodnionych zasobach, bez dostępu do produkcji i bez prawa zatwierdzania własnych zmian. Ustalamy szyfrowanie dysku, ochronę urządzenia, rejestr działań, odcięcie dostępu i usunięcie danych po współpracy.</p>
-<p><strong>Gdzie trafia kod?</strong> Przed startem wybieramy model lokalny albo zatwierdzonego dostawcę i określamy, co wolno do niego wysłać. Lokalny model nie oznacza pracy offline: Teams i zdalne repozytorium nadal korzystają z sieci.</p></div></section>
+<p><strong>Gdzie trafia kod?</strong> Przed startem uzgadniamy z klientem, jaki kontekst i które fragmenty kodu mogą trafić do Anthropic API. Dedykowana maszyna nie oznacza pracy offline.</p></div></section>
 <section id="mcp"><div><div class="label">03 / Dedykowane MCP</div><h2>Cała infrastruktura, nie tylko czat</h2><small>Model Context Protocol: każdy system ma osobny serwer MCP i własne uprawnienia.</small></div>
 <div><dl><div><dt>Repozytoria</dt><dd>GitHub, Bitbucket, Azure Repos: kod, historia, gałęzie, pull requesty i komentarze. Agenci pracują na osobnej gałęzi; scalenie należy do Twojego pracownika.</dd></div>
 <div><dt>Praca</dt><dd>Jira, Azure Boards: czytanie zgłoszeń i komentarzy, zadawanie pytań biznesowych, aktualizacja opisu po akceptacji. Zmiana priorytetu lub zakresu wymaga zgody.</dd></div>
@@ -55,5 +55,5 @@ small,.label{color:var(--muted);font-size:.92rem}.label{letter-spacing:.1em;text
 <p>Po dwóch tygodniach porównamy liczbę ukończonych i przyjętych zadań, poprawki po przeglądzie, czas pracy Twojego pracownika oraz koszt przyjętej zmiany. Na tej podstawie zdecydujesz, czy warto kontynuować.</p>
 <div class="actions"><a class="cta" href="https://calendar.app.google/HVZyAXuq3Zz44hgc6">Umów rozmowę wstępną</a><a href="mailto:{{EMAIL_KONTAKT}}?subject=Super%20zespo%C5%82y">{{EMAIL_KONTAKT}}</a></div></div></section>
 </main>
-<footer><span>{{FIRMA_NAZWA_CEIDG}} · NIP {{NIP}}</span><span><a href="prezentacja/">Prezentacja usługi ↗</a> · <a href="../prywatnosc/">Informacja o przetwarzaniu danych</a></span></footer>
+<footer><span>{{FIRMA_NAZWA_CEIDG}} · NIP {{NIP}}</span><span><a href="prezentacja/">Prezentacja usługi ↗</a> · <a href="v2/">v2 · Azure AI Foundry</a> · <a href="../prywatnosc/">Informacja o przetwarzaniu danych</a></span></footer>
 </body></html>
