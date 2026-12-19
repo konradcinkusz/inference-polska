@@ -123,10 +123,6 @@ function keyAction(el,fn){
  el.addEventListener('click',()=>fn(false));
 }
 targets.forEach(node=>{
- node.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(node)});
- node.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&node===active)later()});
- node.addEventListener('focus',()=>{if(node.matches(':focus-visible')){if(fixed&&node!==active)hide();show(node)}});
- node.addEventListener('blur',e=>{if(active===node&&!tip.contains(e.relatedTarget))later()});
  keyAction(node,()=>show(node,true));
 });
 tabs.forEach(node=>keyAction(node,key=>change(Number(node.dataset.page),key)));

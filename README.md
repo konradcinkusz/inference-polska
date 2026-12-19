@@ -1,5 +1,25 @@
 # Inference Polska
 
+## Linki do stron
+
+Adresy poniżej dotyczą domyślnej publikacji GitHub Pages. Własną domenę można ustawić przez `SITE_URL`.
+
+| Strona | Link |
+|---|---|
+| Strona główna | [inference-polska](https://konradcinkusz.github.io/inference-polska/) |
+| Super zespoły: oferta główna | [agent/](https://konradcinkusz.github.io/inference-polska/agent/) |
+| Agent: widok interaktywny | [agent/interaktywny/](https://konradcinkusz.github.io/inference-polska/agent/interaktywny/) |
+| Agent: cennik Maintenance | [agent/cennik/](https://konradcinkusz.github.io/inference-polska/agent/cennik/) |
+| Agent: diagram decyzji | [agent/przeplyw/](https://konradcinkusz.github.io/inference-polska/agent/przeplyw/) |
+| Oferta główna: prezentacja | [agent/prezentacja/](https://konradcinkusz.github.io/inference-polska/agent/prezentacja/) |
+| Oferta v2: Azure AI Foundry | [agent/v2/](https://konradcinkusz.github.io/inference-polska/agent/v2/) |
+| Oferta v2: prezentacja | [agent/v2/prezentacja/](https://konradcinkusz.github.io/inference-polska/agent/v2/prezentacja/) |
+| Aplikacja dla przedsiębiorcy | [aplikacja/](https://konradcinkusz.github.io/inference-polska/aplikacja/) |
+| Filmy i prezentacje | [filmy/](https://konradcinkusz.github.io/inference-polska/filmy/) |
+| Informacja o przetwarzaniu danych | [prywatnosc/](https://konradcinkusz.github.io/inference-polska/prywatnosc/) |
+
+Widoczność aplikacji w menu i sitemap zależy od `pages/aplikacja/instalator.json`.
+
 Strona internetowa usługi **Inference Polska**: gotowy raport z analizy sprawy na podstawie dokumentów, zamawiany zdalnie. Domyślnie analiza odbywa się w **trybie online** (treść trafia szyfrowanym połączeniem przez API do dostawcy modelu, Anthropic, USA; domyślnie nie służy do trenowania modeli, u dostawcy jest przechowywana do 30 dni). **Tryb offline**, bez wysyłania czegokolwiek poza biuro, jest dostępny jako opcja i jest jedyny dla dokumentacji medycznej, danych objętych tajemnicą zawodową i danych szczególnych kategorii. Rozmowa wstępna jest bezpłatna i zdalna (Google Meet). Ceny: 150 zł brutto (online) albo 450 zł brutto (offline) za każde rozpoczęte 50 stron, w cenie raport i 3 rundy pytań, standardowo do 7 dni.
 
 ## Szablon i układ
@@ -9,24 +29,6 @@ Jest jeden szablon: `templates/klasyczny/index.html` (HTML, CSS i JavaScript w j
 Sekcja „Przykładowy raport” jest w szablonie ukryta komentarzem HTML (znacznik `[[TODO: przykładowy_raport_pdf]]`). Aby ją odkryć: dodaj prawdziwe raporty PDF do `assets/raporty/`, usuń komentarz i wpisz nazwy plików. Nie generuj fikcyjnych raportów.
 
 Dodatkowe strony: `prywatnosc/index.html` (szkielet informacji o przetwarzaniu danych z Załącznika nr 1 regulaminu, źródło: `pages/prywatnosc/index.html`) `aplikacja/index.html` (strona aplikacji dla przedsiębiorcy: pierwszy ekran z logo, przyciskiem pobrania i strzałką do opisu; źródło: `pages/aplikacja/index.html`, ustawienia w `pages/aplikacja/instalator.json`) oraz `filmy/index.html` (dziewięć interaktywnych prezentacji).
-
-## Adresy stron
-
-Ścieżki są względem adresu witryny `SITE_URL`, domyślnie [konradcinkusz.github.io/inference-polska/](https://konradcinkusz.github.io/inference-polska/). Widoczność aplikacji w menu i sitemap zależy od `pages/aplikacja/instalator.json`.
-
-| Strona | Adres | Plik źródłowy |
-|---|---|---|
-| Strona główna | [`/`](https://konradcinkusz.github.io/inference-polska/) | `templates/ekrany/index.html` lub `templates/klasyczny/index.html`, zgodnie z `SITE_TEMPLATE` |
-| Informacja o przetwarzaniu danych | [`prywatnosc/`](https://konradcinkusz.github.io/inference-polska/prywatnosc/) | `pages/prywatnosc/index.html` |
-| Aplikacja dla przedsiębiorcy | [`aplikacja/`](https://konradcinkusz.github.io/inference-polska/aplikacja/) | `pages/aplikacja/index.html` |
-| Filmy i prezentacje | [`filmy/`](https://konradcinkusz.github.io/inference-polska/filmy/) | `filmy/index.html` |
-| Super zespoły: oferta główna, maszyna i Anthropic API | [`agent/`](https://konradcinkusz.github.io/inference-polska/agent/) | `pages/agent/index.html` |
-| Agent: widok interaktywny | [`agent/interaktywny/`](https://konradcinkusz.github.io/inference-polska/agent/interaktywny/) | `pages/agent/interaktywny/index.html` |
-| Agent: interaktywny cennik Maintenance | [`agent/cennik/`](https://konradcinkusz.github.io/inference-polska/agent/cennik/) | `pages/agent/cennik/index.html` |
-| Agent: diagram decyzji i pętle feedbacku | [`agent/przeplyw/`](https://konradcinkusz.github.io/inference-polska/agent/przeplyw/) | `pages/agent/przeplyw/index.html` |
-| Oferta główna: prezentacja | [`agent/prezentacja/`](https://konradcinkusz.github.io/inference-polska/agent/prezentacja/) | `pages/agent/prezentacja/index.html` |
-| Super zespoły v2: Azure AI Foundry | [`agent/v2/`](https://konradcinkusz.github.io/inference-polska/agent/v2/) | `pages/agent/v2/index.html` |
-| Azure AI Foundry v2: prezentacja | [`agent/v2/prezentacja/`](https://konradcinkusz.github.io/inference-polska/agent/v2/prezentacja/) | `pages/agent/v2/prezentacja/index.html` |
 
 ## Co jest w repozytorium
 

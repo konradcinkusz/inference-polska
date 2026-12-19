@@ -176,11 +176,11 @@ function keyAction(el,fn){
  el.addEventListener('click',()=>fn(false));
 }
 targets.forEach(node=>{
- node.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(node)});
- node.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&node===active)later()});
- node.addEventListener('focus',()=>{if(node.matches(':focus-visible')){if(fixed&&node!==active)hide();show(node)}});
- node.addEventListener('blur',e=>{if(active===node&&!tip.contains(e.relatedTarget))later()});
  keyAction(node,()=>node.dataset.key==='price'?gotoPrice():show(node,true));
+});
+targets.filter(node=>node.dataset.key==='price').forEach(node=>{
+ const label=node.querySelector('text');
+ label.textContent=label.textContent.replace('CENNIK   /   ','').replace('CENNIK','');
 });
 tabs.forEach(node=>keyAction(node,key=>change(Number(node.dataset.page),key)));
 tip.addEventListener('pointerenter',()=>clearTimeout(closing));
