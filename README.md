@@ -9,6 +9,7 @@ Adresy poniżej dotyczą domyślnej publikacji GitHub Pages. Własną domenę mo
 | Strona główna | [inference-polska](https://konradcinkusz.github.io/inference-polska/) |
 | Super zespoły: oferta główna | [agent/](https://konradcinkusz.github.io/inference-polska/agent/) |
 | Agent: widok interaktywny | [agent/interaktywny/](https://konradcinkusz.github.io/inference-polska/agent/interaktywny/) |
+| Agent: interaktywna mapa pracy | [agent/mapa/](https://konradcinkusz.github.io/inference-polska/agent/mapa/) |
 | Agent: cennik Maintenance | [agent/cennik/](https://konradcinkusz.github.io/inference-polska/agent/cennik/) |
 | Agent: diagram decyzji | [agent/przeplyw/](https://konradcinkusz.github.io/inference-polska/agent/przeplyw/) |
 | Oferta główna: prezentacja | [agent/prezentacja/](https://konradcinkusz.github.io/inference-polska/agent/prezentacja/) |
@@ -38,6 +39,7 @@ Dodatkowe strony: `prywatnosc/index.html` (szkielet informacji o przetwarzaniu d
 | `pages/agent/` | Oferta główna „Super zespoły”: dedykowana maszyna, Anthropic API, diagram pracy i prezentacja. Projekt pilotażu: `docs/agent-pilot.md`. |
 | `pages/agent/v2/` | Osobny wariant Azure AI Foundry, linkowany ze stopki oferty głównej, z własną prezentacją i projektem `docs/agent-pilot-v2.md`. |
 | `pages/agent/interaktywny/` | Samodzielny interaktywny widok agenta, ze schematami pracy i drogi kodu. Linkowany z oferty i dodawany do sitemap. |
+| `pages/agent/mapa/` | Interaktywna mapa typowego workflow: sześć faz, bramki człowieka, decyzje i pętle feedbacku. |
 | `pages/agent/cennik/` | Interaktywny widok agenta i kalkulator Maintenance: czas umowy oraz wariant Contabo lub infrastruktura klienta. |
 | `pages/agent/przeplyw/` | Diagram decyzji strony klienta i inżyniera Inference Polska. Na początku pokazuje dwie pętle feedbacku: biznesową do klienta i techniczną do inżyniera. Szczegóły wyjątków są rozwijane pod diagramem. |
 | `pages/prywatnosc/index.html` | Szkielet strony z informacją o przetwarzaniu danych (pola `[[TODO: ...]]` do uzupełnienia). |
