@@ -4,7 +4,7 @@ Strona statyczna nie odbiera wiadomości. Kod wykonawczy należy do osobnego, pr
 
 ## 1. Granica produktu
 
-Klient kupuje zespół agentów AI, którym zarządzają jego pracownicy. Pracownik klienta wskazuje zadanie, akceptuje plan, odbiera pull request i decyduje o scaleniu oraz wdrożeniu. Inference Polska dostarcza platformę, dedykowaną fizyczną maszynę, integracje MCP, zabezpieczenia i utrzymanie. Zespół agentów ma własną tożsamość AI i dostęp tylko do uzgodnionych systemów klienta.
+Managed AI Software Engineering obejmuje realizację zadania od analizy po obserwację wdrożonej aplikacji. Klient ustala priorytety, kryteria odbioru i zatwierdza wydanie. Inżynier Inference Polska nadzoruje agentów, scala i wdraża zaakceptowaną wersję z imiennego konta. Agenci nie zatwierdzają własnych zmian.
 
 ## 2. Dostęp do infrastruktury przez dedykowane MCP
 
@@ -36,12 +36,13 @@ Docelowy zakres jest szerszy niż czat w Microsoft Teams. Czat jest jednym z int
 
 Na dedykowanej maszynie Inference Polska, nie współdzielonej z innymi klientami, działa Hermes Agent i VPN do infrastruktury klienta. Przez VPN konfiguruję i wywołuję dedykowane MCP do systemów klienta: repozytoriów, zgłoszeń, CI/CD, AKS i innych uzgodnionych usług. Każdy system ma osobny serwer MCP, konto usługi i zakres uprawnień. Pełny dostęp oznacza dostęp do uzgodnionych systemów przez bramkę MCP, a nie surowe klucze ani bezpośredni terminal do całej infrastruktury.
 
-Telemetria jest zbierana z dwóch źródeł:
+Raport dla klienta łączy trzy źródła:
 
 - Hermes Agent: przebieg sesji, wywołania narzędzi, decyzje, błędy, czas wykonania i statusy zadań.
-- Anthropic API: model, liczba tokenów wejściowych i wyjściowych, koszt, opóźnienia i błędy wywołań.
+- Anthropic API: model i tokeny z odpowiedzi, koszt zadania szacowany według stawek i porównywany zbiorczo z raportami dostawcy. Nie doliczamy pracy lokalnych modeli.
+- Monitoring aplikacji: wersja wydania, środowisko, błędy i opóźnienia w uzgodnionym oknie obserwacji. Odczyt za zgodą IT.
 
-Oba strumienie trafiają do jednego panelu klienta z filtrem po projekcie i zadaniu. Sekrety, dane osobowe i treści wrażliwe są redagowane przed eksportem. Klient widzi tylko swój projekt; surowe logi diagnostyczne pozostają po stronie Inference Polska. Dostęp do panelu i zakres telemetrii są uzgadniane z działem IT klienta.
+Projektowany panel łączy dane przez identyfikator projektu, zadanie, SHA i wersję wdrożenia. Przed eksportem usuwamy sekrety, dane osobowe i treści wrażliwe. Klient widzi tylko swój projekt. W pilotażu weryfikujemy rejestrowanie pracy lokalnych agentów, izolację i retencję.
 
 ## 3. Automatyczne wykonywanie workflow ticket-delivery
 
@@ -86,7 +87,11 @@ TaskReceived
        -> znaleziska blokujące: implementation-phase
        -> korekta analizy: ticket-feedback, potem ponowna analiza
        -> werdykt pozytywny: PR gotowy do przeglądu klienta
-  -> klient scala i wdraża
+  -> uwagi do PR: poprawki, ponowne testy całej aplikacji lokalnie i ponowny przegląd
+  -> po akceptacji klienta inżynier scala kod i uruchamia zatwierdzony pipeline
+  -> weryfikacja zdalna: błąd blokuje zamknięcie i wraca do diagnozy
+  -> inżynier zapisuje wersję i wynik, ustawia Done i obserwuje aplikację
+  -> regresja: wznowienie zgłoszenia i cyklu poprawek; rollback według procedury klienta
 ```
 
 Orkiestrator przechowuje wersję analizy, master promptu, commit SHA, wyniki testów i werdykt. Po restarcie wznawia pracę od ostatniego bezpiecznego stanu i sprawdza, czy gałąź oraz pull request już istnieją. Limit prób, czasu i kosztu zatrzymuje zadanie do decyzji operatora. `ticket-feedback` jest jedyną ścieżką, która może zmienić dokument będący źródłem wymagania; nie wolno poprawiać kodu w taki sposób, żeby dokument nadal opisywał starą wersję.
@@ -95,7 +100,7 @@ Orkiestrator przechowuje wersję analizy, master promptu, commit SHA, wyniki tes
 
 Automatycznie: pobranie zgłoszenia, analiza, szkic pytań, generowanie master promptu po bramce, implementacja, test lokalny, otwarcie szkicu pull requesta, przegląd PR, routing znalezisk, aktualizacja statusu i budżetu.
 
-Decyzja strony klienta: zakres, budżet, odbiór pull requesta, scalenie i wdrożenie.
+Decyzja strony klienta: zakres, budżet, odbiór i zgoda na wydanie. Przed startem uzgadniamy czas obserwacji, godziny reakcji i zasady obsługi incydentów. Nie zakładamy dyżuru 24/7.
 
 Inżynier Inference Polska zatwierdza plan i kontroluje wykonanie w ramach uzgodnionego budżetu. Administrator klienta określa uprawnienia, VPN, sekrety i zmiany w Microsoft Entra ID.
 
@@ -105,17 +110,17 @@ Wzorce z Inference Node, które warto powtórzyć: deterministyczne foldery proc
 
 W ofercie głównej agent korzysta z modeli Claude przez Anthropic API, a kod i testy uruchamia na dedykowanej maszynie. Klient zatwierdza zakres danych wysyłanych do API. Azure AI Foundry jest opisany osobno w [wariancie v2](agent-pilot-v2.md).
 
-Standardem jest jedna dedykowana fizyczna maszyna na klienta i jego zespół agentów. Nie jest współdzielona między klientami. Maszyna ma osobny system, szyfrowanie dysku, środowisko programistyczne, narzędzia i konfigurację modeli. Klient nie musi utrzymywać jej sam.
+Każdy zamówiony agent ma osobny serwer fizyczny w Inference Polska. Nie współdzielimy go między klientami. Serwer ma osobny system, szyfrowanie dysku, środowisko programistyczne, narzędzia i konfigurację modeli.
 
-Modele lokalne są opcją w indywidualnie wycenianym pakiecie Private, nie domyślną ścieżką. Liczba równoległych strumieni zależy od sprzętu, czasu budowy i testów oraz dostępności pracownika klienta. Domyślnie jeden implementer i jeden niezależny reviewer na repozytorium, pozostałe zadania w kolejce.
+Na tym samym serwerze działają lokalni agenci pomocniczy. Równoległość zależy od sprzętu, czasu budowy i testów oraz dostępności inżyniera.
 
 Jeżeli klient potrzebuje niższego progu cenowego, można zaproponować osobną usługę na współdzielonej infrastrukturze, ale trzeba ją wyraźnie nazwać i nie nazywać bare metal. Standardem produktu pozostaje dedykowana maszyna fizyczna.
 
 ## 5. Budżet modeli i rozliczenia
 
-Cena 4 900 zł netto nie obejmuje nieograniczonego użycia modeli. Nie należy wliczać w nią 1 000 USD zużycia API. Przy kursie 4,00 PLN/USD 1 000 USD to 4 000 zł, czyli po odjęciu zostaje 900 zł na maszynę, wsparcie, infrastrukturę i marżę. Przy kursie 3,70 PLN/USD zostaje 1 200 zł, a przy 4,30 PLN/USD tylko 600 zł. To nie jest bezpieczny model dla abonamentu za 4 900 zł.
+Abonament netto miesięcznie: Maintenance 5 900 zł, Engineering 9 900 zł, Dedicated 14 900 zł, Enterprise indywidualnie.
 
-Rekomendacja: abonament zawiera niewielki, jawnie określony budżet modeli, na przykład 5 do 10 procent ceny abonamentu, czyli 250 do 500 zł przy 4 900 zł. Dokładną kwotę ustalamy po pilocie, na podstawie rzeczywistego kosztu zadania. Powyżej wliczonego limitu klient kupuje prepaidową pulę albo podnosi limit. Po wyczerpaniu budżetu zadania zatrzymują się, zamiast generować niekontrolowany koszt.
+Maintenance uwzględnia w cenie szacowane 500 USD zużycia Anthropic API miesięcznie. To nie gwarantowana pula ani automatyczna dopłata. W innych pakietach API osobno. Limit ustalamy w umowie; po jego osiągnięciu nowe wywołania czekają na zgodę na dalsze koszty.
 
 Klucze dostawców modeli zostają po stronie Inference Polska. Klient nie musi zakładać konta u Anthropic ani u innego dostawcy. To jest techniczny proxy: bramka modeli wybiera dostawcę, wymusza limit projektu i zadania, loguje zużycie oraz przekazuje tylko dozwolony kontekst. Klient widzi w panelu koszt każdego zadania, zużycie i pozostały budżet. Ukrywanie zużycia przed klientem byłoby błędem: niepewność co do kosztu niszczy zaufanie i utrudnia rozliczenie. Ukrywamy złożoność konsoli dostawcy i zarządzanie kluczami, nie fakt zużycia.
 

@@ -30,8 +30,8 @@ details{margin-top:1.6rem;border-block:1px solid var(--line)}summary{padding:.9r
 <body>
 <header><a class="brand" href="../../">Inference Polska</a><nav><a href="../">Super zespoły</a><a href="../mapa/">Pełna mapa pracy</a><a href="../prezentacja/">Prezentacja</a></nav></header>
 <main>
-<h1>Od zgłoszenia do odbioru</h1>
-<p>Wskazujesz zadanie w Jirze lub Azure Boards. Wracamy do Ciebie z wersją do sprawdzenia. Dwie rzeczy mogą zawrócić zadanie: pytanie biznesowe wraca do strony klienta, a poprawka techniczna do inżyniera.</p>
+<h1>Od zgłoszenia do działającej zmiany</h1>
+<p>Managed AI Software Engineering · Ty ustalasz oczekiwany wynik i zatwierdzasz wydanie. Inżynier odpowiada za realizację i obserwację aplikacji po wdrożeniu.</p>
 <section class="feedback" aria-label="Pętle feedbacku">
 <article class="client"><div class="eyebrow">Pętla biznesowa · wraca do strony klienta</div><h2>Brakuje decyzji biznesowej</h2><p>Agent zadaje konkretne pytanie w zgłoszeniu lub Teams. Klient odpowiada, agent aktualizuje plan, a inżynier zatwierdza go ponownie.</p></article>
 <article class="engineer"><div class="eyebrow">Pętla techniczna · wraca do inżyniera</div><h2>Test lub kontrola wykryje błąd</h2><p>Agenci poprawiają kod. Inżynier sprawdza wynik i dopiero po jego akceptacji zmiana trafia do klienta.</p></article>
@@ -52,7 +52,14 @@ details{margin-top:1.6rem;border-block:1px solid var(--line)}summary{padding:.9r
 <li class="client" style="--x:6;--y:1" aria-label="Strona klienta: decydujesz o wdrożeniu"><b>Strona klienta</b><span>Decydujesz o wdrożeniu</span></li>
 </ol>
 </div></div>
+<section class="feedback" aria-label="Po akceptacji">
+<article class="engineer"><div class="eyebrow">Po Twojej zgodzie</div><h2>Scalenie i wdrożenie</h2><p>Inżynier scala kod i uruchamia pipeline. Po sprawdzeniu wersji na docelowym środowisku zapisuje wynik w zgłoszeniu i ustawia Done.</p></article>
+<article class="engineer"><div class="eyebrow">Po zamknięciu zgłoszenia</div><h2>Obserwacja aplikacji</h2><p>Przez ustalony czas śledzimy błędy i opóźnienia na zdalnych środowiskach. W razie regresji wracamy do zadania.</p></article>
+</section>
 <details><summary>Co wraca do mnie, a co zespół poprawia sam?</summary>
+<p><b>Uwagi do PR → ponowny przegląd.</b> Agent poprawia kod i ponawia testy całej aplikacji lokalnie. Inżynier sprawdza nową wersję przed testami zdalnymi.</p>
+<p><b>Błąd wdrożenia → diagnoza.</b> Nie zamykamy zadania. Inżynier sprawdza logi i konfigurację, a po poprawkach ponawia zatwierdzone wdrożenie.</p>
+<p><b>Regresja po wydaniu → wznowienie zgłoszenia.</b> Wracamy do testów i przeglądu. Ewentualne wycofanie wersji przebiega zgodnie z Waszą procedurą.</p>
 <p><b>Niejasne wymaganie → strona klienta.</b> Dostajesz konkretne pytanie w zgłoszeniu. Po odpowiedzi agenci aktualizują plan, a inżynier sprawdza go ponownie.</p>
 <p><b>Błąd w kodzie → agenci i inżynier.</b> Agenci odtwarzają błąd, poprawiają kod i ponawiają testy. Inżynier ponownie ocenia poprawkę. Do Ciebie wraca działająca wersja do odbioru.</p>
 <p><b>Problem ze środowiskiem → inżynier.</b> Sprawdza, czy działa właściwa wersja. Po przywróceniu środowiska agenci powtarzają weryfikację.</p>

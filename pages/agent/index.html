@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Super zespoły | Inference Polska</title>
-<meta name="description" content="Super zespoły: Twoi pracownicy zarządzają zespołem agentów AI. Agenci pracują w repozytorium, Jira lub Azure Boards i pipeline'ach przez dedykowane MCP. Inference Polska dostarcza środowisko, bezpieczeństwo i utrzymanie.">
+<title>Managed AI Software Engineering | Inference Polska</title>
+<meta name="description" content="Rozwój i utrzymanie aplikacji .NET pod nadzorem inżyniera. Od zgłoszenia i testów po wdrożenie i obserwację aplikacji.">
 <link rel="canonical" href="{{SITE_URL}}agent/">
 <style>
 :root{--paper:#f7f6f3;--ink:#14171a;--green:#1c5a48;--tint:#eceee8;--rule:#d9d6ce;--muted:#505953;color-scheme:light dark}
@@ -22,38 +22,40 @@ small,.label{color:var(--muted);font-size:.92rem}.label{letter-spacing:.1em;text
 <header><a class="brand" href="../">Inference Polska</a><nav aria-label="Oferta"><a href="#praca">Jak pracujemy</a><a href="#mcp">MCP</a><a href="mapa/">Mapa pracy</a><a href="przeplyw/">Diagram</a><a href="interaktywny/">Widok interaktywny</a><a href="cennik/#offer">Cennik</a><a href="prezentacja/">Prezentacja ↗</a></nav></header>
 <main>
 <section class="intro">
-<div><div class="label">Agenci AI dla firm</div><h1>Super<br><em>zespoły</em></h1></div>
-<div><p class="lead">Twoi pracownicy kierują zespołem agentów AI. Wskazują zadanie w Jirze lub Azure Boards i odbierają gotową zmianę.</p>
-<p>Agenci piszą kod i testy. Inżynier Inference Polska zatwierdza plan i sprawdza wynik. Pytania biznesowe wracają do Ciebie, poprawki techniczne do inżyniera. O wdrożeniu decydujesz Ty.</p>
+<div><div class="label">Super zespoły / .NET</div><h1 style="font-size:clamp(2rem,6vw,5rem)">Managed AI <br>Software <br><em>Engineering</em></h1></div>
+<div><p class="lead">Od zgłoszenia do działającej zmiany. Zlecasz rozwój lub utrzymanie aplikacji .NET, a my odpowiadamy za realizację i sprawdzamy, jak działa po wdrożeniu.</p>
+<p>Agenci AI implementują i testują zmianę. Ty ustalasz priorytety i zatwierdzasz wydanie. Inżynier Inference Polska nadzoruje poprawki, scala kod i uruchamia wdrożenie.</p>
 <div class="actions"><a class="cta" href="#pilot">Zacznij od pilotażu</a><a href="interaktywny/">Poznaj agenta →</a><a href="przeplyw/">Kto o czym decyduje? →</a></div>
-<small>Od 4 900 zł netto miesięcznie</small></div>
+<small><a href="#ceny">Od 5 900 zł netto miesięcznie · Porównaj pakiety ↓</a></small></div>
 </section>
-<section id="praca"><div><div class="label">01 / Współpraca</div><h2>Od zadania do pull requesta</h2><a href="mapa/">Pełna mapa pracy →</a> · <a href="prezentacja/">Prezentacja →</a></div>
+<section id="praca"><div><div class="label">01 / Współpraca</div><h2>Co dzieje się z Twoim zgłoszeniem?</h2><a href="mapa/">Pełna mapa pracy →</a> · <a href="prezentacja/">Prezentacja →</a></div>
 <dl><div><dt>Start</dt><dd>Wystarczy wskazać zgłoszenie. Agenci od razu czytają opis, komentarze i kod. Drobny błąd możesz też zgłosić w Teams.</dd></div>
-<div><dt>Praca agentów</dt><dd>Po akceptacji planu przez inżyniera agenci zmieniają kod na osobnej gałęzi, uruchamiają testy i poprawiają błędy. Pytanie biznesowe wraca do Ciebie, a poprawki techniczne trafiają do inżyniera.</dd></div>
-<div><dt>Odbiór</dt><dd>Po kontroli technicznej dostajesz wersję testową i pull request z wynikami testów. Tylko Twój zespół może scalić kod i zdecydować o wdrożeniu.</dd></div></dl></section>
+<div><dt>Testy lokalne</dt><dd>Inżynier zatwierdza plan. Agent pracuje na osobnej gałęzi, uruchamia lokalnie całą aplikację i sprawdza, czy zmiana nie zepsuła innych funkcji.</dd></div>
+<div><dt>Przegląd i poprawki</dt><dd>W pull requeście (PR) widzisz kod i wyniki testów. Po uwagach agent wprowadza poprawki i ponawia testy. Inżynier ponownie sprawdza zmianę, a Ty oceniasz ją na środowisku testowym.</dd></div>
+<div><dt>Wydanie</dt><dd>Po wymaganych zgodach inżynier scala kod i uruchamia zatwierdzony proces wdrożenia. Sprawdza nową wersję na docelowym środowisku, zapisuje wynik w zgłoszeniu i ustawia status <strong>Done</strong>.</dd></div>
+<div><dt>Po wdrożeniu</dt><dd>Przez uzgodniony czas obserwujemy błędy i opóźnienia. Jeśli wykryjemy regresję, wracamy do zgłoszenia, poprawiamy zmianę i ponawiamy testy. Wycofanie wersji wymaga uzgodnionej zgody.</dd></div></dl></section>
 <section><div><div class="label">02 / Stanowisko</div><h2>Dedykowana maszyna fizyczna</h2></div>
-<div><p><strong>Standard: bare metal.</strong> Każdy zespół agentów ma osobną fizyczną maszynę, nie współdzieloną z innymi klientami. Zapewniamy komputer, środowisko programistyczne, uzgodnione licencje, modele i utrzymanie. Kod, sesje i pamięć klientów są rozdzielone.</p>
-<p>Agent korzysta z modeli Claude przez Anthropic API. Kod i testy uruchamia na dedykowanej maszynie; inferencję wykonuje Anthropic.</p>
+<div><p><strong>Jeden agent, jeden serwer fizyczny.</strong> Dla każdego zamówionego agenta utrzymujemy w Inference Polska osobną maszynę. Nie współdzielimy jej z innymi klientami. Działają na niej Hermes Agent, środowisko aplikacji i VPN do Twojej infrastruktury.</p>
+<p>Na tym samym serwerze lokalni agenci pomocniczy korzystają z lokalnych modeli, np. do analizy wyników testów. Gdy zadanie wymaga Claude, do Anthropic API wysyłamy tylko uzgodniony kontekst.</p>
 <p><strong>Teams i Microsoft Entra ID.</strong> W pilotażu proponujemy czat bezpośredni z aplikacją oznaczoną jako AI. Jej instalację, tożsamość techniczną, VPN i dostęp do repozytorium uzgadniamy z Waszym IT. Inference Polska korzysta z osobnego, imiennego konta. Aplikacja nie jest kontem gościa.</p>
 <p><strong>Granice dostępu.</strong> Agenci pracują tylko w uzgodnionych zasobach, bez dostępu do produkcji i bez prawa zatwierdzania własnych zmian. Ustalamy szyfrowanie dysku, ochronę urządzenia, rejestr działań, odcięcie dostępu i usunięcie danych po współpracy.</p>
 <p><strong>Gdzie trafia kod?</strong> Przed startem uzgadniamy z klientem, jaki kontekst i które fragmenty kodu mogą trafić do Anthropic API. Dedykowana maszyna nie oznacza pracy offline.</p></div></section>
 <section id="mcp"><div><div class="label">03 / Dedykowane MCP</div><h2>Cała infrastruktura, nie tylko czat</h2><small>Model Context Protocol: każdy system ma osobny serwer MCP i własne uprawnienia.</small></div>
-<div><dl><div><dt>Repozytoria</dt><dd>GitHub, Bitbucket, Azure Repos: kod, historia, gałęzie, pull requesty i komentarze. Agenci pracują na osobnej gałęzi; scalenie należy do Twojego pracownika.</dd></div>
+<div><dl><div><dt>Repozytoria</dt><dd>GitHub, Bitbucket, Azure Repos: agent pracuje na osobnej gałęzi. Inżynier scala zaakceptowaną zmianę z imiennego konta zgodnie z regułami repozytorium.</dd></div>
 <div><dt>Praca</dt><dd>Jira, Azure Boards: czytanie zgłoszeń i komentarzy, zadawanie pytań biznesowych, aktualizacja opisu po akceptacji. Zmiana priorytetu lub zakresu wymaga zgody.</dd></div>
 <div><dt>Dostawa</dt><dd>AKS, TeamCity, Octopus: logi, statusy, manifesty i propozycje zmian pipeline'ów. Wdrożenia produkcyjne przechodzą przez zatwierdzony pipeline.</dd></div>
 <div><dt>Zasady</dt><dd>Agenci nie dostają surowych kluczy. Każde wywołanie przechodzi przez bramkę MCP z rejestrem, limitem projektu i odczytem domyślnym. Zapisy wymagają polityki lub akceptacji człowieka.</dd></div></dl></div></section>
-<section id="telemetria"><div><div class="label">04 / Hermes Agent i telemetria</div><h2>Pełny obraz pracy agenta</h2></div>
-<div><p><strong>Hermes Agent na dedykowanej maszynie.</strong> Na mojej dedykowanej maszynie Inference Polska, nie współdzielonej z innymi klientami, działa Hermes Agent i VPN do infrastruktury klienta. Przez VPN konfiguruję i wywołuję dedykowane MCP do repozytoriów, zgłoszeń, CI/CD, AKS i innych uzgodnionych systemów klienta.</p>
-<p><strong>Pełny dostęp przez MCP.</strong> Każdy system ma osobny serwer MCP, własne konto usługi i zakres uprawnień. Odczyt jest domyślny; zapis, wdrożenie i produkcja wymagają zgody. Agent nie dostaje surowych kluczy ani bezpośredniego dostępu do całej infrastruktury.</p>
-<p><strong>Telemetria z Hermes Agent i Anthropic API.</strong> W jednym panelu widać przebieg sesji, wywołania narzędzi, decyzje, błędy, użyty model, tokeny, koszt i opóźnienia. Klient widzi tylko swój projekt, a sekrety i dane wrażliwe są redagowane przed eksportem.</p></div></section>
-<section id="ceny"><div><div class="label">05 / Abonament B2B</div><h2>Wybierz zakres prac</h2><small>Proponowane ceny miesięczne netto. Każdy wariant obejmuje dedykowaną maszynę fizyczną i utrzymanie.</small><p><a href="cennik/#offer">Porównaj warianty Maintenance →</a></p></div>
-<div><dl><div><dt>Zespół Maintenance<span>4 900 zł</span></dt><dd>Poprawki błędów, uzupełnianie testów, dokumentacja i niewielkie zmiany w istniejących modułach.</dd></div>
-<div><dt>Zespół Developer<span>8 900 zł</span></dt><dd>Regularna praca nad funkcjami z backlogu, integracje API i refaktoryzacja w C#, ASP.NET Core, EF Core i SQL Server.</dd></div>
-<div><dt>Zespół Dedicated<span>12 900 zł</span></dt><dd>Rozszerzony zakres agentów, indywidualna konfiguracja narzędzi i ustalony czas reakcji.</dd></div>
-<div><dt>Zespół Private<span>Wycena indywidualna</span></dt><dd>Lokalne modele oraz infrastruktura dostosowana do wymagań bezpieczeństwa klienta.</dd></div></dl>
-<p><strong>Budżet modeli.</strong> Abonament zawiera ustalony miesięczny limit zużycia modeli. W panelu widzisz koszt każdego zadania i pozostały budżet; po wyczerpaniu zadania zatrzymują się do Twojej decyzji. Klucze dostawców zostają po stronie Inference Polska, więc nie musisz zakładać konta u dostawcy modeli.</p>
-<p>W ofercie określamy limit równoległych zadań, budżet modeli i zakres wsparcia. Abonament nie gwarantuje wydajności pełnego etatu ani nieograniczonego użycia API.</p></div></section>
+<section id="telemetria"><div><div class="label">04 / Telemetria</div><h2>Co widzisz po swojej stronie?</h2><small>W pilotażu ustalamy zakres raportu i dostęp do danych wyłącznie Twojego projektu. Przed eksportem usuwamy sekrety i dane wrażliwe.</small></div>
+<dl><div><dt>Hermes Agent</dt><dd>Historia zadania, wywołania narzędzi, czas pracy i wyniki testów. Widzisz też pracę lokalnych agentów, której nie ma w statystykach Anthropic.</dd></div>
+<div><dt>Anthropic API</dt><dd>Model i tokeny z odpowiedzi API oraz szacowany koszt zadania. Porównujemy sumę z raportem dostawcy. Praca modeli lokalnych nie zużywa tokenów Anthropic.</dd></div>
+<div><dt>Twoja aplikacja</dt><dd>Łączymy zgłoszenie z PR, wersją i wynikiem wdrożenia. Za zgodą Twojego IT odczytujemy logi, błędy i czasy odpowiedzi z narzędzi monitoringu na zdalnych środowiskach.</dd></div></dl></section>
+<section id="ceny"><div><div class="label">05 / Abonament B2B</div><h2>Wybierz zakres prac</h2><small>Ceny netto miesięcznie. W każdym pakiecie zapewniamy serwer, lokalnych agentów, nadzór inżyniera i telemetrię.</small><p><a href="cennik/#offer">Oblicz koszt współpracy →</a></p></div>
+<div><dl><div><dt>Maintenance<span>5 900 zł</span></dt><dd>Błędy, testy i drobne zmiany w istniejących modułach. Wdrożenia i obserwacja w uzgodnionym zakresie. W cenie uwzględniamy szacowane zużycie Anthropic API: <strong>500 USD miesięcznie</strong>.</dd></div>
+<div><dt>Engineering<span>9 900 zł</span></dt><dd>Rozwój funkcji i integracji .NET od analizy po wdrożenie oraz obserwację działania aplikacji.</dd></div>
+<div><dt>Dedicated<span>14 900 zł</span></dt><dd>Zakres Engineering z większą dostępnością inżyniera, priorytetem i uzgodnioną liczbą równoległych zadań.</dd></div>
+<div><dt>Enterprise<span>Wycena indywidualna</span></dt><dd>Rozbudowane integracje, wymagania bezpieczeństwa i indywidualny poziom wsparcia (SLA).</dd></div></dl>
+<p><strong>Rozliczenie API.</strong> 500 USD to szacunek dla Maintenance, nie dodatkowa opłata ani gwarantowana pula. W pozostałych pakietach modele zewnętrzne rozliczamy osobno. Limit ustalamy przed startem. Po jego osiągnięciu wstrzymujemy nowe wywołania API do Twojej zgody na dalsze koszty.</p>
+<p>Przed startem uzgadniamy środowiska, czas obserwacji po wydaniu, godziny reakcji i zasady obsługi incydentów. Obserwacja nie oznacza dyżuru 24/7.</p></div></section>
 <section id="pilot"><div><div class="label">06 / Płatny pilotaż</div><h2>Dwa tygodnie w jednym module</h2></div>
 <div><p>Na bezpłatną rozmowę przynieś opis jednego zadania bez kodu i danych klientów. Przed rozpoczęciem uzgodnimy cenę pilotażu, kryteria odbioru, poufność, prawa do kodu i odpowiedzialność za poprawki.</p>
 <p>Po dwóch tygodniach porównamy liczbę ukończonych i przyjętych zadań, poprawki po przeglądzie, czas pracy Twojego pracownika oraz koszt przyjętej zmiany. Na tej podstawie zdecydujesz, czy warto kontynuować.</p>

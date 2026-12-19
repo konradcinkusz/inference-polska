@@ -40,7 +40,7 @@ Dodatkowe strony: `prywatnosc/index.html` (szkielet informacji o przetwarzaniu d
 | `pages/agent/v2/` | Osobny wariant Azure AI Foundry, linkowany ze stopki oferty głównej, z własną prezentacją i projektem `docs/agent-pilot-v2.md`. |
 | `pages/agent/interaktywny/` | Samodzielny interaktywny widok agenta, ze schematami pracy i drogi kodu. Linkowany z oferty i dodawany do sitemap. |
 | `pages/agent/mapa/` | Interaktywna mapa typowego workflow: sześć faz, bramki człowieka, decyzje i pętle feedbacku. |
-| `pages/agent/cennik/` | Interaktywny widok agenta i kalkulator Maintenance: czas umowy oraz wariant Contabo lub infrastruktura klienta. |
+| `pages/agent/cennik/` | Managed AI Software Engineering: kalkulator abonamentu według pakietu i okresu umowy. |
 | `pages/agent/przeplyw/` | Diagram decyzji strony klienta i inżyniera Inference Polska. Na początku pokazuje dwie pętle feedbacku: biznesową do klienta i techniczną do inżyniera. Szczegóły wyjątków są rozwijane pod diagramem. |
 | `pages/prywatnosc/index.html` | Szkielet strony z informacją o przetwarzaniu danych (pola `[[TODO: ...]]` do uzupełnienia). |
 | `pages/aplikacja/` | Strona `aplikacja/` i jej ustawienia `instalator.json`: `widoczna` (false = strona jest zbudowana, ale bez odnośnika w menu i w sitemap, z `noindex`), `url` (https adres instalatora; pusty = przycisk „Instalator wkrótce”), `wersja`, `rozmiar`, `sha256` (przy ustawionym `url` wersja i suma kontrolna są wymagane, build przerywa się bez nich). Aby opublikować: wgraj instalator (np. do wydania w repozytorium albo na hosting plików), wpisz `url`, `wersja`, `sha256`, ustaw `widoczna: true`, uzupełnij znacznik `[[TODO: warunki licencji ...]]` i zrób commit do `main`. |

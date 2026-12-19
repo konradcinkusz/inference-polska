@@ -1,6 +1,6 @@
 # Review cen i modelu rozliczeń
 
-Dokument roboczy. Nie publikować bez decyzji.
+Archiwalne porównanie wariantów. Poniższe ceny i propozycje nie obowiązują. Aktualne zasady: [Managed AI Software Engineering](agent-pilot.md#5-budżet-modeli-i-rozliczenia).
 
 ## Co dziś zawiera cena
 
