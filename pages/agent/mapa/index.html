@@ -4267,53 +4267,55 @@ module.exports = __WEBPACK_EXTERNAL_MODULE__4__;
 /******/ ]);
 });</script>
 <script>
-const PHASES={analysis:'1 · Analiza',impl:'2 · Kod',deploy:'3 · Wdrożenie',test:'4 · Testy',triage:'5 · Triage',finish:'6 · Domknięcie'};
+const PHASES={analysis:{label:'1 · Analiza',fill:'#eef3ee'},impl:{label:'2 · Kod',fill:'#eaf0f7'},deploy:{label:'3 · Wdrożenie',fill:'#f6efe4'},test:{label:'4 · Testy',fill:'#f0eaf4'},triage:{label:'5 · Triage',fill:'#f7eae7'},finish:{label:'6 · Domknięcie',fill:'#e9f2ec'}};
 const ROLES={
- start:{name:'Start',icon:'▶',fill:'#1c5a48',border:'#1c5a48',text:'#f7f6f3'},
- agent:{name:'Agenci AI',icon:'◆',fill:'#eceee8',border:'#1c5a48',text:'#14171a'},
- human:{name:'Strona klienta',icon:'●',fill:'#f7f6f3',border:'#1c5a48',text:'#14171a'},
- gate:{name:'Bramka człowieka',icon:'◇',fill:'#f7f6f3',border:'#1c5a48',text:'#14171a'},
- auto:{name:'Automat',icon:'⚙',fill:'#e3e7e3',border:'#6b7770',text:'#14171a'},
- decision:{name:'Decyzja',icon:'◈',fill:'#f7f6f3',border:'#1c5a48',text:'#14171a'},
- done:{name:'Koniec',icon:'✓',fill:'#1c5a48',border:'#1c5a48',text:'#f7f6f3'}
+ start:{name:'Start',fill:'#1c5a48',border:'#1c5a48',text:'#f7f6f3'},
+ agent:{name:'Agenci AI',fill:'#dcebe3',border:'#1c5a48',text:'#14171a'},
+ human:{name:'Strona klienta',fill:'#e7eef8',border:'#315b8a',text:'#14171a'},
+ gate:{name:'Bramka człowieka',fill:'#fff3d6',border:'#b7791f',text:'#14171a'},
+ auto:{name:'Automat',fill:'#ece9f2',border:'#6b5b95',text:'#14171a'},
+ decision:{name:'Decyzja',fill:'#fbe9e7',border:'#b4533c',text:'#14171a'},
+ done:{name:'Koniec',fill:'#1c5a48',border:'#1c5a48',text:'#f7f6f3'}
 };
 const nodes=[],edges=[];
-function n(id,title,role,phase,detail,o={}){const r=ROLES[role];nodes.push({id,title,label:(o.icon||r.icon)+' '+title,role,phase,detail,gate:!!o.gate,actor:o.actor||r.name,kind:o.kind||(role==='start'||role==='done'?'terminal':'step')});}
-function e(source,target,label='',o={}){edges.push({id:'e'+edges.length,source,target,label,back:!!o.back});}
-n('t','Ticket','start','analysis','Zgłoszenie z Jiry lub Azure Boards. Zawiera opis, kryteria odbioru, komentarze i linki do designu.');
-n('r','Analiza','agent','analysis','Agenci czytają ticket, komentarze, design i powiązany kod. Wynik: zakres, ryzyka i otwarte pytania.');
-n('g1','Akceptacja planu','gate','analysis','Inżynier nadzorujący zatwierdza plan i zakres. Pytania do klienta wracają przez komentarz w ticketcie.',{gate:true,actor:'Inżynier nadzorujący'});
-n('ba','Odpowiedź','human','analysis','Klient odpowiada w komentarzu albo aktualizuje ticket. Agenci czytają odpowiedź ponownie przed dalszą pracą.',{actor:'Strona klienta'});
-n('impl','Kod + testy','agent','impl','Agenci piszą test, który nie przechodzi bez poprawki, a potem implementują zmianę aż do zielonego.');
-n('build','Build','auto','impl','Automat sprawdza kompilację i testy. Czerwony wynik wraca do implementacji.');
-n('g4','Push','gate','impl','Inżynier nadzorujący daje wyraźną zgodę na wypchnięcie gałęzi.',{gate:true,actor:'Inżynier nadzorujący'});
-n('pr','PR','agent','impl','Agenci otwierają lub aktualizują szkic pull requesta z opisem zmiany.');
-n('g5','Deploy','gate','deploy','Inżynier nadzorujący wdraża gałąź na krótkotrwałe środowisko testowe.',{gate:true,actor:'Inżynier nadzorujący'});
-n('verify','Weryfikacja','agent','deploy','Agenci sprawdzają API, UI, wartości designu i test regresyjny na wdrożonym buildzie.');
-n('test','Testy klienta','human','test','Klient testuje zmianę na środowisku testowym względem kryteriów odbioru i designu.',{actor:'Strona klienta'});
-n('verdict','Werdykt','gate','test','Passed prowadzi do domknięcia, feedback do triage.',{gate:true,actor:'Strona klienta'});
-n('triage','Triage','agent','triage','Agenci klasyfikują każdy punkt: bug, luka UX, niejasne wymaganie, ograniczenie wspólnej biblioteki, środowisko, konfiguracja, osobny defekt.');
-n('lib','Biblioteka','gate','triage','Właściciel wspólnej biblioteki scala zmianę i publikuje nową wersję pakietu.',{gate:true,actor:'Właściciel biblioteki'});
-n('resolve','Rozstrzygnięcie','gate','triage','Przy konfiguracji lub osobnym defekcie inżynier nadzorujący wybiera: tymczasowy commit, zmienna wdrożeniowa albo nowy ticket.',{gate:true,actor:'Inżynier nadzorujący'});
-n('merge','Merge','gate','finish','Inżynier nadzorujący sprawdza PR, oznacza go jako gotowy i scala zmianę.',{gate:true,actor:'Inżynier nadzorujący'});
-n('done','Done','done','finish','Zmiana trafia na kolejne środowisko, a story zostaje zamknięte.');
-e('t','r');e('r','g1');e('g1','ba','pytania');e('ba','r','odpowiedź',{back:true});e('g1','impl','bez pytań');e('ba','impl');e('impl','build');e('build','g4','zielony');e('build','impl','czerwony',{back:true});e('g4','pr');e('pr','g5');e('g5','verify');e('verify','test');e('test','verdict');e('verdict','merge','passed');e('verdict','triage','feedback');e('triage','impl','bug / UX',{back:true});e('triage','r','niejasne wymaganie',{back:true});e('triage','g5','środowisko',{back:true});e('triage','lib');e('lib','impl','nowa wersja',{back:true});e('triage','resolve');e('resolve','impl','commit',{back:true});e('resolve','g5','zmienna',{back:true});e('merge','done');
-function size(d){const lines=d.label.split('\n');const m=Math.max(...lines.map(l=>[...l].length));const w=Math.max(112,Math.min(190,m*7.1+28));return {w,h:lines.length*16+28,tmw:w-14};}
-const cy=cytoscape({container:document.getElementById('cy'),userZoomingEnabled:false,minZoom:0.3,maxZoom:2.4,elements:[...Object.entries(PHASES).map(([k,v])=>({group:'nodes',data:{id:'ph_'+k,label:v,phase:true}})),...nodes.map(d=>{const r=ROLES[d.role];return{group:'nodes',data:{...d,parent:'ph_'+d.phase,fill:r.fill,border:r.border,textColor:r.text,bw:d.gate?4:(d.role==='human'?2:1.5),bs:d.role==='decision'?'dashed':'solid',...size(d)}};}),...edges.map(d=>({group:'edges',data:{...d,cpd:55}}))],style:[{selector:'node:childless',style:{shape:'round-rectangle',backgroundColor:'data(fill)',borderColor:'data(border)',borderWidth:'data(bw)',borderStyle:'data(bs)',label:'data(label)',color:'data(textColor)','font-size':13,'font-family':'Segoe UI, sans-serif','text-wrap':'wrap','text-max-width':'data(tmw)','text-valign':'center','text-halign':'center',width:'data(w)',height:'data(h)',padding:'8px'}},{selector:'node:childless[gate]',style:{'border-width':4,'border-color':'#1c5a48'}},{selector:'node:childless[kind="decision"]',style:{'border-style':'dashed'}},{selector:'node:childless[kind="terminal"]',style:{'font-weight':'bold','font-size':14}},{selector:':parent',style:{shape:'round-rectangle',backgroundColor:'#eceee8',backgroundOpacity:0.5,borderColor:'#1c5a48',borderWidth:1,borderStyle:'dashed',padding:18,label:'data(label)','text-valign':'top','text-halign':'center','text-margin-y':-5,color:'#1c5a48','font-size':16,'font-weight':'bold','font-family':'Georgia, serif'}},{selector:'edge',style:{curveStyle:'bezier','target-arrow-shape':'triangle','arrow-scale':0.8,lineColor:'#7c8a82','target-arrow-color':'#7c8a82',width:1.5,label:'data(label)','font-size':10,color:'#505953','text-background-color':'#f7f6f3','text-background-opacity':1,'text-background-padding':2}},{selector:'edge[?back]',style:{lineStyle:'dashed',lineColor:'#1c5a48','target-arrow-color':'#1c5a48',opacity:0.75,curveStyle:'unbundled-bezier','control-point-distances':'data(cpd)','control-point-weights':0.5}},{selector:'.faded',style:{opacity:0.12}},{selector:'node.sel',style:{'border-color':'#1c5a48','border-width':6,'overlay-color':'#1c5a48','overlay-opacity':0.12}},{selector:'edge.sel',style:{'line-color':'#1c5a48','target-arrow-color':'#1c5a48',width:3,'z-index':9}}]});
+function n(id,title,role,phase,detail,o={}){const r=ROLES[role];nodes.push({id,title,label:(o.icon||'')+' '+title,role,phase,detail,gate:!!o.gate,actor:o.actor||r.name,kind:o.kind||(role==='start'||role==='done'?'terminal':'step')});}
+function e(source,target,o={}){edges.push({id:'e'+edges.length,source,target,label:'',back:!!o.back});}
+n('t','Ticket','start','analysis','Zgłoszenie z Jiry lub Azure Boards. Zawiera opis, kryteria odbioru, komentarze i linki do designu.',{icon:'🎫'});
+n('r','Analiza','agent','analysis','Agenci czytają ticket, komentarze, design i powiązany kod. Wynik: zakres, ryzyka i otwarte pytania.',{icon:'🔍'});
+n('g1','Akceptacja planu','gate','analysis','Inżynier nadzorujący zatwierdza plan i zakres. Pytania do klienta wracają przez komentarz w ticketcie.',{icon:'✅',gate:true,actor:'Inżynier nadzorujący'});
+n('ba','Odpowiedź','human','analysis','Klient odpowiada w komentarzu albo aktualizuje ticket. Agenci czytają odpowiedź ponownie przed dalszą pracą.',{icon:'💬',actor:'Strona klienta'});
+n('impl','Kod + testy','agent','impl','Agenci piszą test, który nie przechodzi bez poprawki, a potem implementują zmianę aż do zielonego.',{icon:'🧩'});
+n('build','Build','auto','impl','Automat sprawdza kompilację i testy. Czerwony wynik wraca do implementacji.',{icon:'⚙️'});
+n('g4','Push','gate','impl','Inżynier nadzorujący daje wyraźną zgodę na wypchnięcie gałęzi.',{icon:'🚀',gate:true,actor:'Inżynier nadzorujący'});
+n('pr','PR','agent','impl','Agenci otwierają lub aktualizują szkic pull requesta z opisem zmiany.',{icon:'🔀'});
+n('g5','Deploy','gate','deploy','Inżynier nadzorujący wdraża gałąź na krótkotrwałe środowisko testowe.',{icon:'📦',gate:true,actor:'Inżynier nadzorujący'});
+n('verify','Weryfikacja','agent','deploy','Agenci sprawdzają API, UI, wartości designu i test regresyjny na wdrożonym buildzie.',{icon:'🧪'});
+n('test','Testy klienta','human','test','Klient testuje zmianę na środowisku testowym względem kryteriów odbioru i designu.',{icon:'🧑‍💻',actor:'Strona klienta'});
+n('verdict','Werdykt','gate','test','Passed prowadzi do domknięcia, feedback do triage.',{icon:'⚖️',gate:true,actor:'Strona klienta'});
+n('triage','Triage','agent','triage','Agenci klasyfikują każdy punkt: bug, luka UX, niejasne wymaganie, ograniczenie wspólnej biblioteki, środowisko, konfiguracja, osobny defekt.',{icon:'🧭'});
+n('lib','Biblioteka','gate','triage','Właściciel wspólnej biblioteki scala zmianę i publikuje nową wersję pakietu.',{icon:'📚',gate:true,actor:'Właściciel biblioteki'});
+n('resolve','Rozstrzygnięcie','gate','triage','Przy konfiguracji lub osobnym defekcie inżynier nadzorujący wybiera: tymczasowy commit, zmienna wdrożeniowa albo nowy ticket.',{icon:'🛠️',gate:true,actor:'Inżynier nadzorujący'});
+n('merge','Merge','gate','finish','Inżynier nadzorujący sprawdza PR, oznacza go jako gotowy i scala zmianę.',{icon:'🔗',gate:true,actor:'Inżynier nadzorujący'});
+n('done','Done','done','finish','Zmiana trafia na kolejne środowisko, a story zostaje zamknięte.',{icon:'🏁'});
+e('t','r');e('r','g1');e('g1','ba');e('ba','r',{back:true});e('g1','impl');e('ba','impl');e('impl','build');e('build','g4');e('build','impl',{back:true});e('g4','pr');e('pr','g5');e('g5','verify');e('verify','test');e('test','verdict');e('verdict','merge');e('verdict','triage');e('triage','impl',{back:true});e('triage','r',{back:true});e('triage','g5',{back:true});e('triage','lib');e('lib','impl',{back:true});e('triage','resolve');e('resolve','impl',{back:true});e('resolve','g5',{back:true});e('merge','done');
+function size(d){const lines=d.label.split('\n');const m=Math.max(...lines.map(l=>[...l].length));const w=Math.max(124,Math.min(196,m*7.4+30));return {w,h:lines.length*17+30,tmw:w-16};}
+const cy=cytoscape({container:document.getElementById('cy'),userZoomingEnabled:false,minZoom:0.3,maxZoom:2.4,elements:[...Object.entries(PHASES).map(([k,v])=>({group:'nodes',data:{id:'ph_'+k,label:v.label,phase:true,fill:v.fill}})),...nodes.map(d=>{const r=ROLES[d.role];return{group:'nodes',data:{...d,parent:'ph_'+d.phase,fill:r.fill,border:r.border,textColor:r.text,bw:d.gate?4:(d.role==='human'?2:1.5),bs:d.role==='decision'?'dashed':'solid',...size(d)}};}),...edges.map(d=>({group:'edges',data:{...d,cpd:55}}))],style:[{selector:'node:childless',style:{shape:'round-rectangle',backgroundColor:'data(fill)',borderColor:'data(border)',borderWidth:'data(bw)',borderStyle:'data(bs)',label:'data(label)',color:'data(textColor)','font-size':13,'font-family':'Segoe UI, Segoe UI Emoji, sans-serif','text-wrap':'wrap','text-max-width':'data(tmw)','text-valign':'center','text-halign':'center',width:'data(w)',height:'data(h)',padding:'8px'}},{selector:'node:childless[gate]',style:{'border-width':4}},{selector:'node:childless[kind="decision"]',style:{'border-style':'dashed'}},{selector:'node:childless[kind="terminal"]',style:{'font-weight':'bold','font-size':14}},{selector:':parent',style:{shape:'round-rectangle',backgroundColor:'data(fill)',backgroundOpacity:0.9,borderColor:'#1c5a48',borderWidth:1,borderStyle:'dashed',padding:18,label:'data(label)','text-valign':'top','text-halign':'center','text-margin-y':-5,color:'#1c5a48','font-size':16,'font-weight':'bold','font-family':'Georgia, serif'}},{selector:'edge',style:{curveStyle:'bezier','target-arrow-shape':'triangle','arrow-scale':0.8,lineColor:'#7c8a82','target-arrow-color':'#7c8a82',width:1.5}},{selector:'edge[?back]',style:{lineStyle:'dashed',lineColor:'#1c5a48','target-arrow-color':'#1c5a48',opacity:0.75,curveStyle:'unbundled-bezier','control-point-distances':'data(cpd)','control-point-weights':0.5}},{selector:'.faded',style:{opacity:0.12}},{selector:'node.sel',style:{'border-color':'#1c5a48','border-width':6,'overlay-color':'#1c5a48','overlay-opacity':0.12}},{selector:'node.hover',style:{'border-width':5,'border-color':'#1c5a48'}},{selector:'edge.sel',style:{'line-color':'#1c5a48','target-arrow-color':'#1c5a48',width:3,'z-index':9}}]});
 const layout=cy.layout({name:'dagre',rankDir:'TB',nodeSep:28,rankSep:42,edgeSep:12,ranker:'network-simplex',fit:true,padding:28,animate:false});
 layout.run();function initialView(){cy.zoom(0.9);const p=cy.getElementById('t').renderedPosition();cy.panBy({x:cy.width()/2-p.x,y:85-p.y});}initialView();setTimeout(initialView,150);
 const $=id=>document.getElementById(id),panel=$('panel'),defaultPanel=panel.innerHTML;
-function showPanel(node){const d=node.data();panel.innerHTML=`<h2>${d.title}</h2><span class="badge">${d.actor}</span><span class="badge">${PHASES[d.phase]||''}</span><p>${d.detail||''}</p><p class="next">Kliknij inny węzeł albo tło, żeby wrócić do opisu mapy.</p>`;}
-function resetPanel(){panel.innerHTML=defaultPanel;}
-cy.on('tap','node:childless',ev=>{cy.elements().removeClass('sel');const n=ev.target;n.addClass('sel');n.connectedEdges().addClass('sel');showPanel(n);});
-cy.on('tap',ev=>{if(ev.target===cy){cy.elements().removeClass('sel');resetPanel();}});
+function showPanel(node){const d=node.data();panel.innerHTML=`<h2>${d.title}</h2><span class="badge">${d.actor}</span><span class="badge">${PHASES[d.phase].label}</span><p>${d.detail||''}</p><p class="next">Kliknij inny węzeł, żeby zobaczyć jego opis.</p>`;}
+function selectNode(node){cy.elements().removeClass('sel');node.addClass('sel');node.connectedEdges().addClass('sel');showPanel(node);}
+cy.on('tap','node:childless',ev=>selectNode(ev.target));
+cy.on('mouseover','node:childless',ev=>ev.target.addClass('hover'));
+cy.on('mouseout','node:childless',ev=>ev.target.removeClass('hover'));
 function applyFilter(mode){cy.elements().removeClass('faded');if(mode==='human'){cy.nodes(':childless').filter(n=>!n.data('gate')).addClass('faded');}else if(mode==='loops'){cy.nodes(':childless').addClass('faded');cy.edges('[?back]').forEach(ed=>{ed.removeClass('faded');ed.source().removeClass('faded');ed.target().removeClass('faded');});}}
-document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));applyFilter(btn.dataset.filter);resetPanel();}));
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));applyFilter(btn.dataset.filter);}));
 function zoomBy(f){const level=Math.min(cy.maxZoom(),Math.max(cy.minZoom(),cy.zoom()*f));cy.animate({zoom:{level,renderedPosition:{x:cy.width()/2,y:cy.height()/2}}},{duration:160});}
 $('zoomIn').addEventListener('click',()=>zoomBy(1.25));$('zoomOut').addEventListener('click',()=>zoomBy(1/1.25));cy.on('zoom',()=>{$('zoomLvl').textContent=Math.round(cy.zoom()*100)+'%';});setTimeout(()=>cy.emit('zoom'),250);
 $('fit').addEventListener('click',()=>cy.animate({fit:{eles:cy.elements().not('.hidden'),padding:28}},{duration:300}));
 const cyEl=$('cy');cyEl.addEventListener('wheel',ev=>{ev.preventDefault();const r=cyEl.getBoundingClientRect();const unit=ev.deltaMode===1?33:ev.deltaMode===2?cy.height():1;const k=ev.ctrlKey?0.01:0.0018;const level=Math.min(cy.maxZoom(),Math.max(cy.minZoom(),cy.zoom()*Math.exp(-ev.deltaY*unit*k)));cy.zoom({level,renderedPosition:{x:ev.clientX-r.left,y:ev.clientY-r.top}});},{passive:false});
 window.addEventListener('resize',()=>{cy.resize();cy.fit(cy.elements(),28);});
+selectNode(cy.getElementById('t'));
 </script>
 </body>
 </html>
