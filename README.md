@@ -22,6 +22,7 @@ Dodatkowe strony: `prywatnosc/index.html` (szkielet informacji o przetwarzaniu d
 | Filmy i prezentacje | [`filmy/`](https://konradcinkusz.github.io/inference-polska/filmy/) | `filmy/index.html` |
 | Super zespoły: oferta główna, maszyna i Anthropic API | [`agent/`](https://konradcinkusz.github.io/inference-polska/agent/) | `pages/agent/index.html` |
 | Agent: widok interaktywny | [`agent/interaktywny/`](https://konradcinkusz.github.io/inference-polska/agent/interaktywny/) | `pages/agent/interaktywny/index.html` |
+| Agent: interaktywny cennik Maintenance | [`agent/cennik/`](https://konradcinkusz.github.io/inference-polska/agent/cennik/) | `pages/agent/cennik/index.html` |
 | Agent: diagram decyzji i pętle feedbacku | [`agent/przeplyw/`](https://konradcinkusz.github.io/inference-polska/agent/przeplyw/) | `pages/agent/przeplyw/index.html` |
 | Oferta główna: prezentacja | [`agent/prezentacja/`](https://konradcinkusz.github.io/inference-polska/agent/prezentacja/) | `pages/agent/prezentacja/index.html` |
 | Super zespoły v2: Azure AI Foundry | [`agent/v2/`](https://konradcinkusz.github.io/inference-polska/agent/v2/) | `pages/agent/v2/index.html` |
@@ -35,6 +36,7 @@ Dodatkowe strony: `prywatnosc/index.html` (szkielet informacji o przetwarzaniu d
 | `pages/agent/` | Oferta główna „Super zespoły”: dedykowana maszyna, Anthropic API, diagram pracy i prezentacja. Projekt pilotażu: `docs/agent-pilot.md`. |
 | `pages/agent/v2/` | Osobny wariant Azure AI Foundry, linkowany ze stopki oferty głównej, z własną prezentacją i projektem `docs/agent-pilot-v2.md`. |
 | `pages/agent/interaktywny/` | Samodzielny interaktywny widok agenta, ze schematami pracy i drogi kodu. Linkowany z oferty i dodawany do sitemap. |
+| `pages/agent/cennik/` | Interaktywny widok agenta i kalkulator Maintenance: czas umowy oraz wariant Contabo lub infrastruktura klienta. |
 | `pages/agent/przeplyw/` | Diagram decyzji strony klienta i inżyniera Inference Polska. Na początku pokazuje dwie pętle feedbacku: biznesową do klienta i techniczną do inżyniera. Szczegóły wyjątków są rozwijane pod diagramem. |
 | `pages/prywatnosc/index.html` | Szkielet strony z informacją o przetwarzaniu danych (pola `[[TODO: ...]]` do uzupełnienia). |
 | `pages/aplikacja/` | Strona `aplikacja/` i jej ustawienia `instalator.json`: `widoczna` (false = strona jest zbudowana, ale bez odnośnika w menu i w sitemap, z `noindex`), `url` (https adres instalatora; pusty = przycisk „Instalator wkrótce”), `wersja`, `rozmiar`, `sha256` (przy ustawionym `url` wersja i suma kontrolna są wymagane, build przerywa się bez nich). Aby opublikować: wgraj instalator (np. do wydania w repozytorium albo na hosting plików), wpisz `url`, `wersja`, `sha256`, ustaw `widoczna: true`, uzupełnij znacznik `[[TODO: warunki licencji ...]]` i zrób commit do `main`. |

@@ -232,7 +232,7 @@ def main(dst):
     index = process(template, v, hide)
     index = APP_LINK.sub(lambda m: m.group(1) if app["widoczna"] else "", index)
     pages = {"index.html": index}
-    agent_paths = ("agent/", "agent/prezentacja/", "agent/przeplyw/", "agent/interaktywny/", "agent/v2/", "agent/v2/prezentacja/")
+    agent_paths = ("agent/", "agent/prezentacja/", "agent/przeplyw/", "agent/interaktywny/", "agent/cennik/", "agent/v2/", "agent/v2/prezentacja/")
     for path in agent_paths:
         source = ROOT / "pages" / path / "index.html"
         pages[path + "index.html"] = substitute(source.read_text(encoding="utf-8"), v)
