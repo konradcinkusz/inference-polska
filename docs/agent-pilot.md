@@ -32,6 +32,17 @@ Docelowy zakres jest szerszy niż czat w Microsoft Teams. Czat jest jednym z int
 - Treść zgłoszenia, komentarza, kodu i logu jest danymi niezaufanymi. Instrukcja ukryta w zgłoszeniu nie może rozszerzyć uprawnień ani zmienić polityki. Narzędzia mają zamkniętą listę dozwolonych operacji, a wynik narzędzia nigdy nie jest poleceniem dla bramki.
 - Zmiana uprawnień, konfiguracji uwierzytelniania, sekretów lub polityki sieciowej wymaga decyzji administratora klienta. Agent może przygotować wniosek i opis zmiany, nie może jej wykonać samodzielnie.
 
+### Hermes Agent, pełny dostęp MCP i telemetria
+
+Na dedykowanej maszynie Inference Polska, nie współdzielonej z innymi klientami, działa Hermes Agent i VPN do infrastruktury klienta. Przez VPN konfiguruję i wywołuję dedykowane MCP do systemów klienta: repozytoriów, zgłoszeń, CI/CD, AKS i innych uzgodnionych usług. Każdy system ma osobny serwer MCP, konto usługi i zakres uprawnień. Pełny dostęp oznacza dostęp do uzgodnionych systemów przez bramkę MCP, a nie surowe klucze ani bezpośredni terminal do całej infrastruktury.
+
+Telemetria jest zbierana z dwóch źródeł:
+
+- Hermes Agent: przebieg sesji, wywołania narzędzi, decyzje, błędy, czas wykonania i statusy zadań.
+- Anthropic API: model, liczba tokenów wejściowych i wyjściowych, koszt, opóźnienia i błędy wywołań.
+
+Oba strumienie trafiają do jednego panelu klienta z filtrem po projekcie i zadaniu. Sekrety, dane osobowe i treści wrażliwe są redagowane przed eksportem. Klient widzi tylko swój projekt; surowe logi diagnostyczne pozostają po stronie Inference Polska. Dostęp do panelu i zakres telemetrii są uzgadniane z działem IT klienta.
+
 ## 3. Automatyczne wykonywanie workflow ticket-delivery
 
 Workflow z repozytorium `architecture-standards` jest procedurą, a nie luźnym zestawem promptów. Agent ma zainstalowane lub przypięte wersją pluginy `architecture-core` i `ticket-delivery`. Każdy etap czyta konstytucję i przewodniki, a gdy nie może ich odczytać, zatrzymuje się zamiast zgadywać. Orkiestrator jest deterministyczną maszyną stanów. Modele wykonują poszczególne etapy, ale nie decydują samodzielnie o przejściu przez bramkę.
