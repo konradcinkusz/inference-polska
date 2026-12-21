@@ -39,10 +39,14 @@ Na dedykowanej maszynie Inference Polska, nie współdzielonej z innymi klientam
 Raport dla klienta łączy trzy źródła:
 
 - Hermes Agent: przebieg sesji, wywołania narzędzi, decyzje, błędy, czas wykonania i statusy zadań.
-- Anthropic API: model i tokeny z odpowiedzi, koszt zadania szacowany według stawek i porównywany zbiorczo z raportami dostawcy. Nie doliczamy pracy lokalnych modeli.
+- Anthropic API: model i tokeny z odpowiedzi API. Koszt i rozliczenia pozostają wewnętrzne; klient widzi status i wyniki zadania, nie marżę ani stawki.
 - Monitoring aplikacji: wersja wydania, środowisko, błędy i opóźnienia w uzgodnionym oknie obserwacji. Odczyt za zgodą IT.
 
 Projektowany panel łączy dane przez identyfikator projektu, zadanie, SHA i wersję wdrożenia. Przed eksportem usuwamy sekrety, dane osobowe i treści wrażliwe. Klient widzi tylko swój projekt. W pilotażu weryfikujemy rejestrowanie pracy lokalnych agentów, izolację i retencję.
+
+### Co dostaje klient
+
+W pilotażu powierzchnia klienta to trzy elementy: czat z agentem w Teams, read-only panel telemetrii tylko dla jego projektu oraz informacja o dostępności inżyniera (godziny wsparcia, czas reakcji i eskalacja). Repozytorium, Jira i CI pozostają w systemach klienta; panel pokazuje wyłącznie status i linki. Panel nie zawiera kosztów wewnętrznych, marży, surowych logów ani danych innych klientów. Eksport CSV/PDF nie jest domyślny; ewentualny raport odbioru lub miesięczny raport operacyjny ustalamy osobno.
 
 ## 3. Automatyczne wykonywanie workflow ticket-delivery
 
