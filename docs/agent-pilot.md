@@ -48,6 +48,12 @@ Projektowany panel łączy dane przez identyfikator projektu, zadanie, SHA i wer
 
 W pilotażu powierzchnia klienta to trzy elementy: czat z agentem w Teams, read-only panel telemetrii tylko dla jego projektu oraz informacja o dostępności inżyniera (godziny wsparcia, czas reakcji i eskalacja). Repozytorium, Jira i CI pozostają w systemach klienta; panel pokazuje wyłącznie status i linki. Panel nie zawiera kosztów wewnętrznych, marży, surowych logów ani danych innych klientów. Eksport CSV/PDF nie jest domyślny; ewentualny raport odbioru lub miesięczny raport operacyjny ustalamy osobno.
 
+### Nauka z nadzoru, docelowa autonomia i przekazanie stanowiska
+
+Agent zbiera w środowisku klienta reguły, testy, wyjątki i playbooki wynikające z akceptacji, odrzuceń i poprawek inżyniera. To pamięć i konfiguracja środowiska, nie trenowanie modelu Anthropic ani przenoszenie wiedzy między klientami. Przed startem ustalamy domenę, kryteria odbioru i sposób pomiaru. Celem jest 100% automatyzacji powtarzalnych zadań w tej domenie, nie pełna autonomia firmy: decyzje biznesowe, dostępy produkcyjne i zatwierdzenie wydania pozostają po stronie ludzi.
+
+Po osiągnięciu celu klient może przejąć agenta razem ze środowiskiem wykonawczym (VM lub maszyna fizyczna). Proponowana opłata za przekazanie to 3× miesięczny abonament; umowa określa zakres przekazania, własność danych, sprzęt, klucze API i ewentualne wsparcie utrzymaniowe.
+
 ## 3. Automatyczne wykonywanie workflow ticket-delivery
 
 Workflow z repozytorium `architecture-standards` jest procedurą, a nie luźnym zestawem promptów. Agent ma zainstalowane lub przypięte wersją pluginy `architecture-core` i `ticket-delivery`. Każdy etap czyta konstytucję i przewodniki, a gdy nie może ich odczytać, zatrzymuje się zamiast zgadywać. Orkiestrator jest deterministyczną maszyną stanów. Modele wykonują poszczególne etapy, ale nie decydują samodzielnie o przejściu przez bramkę.
