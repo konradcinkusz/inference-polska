@@ -6,7 +6,7 @@ Strona statyczna nie odbiera wiadomości. Kod wykonawczy należy do osobnego, pr
 
 Managed AI Software Engineering obejmuje realizację zadania od analizy po obserwację wdrożonej aplikacji. Klient ustala priorytety, kryteria odbioru i zatwierdza wydanie. Inżynier Inference Polska nadzoruje agentów, scala i wdraża zaakceptowaną wersję z imiennego konta. Agenci nie zatwierdzają własnych zmian.
 
-Klient dostarcza analizę biznesową. Agent prowadzi dalszy cykl: tworzy zadanie, dyskutuje z analitykiem, pisze kod i brakujące testy (od unit po E2E), wydaje wersję testową po zielonych testach i monitoruje skutki zmiany. Wydanie produkcyjne zatwierdza człowiek. Inżynier odpowiada za wykonanie agenta i nadzór (m.in. CopilotScope: pętle, halucynacje, błędy). Umowę podpisuje ubezpieczona firma, która przejmuje odpowiedzialność w ustalonym zakresie; błędy wynikające z naszej zmiany poprawiamy w ramach abonamentu, inne na życzenie klienta.
+Klient dostarcza analizę biznesową. Agent prowadzi dalszy cykl: tworzy zadanie, dyskutuje z analitykiem, pisze kod i brakujące testy (od unit po E2E), przygotowuje zmianę do wersji testowej i monitoruje skutki zmiany. Wersję testową wydaje inżynier po sprawdzeniu kodu i zielonych testów; wydanie produkcyjne zatwierdza klient. Inżynier odpowiada za wykonanie agenta i nadzór (m.in. CopilotScope: pętle, halucynacje, błędy). Umowę podpisuje ubezpieczona firma, która przejmuje odpowiedzialność w ustalonym zakresie; błędy wynikające z naszej zmiany poprawiamy w ramach abonamentu, inne na życzenie klienta.
 
 ## 2. Dostęp do infrastruktury przez dedykowane MCP
 

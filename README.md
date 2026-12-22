@@ -7,10 +7,9 @@ Adresy poniżej dotyczą domyślnej publikacji GitHub Pages. Własną domenę mo
 | Strona | Link |
 |---|---|
 | Strona główna | [inference-polska](https://konradcinkusz.github.io/inference-polska/) |
-| Super zespoły: oferta główna | [agent/](https://konradcinkusz.github.io/inference-polska/agent/) |
-| Agent: widok interaktywny | [agent/interaktywny/](https://konradcinkusz.github.io/inference-polska/agent/interaktywny/) |
+| Managed AI Software Engineering: oferta główna | [agent/](https://konradcinkusz.github.io/inference-polska/agent/) |
 | Agent: interaktywna mapa pracy | [agent/mapa/](https://konradcinkusz.github.io/inference-polska/agent/mapa/) |
-| Agent: cennik Maintenance | [agent/cennik/](https://konradcinkusz.github.io/inference-polska/agent/cennik/) |
+| Agent: cennik i kalkulator | [agent/cennik/](https://konradcinkusz.github.io/inference-polska/agent/cennik/) |
 | Agent: diagram decyzji | [agent/przeplyw/](https://konradcinkusz.github.io/inference-polska/agent/przeplyw/) |
 | Oferta główna: prezentacja | [agent/prezentacja/](https://konradcinkusz.github.io/inference-polska/agent/prezentacja/) |
 | Oferta v2: Azure AI Foundry | [agent/v2/](https://konradcinkusz.github.io/inference-polska/agent/v2/) |
@@ -25,7 +24,7 @@ Strona internetowa usługi **Inference Polska**: gotowy raport z analizy sprawy 
 
 ## Szablon i układ
 
-Jest jeden szablon: `templates/klasyczny/index.html` (HTML, CSS i JavaScript w jednym pliku, bez zależności). Układ: stała lewa kolumna (nazwa, menu, przycisk rezerwacji), po prawej treść: nagłówek z ceną i zdaniem o trybie domyślnym, oferta i cena, krótka granica usługi, zwijane szczegóły, przykładowy raport (ukryty, patrz niżej), trzy kroki, cztery przykłady spraw, usługi dodatkowe (według zmiennych `SHOW_*`), „Kim jestem”, kontakt. Tryb online (jak działa, warunki, porównanie z własnym czatem AI, kiedy nie online) oraz w „Kim jestem” film i publikacje są w popupach (`<dialog class="pop">`, przyciski `data-open`; bez JavaScriptu wyświetlają się jako zwykłe bloki). Pozostałe szczegóły (droga materiału online, analiza offline, układ raportu, granice usługi) są w zwijanych blokach `<details>`; odnośnik do kotwicy wewnątrz zwiniętego bloku sam go otwiera. Drugi szablon („ekrany”) został usunięty; drugi szablon „ekrany” (jeden ekran, jedna informacja, przewijanie `scroll-snap`) wybiera się zmienną repozytorium `SITE_TEMPLATE=ekrany`; brak zmiennej oznacza `klasyczny`, nieznana wartość przerywa publikację. Uwaga: treść szablonu „ekrany” nie została jeszcze dostosowana do nowej treści (tryb online domyślnie, popupy, dane firmy), więc obie wersje się rozjeżdżają.
+Szablon domyślny: `templates/klasyczny/index.html` (HTML, CSS i JavaScript w jednym pliku, bez zależności). Układ: stała lewa kolumna (nazwa, menu, przycisk rezerwacji), po prawej treść: nagłówek z ceną i zdaniem o trybie domyślnym, oferta i cena, krótka granica usługi, zwijane szczegóły, przykładowy raport (ukryty, patrz niżej), trzy kroki, cztery przykłady spraw, usługi dodatkowe (według zmiennych `SHOW_*`), „Kim jestem”, kontakt. Tryb online (jak działa, warunki, porównanie z własnym czatem AI, kiedy nie online) oraz w „Kim jestem” film i publikacje są w popupach (`<dialog class="pop">`, przyciski `data-open`; bez JavaScriptu wyświetlają się jako zwykłe bloki). Pozostałe szczegóły (droga materiału online, analiza offline, układ raportu, granice usługi) są w zwijanych blokach `<details>`; odnośnik do kotwicy wewnątrz zwiniętego bloku sam go otwiera. Drugi szablon „ekrany” (jeden ekran, jedna informacja, przewijanie `scroll-snap`) wybiera się zmienną repozytorium `SITE_TEMPLATE=ekrany`; brak zmiennej oznacza `klasyczny`, nieznana wartość przerywa publikację. Uwaga: treść szablonu „ekrany” nie została jeszcze dostosowana do nowej treści (tryb online domyślnie, popupy, dane firmy), więc obie wersje się rozjeżdżają.
 
 Sekcja „Przykładowy raport” jest w szablonie ukryta komentarzem HTML (znacznik `[[TODO: przykładowy_raport_pdf]]`). Aby ją odkryć: dodaj prawdziwe raporty PDF do `assets/raporty/`, usuń komentarz i wpisz nazwy plików. Nie generuj fikcyjnych raportów.
 
@@ -36,11 +35,10 @@ Dodatkowe strony: `prywatnosc/index.html` (szkielet informacji o przetwarzaniu d
 | Plik | Opis |
 |---|---|
 | `templates/klasyczny/index.html` | Szablon strony głównej. |
-| `pages/agent/` | Oferta główna „Super zespoły”: dedykowana maszyna, Anthropic API, diagram pracy i prezentacja. Projekt pilotażu: `docs/agent-pilot.md`. |
+| `pages/agent/` | Oferta główna Managed AI Software Engineering: ścieżka w sześciu krokach (obietnica, jak to działa, co widzi klient, bezpieczeństwo i odpowiedzialność, cena, bezpłatna rozmowa). Materiały dodatkowe (kalkulator, diagram decyzji, mapa pracy, prezentacja, v2) są tylko w stopce. Projekt pilotażu: `docs/agent-pilot.md`. |
 | `pages/agent/v2/` | Osobny wariant Azure AI Foundry, linkowany ze stopki oferty głównej, z własną prezentacją i projektem `docs/agent-pilot-v2.md`. |
-| `pages/agent/interaktywny/` | Samodzielny interaktywny widok agenta, ze schematami pracy i drogi kodu. Linkowany z oferty i dodawany do sitemap. |
 | `pages/agent/mapa/` | Interaktywna mapa typowego workflow: sześć faz, bramki człowieka, decyzje i pętle feedbacku. |
-| `pages/agent/cennik/` | Managed AI Software Engineering: kalkulator abonamentu według pakietu i okresu umowy. |
+| `pages/agent/cennik/` | Managed AI Software Engineering: kalkulator abonamentu według pakietu i okresu umowy, schematy pracy i drogi kodu oraz FAQ. |
 | `pages/agent/przeplyw/` | Diagram decyzji strony klienta i inżyniera Inference Polska. Na początku pokazuje dwie pętle feedbacku: biznesową do klienta i techniczną do inżyniera. Szczegóły wyjątków są rozwijane pod diagramem. |
 | `pages/prywatnosc/index.html` | Szkielet strony z informacją o przetwarzaniu danych (pola `[[TODO: ...]]` do uzupełnienia). |
 | `pages/aplikacja/` | Strona `aplikacja/` i jej ustawienia `instalator.json`: `widoczna` (false = strona jest zbudowana, ale bez odnośnika w menu i w sitemap, z `noindex`), `url` (https adres instalatora; pusty = przycisk „Instalator wkrótce”), `wersja`, `rozmiar`, `sha256` (przy ustawionym `url` wersja i suma kontrolna są wymagane, build przerywa się bez nich). Aby opublikować: wgraj instalator (np. do wydania w repozytorium albo na hosting plików), wpisz `url`, `wersja`, `sha256`, ustaw `widoczna: true`, uzupełnij znacznik `[[TODO: warunki licencji ...]]` i zrób commit do `main`. |
