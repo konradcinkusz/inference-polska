@@ -251,7 +251,10 @@ document.addEventListener('keydown',e=>{
  const target={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:slides.length-1};
  if(Object.hasOwn(target,e.key)){e.preventDefault();show(target[e.key])}
 });
-document.querySelector('main').addEventListener('click',e=>{if(e.target.closest('section svg'))stage(slides[current])});
+document.querySelector('main').addEventListener('click',e=>{
+ if(e.target.closest('a,button,summary,details'))return;
+ if(current<slides.length-1)show(current+1);
+});
 let start;
 document.addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true});
 document.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=start.clientX-t.clientX;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(start.clientY-t.clientY))show(current+Math.sign(dx));start=null});
