@@ -6,6 +6,8 @@ Strona statyczna nie odbiera wiadomości. Kod wykonawczy należy do osobnego, pr
 
 Managed AI Software Engineering obejmuje realizację zadania od analizy po obserwację wdrożonej aplikacji. Klient ustala priorytety, kryteria odbioru i zatwierdza wydanie. Inżynier Inference Polska nadzoruje agentów, scala i wdraża zaakceptowaną wersję z imiennego konta. Agenci nie zatwierdzają własnych zmian.
 
+Inference Polska przejmuje odpowiedzialność za funkcje dostarczone przez agenta, a także za błędy i nieudane wdrożenia, np. błędny deployment. Klient może po prostu zgłosić błąd; poprawiamy go w ramach abonamentu.
+
 ## 2. Dostęp do infrastruktury przez dedykowane MCP
 
 MCP (Model Context Protocol) jest warstwą narzędzi, nie sposobem na przekazanie modelowi jednego klucza administracyjnego do całej infrastruktury. Każdy system klienta ma osobny serwer MCP, osobne konto usługi i własny zestaw narzędzi. Między agentem a serwerami stoi bramka MCP w Aurelius Control Plane: uwierzytelnia zadanie, wybiera projekt i środowisko, sprawdza politykę, wstrzykuje krótkotrwały sekret, zapisuje wywołanie i wynik, egzekwuje limit kosztu oraz pozwala natychmiast wstrzymać dostęp. Model widzi schemat narzędzia, nie hasło.

@@ -3,71 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Managed AI Software Engineering | Prezentacja Inference Polska</title>
+<title>Managed AI Software Engineering | Inference Polska</title>
 <link rel="canonical" href="{{SITE_URL}}agent/prezentacja/">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101412;color:#f7f6f3;font:17px 'Segoe UI',sans-serif}main{min-height:calc(100dvh - 74px);display:grid;place-items:center}article{width:min(100vw,calc((100dvh - 74px)*16/9));aspect-ratio:16/9;background:#f7f6f3;color:#14171a;--accent:#1c5a48;padding:5% 7%;display:flex;flex-direction:column;justify-content:center;container-type:inline-size}article[hidden]{display:none}article:nth-child(3n+1){background:#1c5a48;color:#f7f6f3;--accent:#d2ebcb}small{font-size:2cqw;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);font-weight:bold}h1,h2{font:normal 6.4cqw/1.05 Georgia,serif;letter-spacing:-.04em;margin:.48em 0;text-wrap:balance}h1{font-size:9cqw}p{font-size:3cqw;line-height:1.35;max-width:51ch;margin:.4em 0}b{color:var(--accent)}dl{margin:0}dl div{display:grid;grid-template-columns:31% 1fr;border-top:1px solid currentColor;padding:.55em 0;font-size:2.55cqw}dt{font-weight:bold;color:var(--accent)}dd{margin:0}a{color:inherit;text-underline-offset:.2em}nav{display:flex;gap:1em;align-items:center;justify-content:center;min-height:74px;flex-wrap:wrap}button,nav a{font:inherit;background:none;color:inherit;padding:.5em;min-height:44px;min-width:44px;border:1px solid #72887b;cursor:pointer;border-radius:4px;text-align:center}button:hover:enabled,nav a:hover{background:#1c5a48}button:disabled{opacity:.45;cursor:default}
-.teamchart{display:flex;flex-direction:column;align-items:center;margin:1.4cqw 0}.boss{border:1px solid var(--accent);border-radius:1cqw;padding:1.4cqw 2.2cqw;text-align:center;min-width:36%}.boss b{display:block;font-size:2.7cqw;line-height:1.1}.boss span{display:block;font-size:1.65cqw;margin-top:.5cqw}.down{font-size:2.6cqw;line-height:1.1;color:var(--accent);margin:.5cqw 0}.agents{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw;width:100%}.agents div{border:1px solid var(--accent);border-radius:1cqw;padding:1.2cqw;text-align:center}.agents b{display:block;font-size:2.1cqw;line-height:1.1}.agents span{display:block;font-size:1.55cqw;line-height:1.25;margin-top:.5cqw}.diagram-note{font-size:2cqw;line-height:1.3;max-width:none;text-align:center;margin:1.2cqw 0 0;color:var(--accent);font-weight:600}
-.flowchart{display:flex;align-items:stretch;gap:.9cqw;margin:1.6cqw 0 0}.flowchart .node{flex:1;min-width:0;border:1px solid var(--accent);border-radius:1cqw;padding:1.3cqw;text-align:center}.flowchart .node .n{display:inline-grid;place-items:center;width:2.2cqw;height:2.2cqw;border-radius:50%;background:var(--accent);color:var(--paper);font-size:1.4cqw;font-weight:700;margin-bottom:.6cqw}.flowchart .node b{display:block;font-size:1.5cqw;line-height:1.15;overflow-wrap:break-word;letter-spacing:-.02em}.flowchart .node small{display:block;font-size:1.45cqw;text-transform:none;letter-spacing:0;margin-top:.7cqw;font-weight:400;color:inherit;line-height:1.25}.flowchart .arrow{display:grid;place-items:center;font-size:2.7cqw;color:var(--accent);flex:0 0 auto}
-.phasemap{list-style:none;margin:1.4cqw 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1cqw 2.4cqw}.phasemap li{display:grid;grid-template-columns:2.6cqw 1fr;gap:1cqw;align-items:start;border-top:1px solid currentColor;padding:1cqw 0}.phasemap li:nth-child(-n+2){border-top:0;padding-top:0}.phasemap .pn{display:grid;place-items:center;width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--accent);color:var(--paper);font-size:1.4cqw;font-weight:700}.phasemap b{display:block;font-size:2.1cqw;line-height:1.15;color:var(--accent)}.phasemap small{display:block;font-size:1.5cqw;line-height:1.3;color:inherit;text-transform:none;letter-spacing:0;font-weight:400;margin-top:.35cqw}
-@media screen and (max-aspect-ratio:5/4){main{align-items:start}article{width:100%;aspect-ratio:auto;min-height:calc(100dvh - 74px);padding:6vw}small{font-size:.82rem}h1,h2{font-size:clamp(2rem,8vw,4rem)}p,dl div{font-size:clamp(1rem,4vw,1.55rem)}dl div{display:block}nav{gap:.4em;font-size:.95rem;position:sticky;bottom:0;background:#101412}.boss b{font-size:1.3rem}.boss span{font-size:.9rem}.agents{grid-template-columns:1fr 1fr}.agents b{font-size:1rem}.agents span{font-size:.82rem}.diagram-note{font-size:1rem}.flowchart{flex-direction:column}.flowchart .arrow{transform:rotate(90deg)}.flowchart .node{padding:.8rem}.flowchart .node b{font-size:1rem}.flowchart .node small{font-size:.8rem}.flowchart .node .n{width:1.6rem;height:1.6rem;font-size:.8rem}.phasemap{grid-template-columns:1fr}.phasemap b{font-size:1rem}.phasemap small{font-size:.82rem}.phasemap .pn{width:1.6rem;height:1.6rem;font-size:.8rem}}
+*{box-sizing:border-box}body{margin:0;background:#101b17;color:#fffdf6;font:16px 'Segoe UI',sans-serif;--paper:#f7f6f1;--ink:#103d31;--mint:#bceacb;--orange:#ec6538}
+main{min-height:calc(100dvh - 60px);display:grid;place-items:center}
+article{position:relative;width:min(100vw,calc((100dvh - 60px)*16/9));aspect-ratio:16/9;container-type:inline-size;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;justify-content:center}
+article[hidden]{display:none}.dark{background:var(--ink);color:var(--paper)}.mint{background:var(--mint)}
+header,footer{position:absolute;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between;font-size:1.35cqw;letter-spacing:.08em;text-transform:uppercase;font-weight:600}header{top:6%}header:before{content:'Inference Polska';font: bold 1.8cqw Georgia,serif;text-transform:none;letter-spacing:-.04em}footer{bottom:5%;border-top:1px solid;padding-top:1.3cqw;font-size:1.2cqw}footer:before{content:'Managed AI Software Engineering'}footer:after{content:attr(data-num)}
+section{margin:0 6%}h1,h2{font:normal 5.2cqw/1 Georgia,serif;letter-spacing:-.05em;margin:0;text-wrap:balance}h1{font-size:7.6cqw}em{color:#21694d}.dark em{color:var(--mint)}p{font-size:2cqw;line-height:1.35;margin:2cqw 0 0;text-wrap:pretty}.split{display:grid;grid-template-columns:52% 48%;align-items:center}.split p{max-width:35ch}.split svg{width:100%}svg{display:block;width:100%;overflow:visible}.art{fill:none;stroke:#103d31;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.white{fill:#fffdf6}.green{fill:#bceacb}.orange{fill:#ec6538}.solid{fill:#103d31}.wire{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.return{stroke:#ba4723;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}.dark .return{stroke:#ff9269}svg text{font:600 24px 'Segoe UI',sans-serif;text-anchor:middle;fill:currentColor}svg .minor{font:20px 'Segoe UI',sans-serif}.figure{margin-top:2cqw}.caption{font-size:1.65cqw;margin-top:1cqw}
+.rows{margin-top:2.8cqw}.rows div{display:grid;grid-template-columns:31% 1fr auto;align-items:center;border-top:1px solid #103d3150;padding:1.3cqw 0;font-size:1.7cqw;gap:1cqw}.rows b{font:normal 2.45cqw Georgia,serif}.rows strong{font-size:2.15cqw;white-space:nowrap}.rows i{display:inline-block;width:1cqw;height:1cqw;border:1px solid;border-radius:50%;margin-right:1cqw;background:var(--mint)}.rows div:first-child i{background:var(--orange)}
+a{color:inherit;text-underline-offset:.2em}nav{display:flex;align-items:center;justify-content:center;gap:1rem;height:60px;background:#101b17}button,nav a{font:inherit;background:none;color:inherit;padding:.45em;min-height:44px;min-width:44px;border:0;cursor:pointer;text-align:center;display:grid;place-items:center}button:hover:enabled,nav a:hover{color:var(--mint)}button:disabled{opacity:.35}output{font-variant-numeric:tabular-nums}#prev,#next{font-size:22px;padding:0}progress{position:fixed;bottom:58px;left:0;width:100%;height:2px;appearance:none;border:0}progress::-webkit-progress-bar{background:#32473d}progress::-webkit-progress-value{background:var(--orange)}:focus-visible{outline:2px solid #ed8158;outline-offset:3px}
+@media screen and (max-aspect-ratio:1/1){article{aspect-ratio:auto;min-height:calc(100dvh - 60px);padding:17vw 0}header,footer{font-size:2.6cqw;letter-spacing:.025em}header:before{font-size:4cqw}.split{grid-template-columns:1fr;gap:5vw}.split svg{width:min(65vw,34vh);justify-self:center}h1{font-size:12cqw}h2{font-size:9cqw}p,.caption{font-size:4.2cqw;margin-top:4cqw}.figure{margin:8vw 0;width:108%;margin-left:-4%}.rows div{grid-template-columns:1fr auto;font-size:4cqw;padding:3vw 0}.rows b,.rows strong{font-size:4.8cqw}.rows span{grid-row:2;grid-column:1/-1}.rows i{width:2.8cqw;height:2.8cqw}.wide .figure{display:none}.mobile{display:block;font-size:4.6cqw;line-height:1.4;padding-left:1.3em}.mobile li{padding:.45em 0}nav{gap:.15rem;font-size:14px;position:sticky;bottom:0}progress{z-index:2}}
+@media screen and (min-aspect-ratio:1001/1000),print{.mobile{display:none}}
 @page{size:16in 9in;margin:0}
-@media print{body{print-color-adjust:exact}main{display:block}article,article[hidden]{display:flex;width:16in;height:9in;break-after:page}article:last-child{break-after:auto}nav{display:none}}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{display:block}article,article[hidden]{display:flex;width:16in;height:9in;break-after:page}article:last-child{break-after:auto}nav,progress{display:none}}
+/* Stage layout: let the artwork carry the story. */
+header{font-size:1.15cqw}footer{font-size:1.05cqw;opacity:.8}
+h2{font-size:5.7cqw;line-height:1.04}.split h2{font-size:6.25cqw}
+.figure{margin-top:3cqw}.caption{font-size:1.65cqw}
+.peach{background:#ffdfca}.peach em{color:#943519}
+.split .accent{display:inline-block;color:var(--mint);border-bottom:2px solid var(--orange);padding-bottom:.28em}
+.price-art{width:3.4cqw;height:3.4cqw;flex:none}.rows b{display:flex;align-items:center;gap:1.25cqw}
+.rows div{padding:1cqw 0}.rows strong{font-variant-numeric:tabular-nums}
+.handover{display:flex;align-items:center;gap:1.4cqw}.handover strong{font:normal 6cqw Georgia,serif;letter-spacing:-.05em}
+article:not([hidden]) section{animation:appear .32s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce),print{article:not([hidden]) section{animation:none}}
+@media screen and (max-aspect-ratio:1/1){
+ header,footer{font-size:2.4cqw}h2,.split h2{font-size:9cqw}.split svg{width:min(78vw,38vh)}
+ .figure,.wide .figure{display:none}.mobile{display:grid;list-style:none;padding:0;gap:3vw;margin:6vw 0 0}
+ .mobile li{display:flex;align-items:center;gap:4vw;padding:0;font-size:4.2cqw}.mobile svg{width:15vw;height:15vw;flex:none}
+ .mobile li:last-child{font-weight:600}
+ .rows b{gap:1.8cqw}.price-art{width:8cqw;height:8cqw}.rows div{padding:3vw 0}.rows strong{font-size:4.1cqw}
+ .handover strong{font-size:12cqw}.handover{gap:4cqw}.caption{font-size:3.8cqw}
+ nav{gap:0;font-size:clamp(11px,3.55vw,14px)}nav button,nav a{padding:.3em}
+ }
+@media screen and (min-aspect-ratio:1001/1000){:fullscreen article{width:min(100vw,177.7778dvh)}:fullscreen main{height:100dvh}:fullscreen nav,:fullscreen progress{display:none}}
 </style>
 </head>
 <body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="ticket" viewBox="0 0 120 120"><g class="art"><rect class="green" x="17" y="17" width="79" height="93" rx="8"/><rect class="white" x="24" y="12" width="79" height="93" rx="8"/><path class="green" d="M45 22V9h11a8 8 0 0 1 16 0h10v13z"/><path d="M37 41l4 4 8-10m-12 26 4 4 8-10m10-15h28M59 60h22M37 83h33"/><circle class="orange" cx="93" cy="90" r="19"/><path stroke="white" d="M84 90l6 6 12-14"/></g></symbol>
+<symbol id="screen" viewBox="0 0 120 120"><g class="art"><rect class="green" x="5" y="15" width="110" height="78" rx="8"/><rect class="solid" x="13" y="23" width="94" height="60" rx="3"/><path class="green" d="M48 93l-4 13h32l-4-13M32 107h56"/><path stroke="#bceacb" d="M43 40L28 53l15 13m34-26 15 13-15 13"/><path stroke="#ff885b" stroke-width="5" d="M66 35L54 71"/></g></symbol>
+<symbol id="person" viewBox="0 0 120 120"><g class="art"><circle class="green" cx="59" cy="58" r="50"/><circle class="white" cx="56" cy="42" r="17"/><path class="white" d="M23 91q4-27 33-27t34 33q-35 25-67-6Z"/><circle class="orange" cx="92" cy="88" r="21"/><path stroke="white" d="M82 88l7 7 13-15"/></g></symbol>
+<symbol id="pr" viewBox="0 0 120 120"><g class="art"><rect class="white" x="7" y="14" width="106" height="90" rx="10"/><path class="green" d="M7 36V24q0-10 10-10h86q10 0 10 10v12Z"/><path d="M18 25h1m8 0h1m8 0h1M37 57v27m45 0V66q0-11-12-11H59l7-7m-7 7 7 7"/><circle class="green" cx="37" cy="56" r="6"/><circle class="green" cx="37" cy="85" r="6"/><circle class="orange" cx="82" cy="85" r="6"/></g></symbol>
+<symbol id="pulse" viewBox="0 0 120 120"><g class="art"><rect class="white" x="6" y="17" width="108" height="78" rx="9"/><path class="green" d="M47 95v12h26V95M32 108h56"/><path stroke="#ec6538" stroke-width="4" d="M16 58h19l10-23 15 43 12-29 6 9h24"/><circle class="green" cx="100" cy="24" r="15"/><path d="M93 24l5 5 9-11"/></g></symbol>
+<symbol id="talk" viewBox="0 0 120 120"><g class="art"><path class="green" d="M37 46h76v47H97v17L75 93H37Z"/><path class="white" d="M6 12h84v57H42L20 87V69H6Z"/><path d="M23 30h48M23 48h30"/><circle class="orange" cx="94" cy="30" r="16"/></g></symbol>
+<symbol id="box" viewBox="0 0 120 120"><g class="art"><path class="white" d="M11 33L60 8l49 25v54l-49 25-49-25Z"/><path class="green" d="M60 58l49-25v54l-49 25Z"/><path d="M11 33l49 25v54M36 21l49 25"/><path class="orange" d="M78 49l14-7v20l-14 7Z"/></g></symbol>
+<symbol id="book" viewBox="0 0 120 120"><g class="art"><path class="white" d="M6 20q30-8 54 7 24-15 54-7v78q-30-8-54 7-24-15-54-7Z"/><path d="M60 27v78M18 38l28 3M18 53l28 3M18 68l17 2"/><circle class="orange" cx="88" cy="57" r="20"/><path stroke="white" d="M79 57l6 6 13-14"/></g></symbol>
+<symbol id="link" viewBox="0 0 100 20"><path class="wire" d="M1 10h96m-8-8 8 8-8 8"/></symbol>
+</defs></svg>
 <main>
-<article id="start"><small>Inference Polska / Managed AI Software Engineering</small><h1>Super zespoły</h1><p>Zlecasz rozwój i utrzymanie aplikacji .NET. Agenci realizują zadanie, a inżynier odpowiada za zmianę od analizy po wdrożenie i obserwację aplikacji.</p></article>
-<article id="zespol"><small>Super zespół / role</small><h2>Twoi pracownicy zarządzają agentami</h2><div class="teamchart"><div class="boss"><b>Twój pracownik</b><span>zadanie · priorytet · akceptacja · odbiór</span></div><div class="down" aria-hidden="true">↓</div><div class="agents"><div><b>Analityk</b><span>wymagania i plan</span></div><div><b>Developer</b><span>kod i testy</span></div><div><b>Tester</b><span>weryfikacja zmiany</span></div><div><b>Reviewer</b><span>przegląd i ryzyka</span></div></div></div><p class="diagram-note">Inference Polska dostarcza platformę, MCP, bezpieczeństwo i utrzymanie.</p></article>
-<article id="mapa"><small>Od zadania do odbioru</small><h2>Kto podejmuje decyzje?</h2>
-<dl><div><dt>Strona klienta</dt><dd>Wskazujesz zadanie i określasz oczekiwany efekt.</dd></div>
-<div><dt>Inżynier Inference Polska</dt><dd>Zatwierdza plan agentów. Sprawdza kod i wyniki testów przed przekazaniem zmiany do odbioru.</dd></div>
-<div><dt>Strona klienta</dt><dd>Sprawdzasz wersję testową i decydujesz o wdrożeniu.</dd></div></dl></article>
-<article id="bramki"><small>Poprawki</small><h2>Kiedy wracamy do Ciebie?</h2>
-<p><b>Gdy zmienia się zakres,</b> strona klienta potwierdza nowe wymagania. Inżynier ponownie ocenia plan.</p>
-<p><b>Gdy nie przechodzą testy,</b> agenci poprawiają kod. Inżynier sprawdza wynik, zanim przekaże Ci nową wersję.</p></article>
-<article id="dostep"><small>Stanowisko / Anthropic API</small><h2>Jeden agent, jeden serwer</h2><p>Dla każdego zamówionego agenta utrzymujemy w Inference Polska osobny serwer fizyczny. Działają na nim Hermes Agent i lokalni agenci pomocniczy. Do Anthropic API trafia tylko uzgodniony kontekst.</p><p>Wasz dział IT zatwierdza VPN, Entra ID i dostęp przez MCP. Agenci nie korzystają z konta pracownika ani z produkcji.</p></article>
-<article id="mcp"><small>Dostęp / Dedykowane MCP</small><h2>Nie tylko czat w Teams</h2><dl><div><dt>Repozytoria</dt><dd>GitHub, Bitbucket, Azure Repos: kod, historia, gałęzie, pull requesty i komentarze.</dd></div><div><dt>Praca</dt><dd>Jira, Azure Boards: zgłoszenia, komentarze, pytania do biznesu i odpowiedzi.</dd></div><div><dt>Dostawa</dt><dd>AKS, TeamCity, Octopus: logi, statusy, manifesty i propozycje pipeline'ów.</dd></div><div><dt>Zasada</dt><dd>Osobny serwer MCP i uprawnienia dla każdego systemu. Odczyt domyślny, zapis i produkcja za zgodą.</dd></div></dl></article>
-<article id="hermes"><small>Telemetria / Raport dla klienta</small><h2>Trzy źródła danych</h2><dl><div><dt>Hermes Agent</dt><dd>Historia zadania, narzędzia i testy, także dla agentów korzystających z lokalnych modeli.</dd></div><div><dt>Anthropic API</dt><dd>Model i tokeny z odpowiedzi API. Klient widzi status i wyniki zadania, bez wewnętrznych rozliczeń.</dd></div><div><dt>Aplikacja</dt><dd>Wersja, wynik wdrożenia, błędy i opóźnienia na uzgodnionych środowiskach.</dd></div></dl></article>
-<article id="dla-klienta"><small>Dla klienta / trzy elementy</small><h2>Co dostajesz?</h2><dl><div><dt>Czat w Teams</dt><dd>Zgłaszanie zadań, pytania, status i linki do PR oraz zgłoszeń.</dd></div><div><dt>Panel telemetrii</dt><dd>Read-only, tylko Twój projekt: status, testy, PR, wdrożenie i obserwacja. Bez kosztów i surowych logów.</dd></div><div><dt>Dostępność inżyniera</dt><dd>Godziny wsparcia, czas reakcji i eskalacja. Bez dyżuru 24/7, chyba że umówiony osobno.</dd></div></dl></article>
-<article id="autonomia"><small>Opcjonalna ścieżka docelowa</small><h2>Agent uczy się Twojej firmy</h2><dl><div><dt>Opcja docelowa</dt><dd>Nie warunek startu ani domyślny element pakietu. Włączasz ją później, gdy chcesz iść w stronę automatyzacji domeny.</dd></div><div><dt>Nauka z nadzoru</dt><dd>Akceptacje, uwagi i poprawki inżyniera trafiają do reguł, testów i playbooków w środowisku klienta.</dd></div><div><dt>100% w domenie</dt><dd>Cel: 100% powtarzalnych zadań w uzgodnionym zakresie. Decyzje biznesowe i wydania nadal należą do ludzi.</dd></div><div><dt>Opcja przejęcia</dt><dd>Po osiągnięciu celu przejmujesz agenta i środowisko (VM lub maszyna fizyczna) za 3× miesięczny abonament.</dd></div></dl></article>
-<article id="workflow-1"><small>Procedura / ticket-delivery</small><h2>Od zgłoszenia do implementacji</h2><dl><div><dt>01 / ticket-analysis</dt><dd>Zgłoszenie staje się analizą architektoniczną: kryteria, warstwy, zasady i pliki. Dokument jest poprawiany w miejscu.</dd></div><div><dt>02 / generate-master-prompt</dt><dd>Po akceptacji analizy powstaje jeden kompletny prompt z kryteriami, tabelą i zaakceptowanymi ryzykami.</dd></div><div><dt>03 / implementation-phase</dt><dd>Pre-analiza, zmiana, testy na warstwie logiki, dokumentacja i pull request. Bez czytelnej konstytucji etap się nie zaczyna.</dd></div></dl><p>Start: „Masz zrobić to, co opisałem w zadaniu na Jirze w tym elemencie”.</p></article>
-<article id="workflow-2"><small>Procedura / weryfikacja i domknięcie</small><h2>Testy, przegląd, poprawka</h2><dl><div><dt>04 / test-on-localhost</dt><dd>Test zmiany na lokalnie uruchomionym API. Adresy są czytane z rozwiązania, nie zgadywane.</dd></div><div><dt>05 / cloud-test</dt><dd>Ten sam test na wdrożonym środowisku. URL podany jawnie, domyślnie tylko odczyt.</dd></div><div><dt>06 / pr-review</dt><dd>Przegląd pull requesta względem zgłoszenia i listy zgodności. Etap kończy się werdyktem.</dd></div><div><dt>07 / ticket-feedback</dt><dd>Poprawka trafia do dokumentu, który ją posiada. Orkiestrator wskazuje nieaktualne elementy poniżej.</dd></div></dl></article>
-<article id="dane"><small>Ochrona kodu</small><h2>Co może opuścić stanowisko?</h2><p><b>Przed pierwszym zadaniem</b> uzgadniamy, co wolno wysłać do Anthropic API. Teams i repozytorium rozpatrujemy osobno.</p><p>Ustalamy zasady szyfrowania, rejestrowania działań, cofnięcia uprawnień i usuwania danych po współpracy.</p></article>
-<article id="wydanie"><small>Od testów po obserwację</small><h2>PR to etap kontroli</h2><p>Agent testuje całą aplikację lokalnie. Po uwagach do PR ponawia testy i oddaje zmianę do ponownego przeglądu.</p><p>Po Twojej zgodzie inżynier scala kod, wdraża i sprawdza wynik. Ustawia Done i przez uzgodniony czas obserwuje aplikację. Regresja wznawia pracę. Nie jest to dyżur 24/7.</p></article>
-<article id="pakiety"><small>Abonamenty / netto miesięcznie</small><h2>Zakres i koszt</h2><dl><div><dt>Maintenance</dt><dd>5 900 zł · poprawki, testy i uzgodnione wdrożenia</dd></div><div><dt>Engineering</dt><dd>9 900 zł · rozwój funkcji i integracji, wdrożenia i obserwacja</dd></div><div><dt>Dedicated</dt><dd>14 900 zł · priorytet, praca równoległa i większa dostępność inżyniera</dd></div><div><dt>Enterprise</dt><dd>Wycena indywidualna · bezpieczeństwo, integracje i SLA</dd></div></dl></article>
-<article id="billing"><small>Rozliczenia / Anthropic API</small><h2>Co zawiera cena?</h2><p>Maintenance uwzględnia szacowane zużycie 500 USD miesięcznie. To nie jest dopłata ani gwarantowana pula. W pozostałych pakietach API rozliczamy osobno.</p><p>Limit ustalamy przed startem. Gdy go osiągniemy, nowe wywołania API czekają na Twoją zgodę na dalsze koszty.</p></article>
-<article id="pilot"><small>Płatny pilotaż / Dwa tygodnie</small><h2>Wybierz jeden moduł</h2><p>Na bezpłatnej rozmowie omówimy zadanie bez udostępniania kodu. Cenę i warunki odbioru ustalimy przed startem.</p><p>Po pilotażu porównamy ukończone i przyjęte zadania, liczbę poprawek, czas pracy Twojego pracownika i koszt przyjętej zmiany.</p><p><a href="mailto:{{EMAIL_KONTAKT}}">{{EMAIL_KONTAKT}}</a></p></article>
+<article id="start" class="dark"><header>Rozwój aplikacji .NET</header>
+<section class="split"><div><h1>Managed AI<br>Software<br><em>Engineering</em></h1><p>Od zgłoszenia po działającą zmianę.</p></div>
+<svg viewBox="0 0 450 420" aria-hidden="true"><circle cx="224" cy="210" r="183" fill="#205746"/><g class="wire" stroke="#bceacb"><path d="M79 112v131q0 26 26 26h243q24 0 24 24v45M323 85h34q15 0 15 15v126M78 320v30q0 15 15 15h160"/><circle cx="253" cy="365" r="5"/><circle cx="323" cy="85" r="5"/></g><use href="#screen" x="92" y="73" width="274" height="274"/><use href="#ticket" x="9" y="8" width="129" height="129" transform="rotate(-10 74 73)"/><use href="#person" x="294" y="252" width="146" height="146"/></svg></section></article>
+<article id="mapa"><header>Podział ról</header><section><h2>Ty wybierasz <em>cel.</em></h2>
+<svg class="figure" viewBox="0 0 1000 300" role="img" aria-label="Ty wybierasz zadanie. Agent implementuje, inżynier sprawdza, Ty zatwierdzasz wydanie."><use href="#ticket" x="33" y="42" width="150" height="150"/><use href="#link" x="193" y="108" width="96" height="20"/><use href="#screen" x="302" y="42" width="150" height="150"/><use href="#link" x="463" y="108" width="88" height="20"/><use href="#person" x="562" y="42" width="150" height="150"/><use href="#link" x="724" y="108" width="85" height="20"/><use href="#box" x="822" y="42" width="150" height="150"/><text x="108" y="237">Ty</text><text x="377" y="237">Agent AI</text><text x="637" y="237">Inżynier</text><text x="897" y="237">Ty</text><g class="minor"><text class="minor" x="108" y="270">Cel zadania</text><text class="minor" x="377" y="270">Kod i testy</text><text class="minor" x="637" y="270">Kontrola jakości</text><text class="minor" x="897" y="270">Zgoda na wydanie</text></g></svg>
+  </section><footer></footer></article>
+<article id="bramki" class="mint wide"><header>Jak pracujemy</header><section><h2>Gdy brakuje <em>wymagania</em></h2>
+<svg class="figure" viewBox="0 0 1000 320" role="img" aria-label="Agent pyta analityka klienta i wraca do analizy po odpowiedzi."><use href="#ticket" x="58" y="12" width="140" height="140"/><use href="#talk" x="430" y="12" width="140" height="140"/><use href="#person" x="802" y="12" width="140" height="140"/><use href="#link" x="260" y="72" width="110" height="22"/><use href="#link" x="636" y="72" width="110" height="22"/><text x="128" y="194">Analiza zadania</text><text x="500" y="194">Pytanie agenta</text><text x="872" y="194">Twój analityk</text><path class="return" d="M872 217v25q0 28-28 28H156q-28 0-28-28v-25m-8 9 8-9 8 9"/><rect x="297" y="250" width="406" height="40" fill="#bceacb"/><text x="500" y="278">Odpowiedź wraca do analizy</text></svg>
+  </section><footer></footer></article>
+<article id="testy" class="dark"><header>Przed przeglądem</header>
+<section class="split"><div><h2>Testujemy<br><em>całą aplikację.</em></h2><p>Lokalnie, na osobnej maszynie.</p></div>
+<svg viewBox="0 0 460 400" role="img" aria-label="Aplikacja, baza danych i testy na jednym stanowisku">
+<circle cx="226" cy="200" r="185" fill="#205746"/>
+<g class="art"><path stroke="#bceacb" stroke-dasharray="5 8" d="M59 120V62h329v269H106"/>
+<rect x="65" y="94" width="315" height="208" rx="17" class="white"/><path class="green" d="M65 136v-25q0-17 17-17h281q17 0 17 17v25Z"/>
+<path stroke-width="8" d="M89 115h.1m16 0h.1m16 0h.1"/>
+<rect x="89" y="157" width="113" height="119" rx="8" class="solid"/>
+<path stroke="#bceacb" stroke-width="5" d="M120 189l-14 14 14 14m49-28 14 14-14 14m-18-22-12 44"/>
+<path stroke-width="6" d="M256 178h90m-90 37h68m-68 37h81"/>
+<path stroke="#d84a21" stroke-width="5" d="M224 176l7 7 12-15m-19 45 7 7 12-15m-19 45 7 7 12-15"/>
+<path class="green" d="M16 270h99v74c0 26-99 26-99 0Z"/><ellipse cx="65.5" cy="270" rx="49.5" ry="17" class="white"/><path d="M16 294c0 24 99 24 99 0m-99 24c0 24 99 24 99 0"/>
+<circle cx="363" cy="297" r="63" class="orange"/><path stroke="white" stroke-width="12" d="M332 297l22 21 41-47"/></g></svg></section><footer></footer></article>
+<article id="workflow-2" class="wide"><header>Przegląd kodu</header><section><h2>Pull request to <em>etap kontroli</em></h2>
+<svg class="figure" viewBox="0 0 1000 320" role="img" aria-label="Przegląd, poprawki, ponowne testy i powrót do przeglądu przed odbiorem."><use href="#pr" x="28" y="65" width="138" height="138"/><use href="#screen" x="433" y="0" width="114" height="114"/><use href="#ticket" x="433" y="168" width="114" height="114"/><use href="#person" x="826" y="65" width="138" height="138"/><path class="return" d="M146 80Q180 42 220 42H414l-9-8m9 8-9 8M430 221H234Q170 221 159 181l-4 11m4-11 11 5"/><path class="wire" d="M559 57h35q15 0 15 15v130q0 18-18 18h-32l9-8m-9 8 9 8M627 136h175l-9-8m9 8-9 8"/><text x="100" y="241">Przegląd</text><text x="490" y="143">Poprawki</text><text x="490" y="311">Testy lokalne</text><text x="893" y="241">Twój odbiór</text><text class="minor" x="293" y="30">Uwagi</text><text class="minor" x="301" y="254">Ponowny przegląd</text><text class="minor" x="712" y="114">Po akceptacji</text></svg>
+  </section><footer></footer></article>
+<article id="wydanie" class="dark"><header>Po Twojej zgodzie</header><section class="split"><div><h2>Wdrażamy.<br><em>Obserwujemy.</em></h2><p>Po statusie Done nadal sprawdzamy działanie aplikacji.</p></div>
+<svg viewBox="0 0 450 390" aria-hidden="true"><circle cx="222" cy="180" r="165" fill="#205746"/><use href="#pulse" x="100" y="40" width="250" height="250"/><path class="return" d="M394 160v113q0 56-56 56H115q-56 0-56-56V160l-8 9m8-9 8 9"/><text x="225" y="370">Powrót do zgłoszenia</text></svg></section><footer></footer></article>
+<article id="odpowiedzialnosc" class="peach"><header>Konrad Cinkusz · Inżynier nadzorujący</header>
+<section class="split"><div><h2>Za pracę agenta<br><em>odpowiadam ja.</em></h2><p>Nasze błędy poprawiamy w ramach abonamentu.</p></div>
+<svg viewBox="0 0 460 400" role="img" aria-label="Inżynier odpowiada za dostarczoną zmianę"><g class="art"><circle cx="227" cy="194" r="180" fill="#ffc19f" stroke="none"/>
+<path class="solid" d="M230 32Q158 86 82 88v84q0 135 148 204 148-69 148-204V88Q302 86 230 32Z"/>
+<path class="white" d="M230 57q-65 47-125 50v65q0 119 125 178 125-59 125-178v-65q-60-3-125-50Z"/>
+<circle class="green" cx="230" cy="193" r="91"/><circle class="white" cx="230" cy="164" r="31"/><path class="white" d="M161 251q12-43 69-43t69 43q-69 67-138 0Z"/>
+<circle class="orange" cx="339" cy="269" r="56"/><path stroke="white" stroke-width="10" d="M312 269l19 18 36-42"/></g></svg></section><footer></footer></article>
+<article id="dostep" class="wide"><header>Bezpieczeństwo pilotażu</header><section><h2>Osobna maszyna <em>dla agenta</em></h2>
+<svg class="figure" viewBox="0 0 1000 315" role="img" aria-label="Hermes Agent w Inference Polska łączy się przez VPN i MCP z systemami klienta. Do Anthropic API trafiają tylko uzgodnione dane."><rect x="3" y="14" width="310" height="282" rx="20" fill="#e2ece4"/><use href="#screen" x="79" y="31" width="158" height="158"/><text x="158" y="225">Hermes Agent</text><text x="158" y="258" class="minor">Inference Polska</text><path class="wire" d="M313 155h60q22 0 22-22V98q0-24 24-24h212l-8-8m8 8-8 8"/><path class="return" d="M373 155q22 0 22 22v35q0 24 24 24h212l-8-8m8 8-8 8"/><text x="513" y="54">VPN + MCP</text><text x="513" y="215" class="minor">Uzgodnione dane</text><use href="#pr" x="647" y="21" width="104" height="104"/><use href="#talk" x="647" y="186" width="104" height="104"/><text x="877" y="68">Twoje systemy</text><text x="877" y="99" class="minor">Jira · Git · CI/CD</text><text x="877" y="245">Anthropic API</text></svg>
+<p>Twoje IT ustala dostęp. Agent nie ma uprawnień produkcyjnych.</p></section><footer></footer></article>
+<article id="dla-klienta"><header>Pilotaż</header><section><h2>Co widzisz <em>po swojej stronie?</em></h2>
+<svg class="figure" viewBox="0 0 1000 283" role="img" aria-label="Czat w Teams, panel tylko do odczytu i kontakt z inżynierem."><path class="wire" opacity=".3" d="M327 16v242M673 16v242"/><use href="#talk" x="83" y="20" width="146" height="146"/><use href="#pulse" x="427" y="20" width="146" height="146"/><use href="#person" x="771" y="20" width="146" height="146"/><text x="156" y="215">Teams</text><text x="500" y="215">Panel telemetrii</text><text x="844" y="215">Inżynier</text><text class="minor" x="156" y="249">Zadania i pytania</text><text class="minor" x="500" y="249">Testy, PR i wdrożenia</text><text class="minor" x="844" y="249">Wsparcie i eskalacja</text></svg>
+<p>Panel tylko do odczytu. Tylko Twój projekt.</p></section><footer></footer></article>
+<article id="autonomia" class="mint"><header>Opcjonalnie · po pilotażu</header><section><h2>Agent uczy się <em>Twojej firmy</em></h2>
+<svg class="figure" viewBox="0 0 1000 230" role="img" aria-label="Uwaga inżyniera staje się regułą i testem stosowanym w kolejnych zadaniach."><use href="#talk" x="90" y="8" width="142" height="142"/><use href="#link" x="280" y="70" width="100" height="20"/><use href="#book" x="429" y="8" width="142" height="142"/><use href="#link" x="620" y="70" width="100" height="20"/><use href="#ticket" x="768" y="8" width="142" height="142"/><text x="161" y="198">Uwaga inżyniera</text><text x="500" y="198">Reguła i test</text><text x="839" y="198">Kolejne zadanie</text></svg>
+<p>Cel: automatyzacja 100% uzgodnionych, powtarzalnych zadań.</p></section><footer></footer></article>
+<article id="przejecie" class="dark"><header>Opcja po osiągnięciu celu</header><section class="split">
+<div><h2>Możesz przejąć<br><em>stanowisko.</em></h2><p>Agent i środowisko wykonawcze</p><p class="handover"><strong>3×</strong> miesięczny abonament<br>Proponowana opłata</p></div>
+<svg viewBox="0 0 460 400" role="img" aria-label="Przekazanie agenta z maszyną wirtualną lub fizyczną"><circle cx="226" cy="196" r="178" fill="#205746"/><use href="#box" x="68" y="49" width="306" height="306"/>
+<g class="art" transform="translate(302 255) rotate(-35)"><path class="orange" d="M0-19h129v41h-28V8H82v14H57V9H0Z"/><circle r="52" class="orange"/><circle cx="-14" r="16" class="solid"/></g></svg></section><footer></footer></article>
+<article id="pakiety"><header>Abonament B2B · netto / miesiąc</header><section><h2>Zakres <em>i cena</em></h2><div class="rows">
+<div><b><svg class="price-art" aria-hidden="true"><use href="#ticket"/></svg>Maintenance</b><span>Poprawki i testy</span><strong>5 900 zł</strong></div>
+<div><b><svg class="price-art" aria-hidden="true"><use href="#screen"/></svg>Engineering</b><span>Funkcje i integracje .NET</span><strong>9 900 zł</strong></div>
+<div><b><svg class="price-art" aria-hidden="true"><use href="#pr"/></svg>Dedicated</b><span>Priorytet i praca równoległa</span><strong>14 900 zł</strong></div>
+<div><b><svg class="price-art" aria-hidden="true"><use href="#person"/></svg>Enterprise</b><span>Bezpieczeństwo i SLA</span><strong>Wycena indywidualna</strong></div></div>
+<p class="caption">Maintenance: w cenie szacowane 500 USD miesięcznie na API. W pozostałych pakietach API osobno.</p></section><footer></footer></article>
+<article id="pilot" class="dark"><header>Płatny pilotaż</header><section class="split"><div><h2>Jeden moduł.<br><em>Dwa tygodnie.</em></h2><p>Konrad Cinkusz<br><a href="mailto:{{EMAIL_KONTAKT}}">{{EMAIL_KONTAKT}}</a></p><p><a class="accent" href="https://calendar.app.google/HVZyAXuq3Zz44hgc6">Umów bezpłatną rozmowę ↗</a></p></div>
+<svg viewBox="0 0 440 380" aria-hidden="true"><g class="art"><rect x="50" y="65" width="335" height="277" rx="24" class="green" transform="rotate(-7 218 204)"/><rect x="53" y="46" width="335" height="277" rx="24" class="white"/><path d="M54 110h332M120 28v42m200-42v42" stroke-width="9"/><g fill="#bceacb" stroke="none"><rect x="80" y="140" width="280" height="52" rx="26"/><rect x="80" y="212" width="280" height="52" rx="26"/></g><path stroke-width="19" stroke-dasharray=".1 40" d="M100 166h242M100 238h242"/></g><use href="#ticket" x="284" y="205" width="152" height="152"/></svg></section><footer></footer></article>
 </main>
-<nav aria-label="Sterowanie prezentacją" hidden><a href="../">Oferta</a><a href="../przeplyw/">Diagram</a><button id="prev" aria-label="Poprzedni slajd">←</button><output aria-live="polite"></output><button id="next" aria-label="Następny slajd">→</button><button id="print">Drukuj</button></nav>
+<progress aria-label="Postęp prezentacji"></progress>
+<nav aria-label="Sterowanie prezentacją"><a href="../">Oferta</a><button id="prev" aria-label="Poprzedni slajd">←</button><output aria-live="polite"></output><button id="next" aria-label="Następny slajd">→</button><button id="full">Pełny ekran</button><button id="print">PDF</button></nav>
 <script>
-const slides = [...document.querySelectorAll('article')];
-const prev = document.querySelector('#prev'), next = document.querySelector('#next');
-const key = 'inference.agent.slide';
-let current = 0;
-function show(index) {
-  current = Math.max(0, Math.min(index, slides.length - 1));
-  slides.forEach((slide, i) => slide.hidden = i !== current);
-  document.querySelector('output').textContent = `${current + 1} / ${slides.length}`;
-  prev.disabled = current === 0;
-  next.disabled = current === slides.length - 1;
-  try { localStorage.setItem(key, slides[current].id); } catch {}
-  window.scrollTo(0, 0);
+const slides=[...document.querySelectorAll('article')],prev=document.querySelector('#prev'),next=document.querySelector('#next'),bar=document.querySelector('progress');
+// Reuse the artwork in a vertical reading order on portrait screens.
+const portrait={
+ mapa:['Ty ustalasz cel','Agent pisze kod i testy','Inżynier sprawdza zmianę','Ty zatwierdzasz wydanie'],
+ bramki:['Analiza zadania','Pytanie do Twojego analityka','Odpowiedź wraca do analizy'],
+ 'workflow-2':['Przegląd kodu','Poprawki agenta','Testy i ponowny przegląd','Twój odbiór'],
+ dostep:['Hermes Agent w Inference Polska','VPN i MCP do Twoich systemów','Uzgodnione dane do Anthropic API'],
+ 'dla-klienta':['Teams: zadania i pytania','Panel: testy, PR i wdrożenia','Inżynier: wsparcie i eskalacja'],
+ autonomia:['Uwaga inżyniera','Reguła i test','Zastosowanie w kolejnym zadaniu']
+};
+for(const figure of document.querySelectorAll('.figure')){
+ const list=document.createElement('ol');list.className='mobile';
+ const labels=portrait[figure.closest('article').id];
+ figure.querySelectorAll('use:not([href="#link"])').forEach((icon,i)=>{
+  const row=document.createElement('li'),art=document.createElementNS(figure.namespaceURI,'svg');
+  art.setAttribute('aria-hidden','true');art.setAttribute('viewBox','0 0 120 120');
+  const use=document.createElementNS(figure.namespaceURI,'use');use.setAttribute('href',icon.getAttribute('href'));
+  art.append(use);row.append(art,labels[i]);list.append(row);
+ });
+ figure.after(list);
 }
-let initial = location.hash.slice(1);
-try { initial ||= localStorage.getItem(key); } catch {}
-show(slides.findIndex(slide => slide.id === initial));
-document.querySelector('nav').hidden = false;
-prev.onclick = () => show(current - 1);
-next.onclick = () => show(current + 1);
-document.querySelector('#print').onclick = () => window.print();
-document.addEventListener('keydown', event => {
-  if (event.altKey || event.ctrlKey || event.metaKey) return;
-  const targets = {ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1};
-  if (Object.hasOwn(targets, event.key)) {
-    event.preventDefault();
-    show(targets[event.key]);
-  }
+slides.forEach((s,i)=>{const f=s.querySelector('footer');if(f)f.dataset.num=String(i+1).padStart(2,'0')});
+const key='inference.managed.slide';let current=0;
+bar.max=slides.length;
+function show(index){
+ current=Math.min(slides.length-1,Math.max(0,index));
+ slides.forEach((s,i)=>s.hidden=i!==current);
+ document.querySelector('output').textContent=`${current+1} / ${slides.length}`;
+ bar.value=current+1;prev.disabled=!current;next.disabled=current===slides.length-1;
+ try{localStorage.setItem(key,slides[current].id)}catch{}
+ window.scrollTo(0,0);
+}
+let initial=location.hash.slice(1);
+try{initial ||= localStorage.getItem(key)}catch{}
+show(slides.findIndex(s=>s.id===initial));
+prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
+document.querySelector('#print').onclick=()=>window.print();
+const full=document.querySelector('#full');full.hidden=!document.fullscreenEnabled;
+full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?'Zakończ':'Pełny ekran');
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const target={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:slides.length-1};
+ if(Object.hasOwn(target,e.key)){e.preventDefault();show(target[e.key])}
 });
+let start;
+document.addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true});
+document.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=start.clientX-t.clientX;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(start.clientY-t.clientY))show(current+Math.sign(dx));start=null});
 </script>
 </body></html>
