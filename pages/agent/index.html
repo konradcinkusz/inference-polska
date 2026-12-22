@@ -30,7 +30,7 @@ details{border-top:1px solid var(--rule)}details p{max-width:72ch;font-size:1rem
 <main>
 <section class="intro">
 <div><div class="label">Super zespoły / .NET</div><h1 style="font-size:clamp(2rem,6vw,5rem)">Managed AI <br>Software <br><em>Engineering</em></h1></div>
-<div><p class="lead">Zlecasz zmianę w aplikacji .NET. Agent pisze kod i testuje. Po Twojej zgodzie inżynier wdraża zmianę i sprawdza, jak działa. Odpowiadamy za to, co dostarcza agent.</p>
+<div><p class="lead">Pełny cykl rozwoju aplikacji .NET. Ty dostarczasz analizę biznesową, a agent prowadzi resztę: zadanie, dyskusję z analitykiem, kod, testy, wydanie i monitoring. Pracuje na stanowisku nadzorowanym przez inżyniera.</p>
 <div class="actions"><a class="cta" href="#praca">Poznaj agenta ↓</a><a href="#pilot">Zacznij od pilotażu →</a></div>
 <small>Od 5 900 zł netto miesięcznie</small></div>
 </section>
@@ -47,27 +47,27 @@ window.addEventListener('message',({source,origin,data})=>{
 </script>
 <section id="dostajesz"><div><div class="label">W pilotażu</div><h2>Co dostajesz?</h2></div>
 <div><dl>
-<div><dt><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M4 6h33v23H19L8 37v-8H4zM11 14h19m-19 7h12"/></svg>Czat w Teams</dt><dd>Zlecasz zadania, zadajesz pytania i dostajesz linki do zgłoszeń i PR.</dd></div>
+<div><dt><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M4 6h33v23H19L8 37v-8H4zM11 14h19m-19 7h12"/></svg>Agent w Teams</dt><dd>W uzgodnionych godzinach, np. pon.–pt. 8–16 (24/7 w Enterprise). Zlecasz zadania i odpowiadasz na pytania agenta.</dd></div>
 <div id="telemetria"><dt><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="5" width="36" height="28" rx="4"/><path d="M8 20h6l4-9 5 15 4-6h7M21 33v5m-8 0h16" fill="none"/></svg>Panel telemetrii</dt><dd>Tylko Twój projekt, tylko odczyt. Status, testy i wdrożenia bez kosztów.</dd></div>
-<div><dt><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="16" cy="12" r="8"/><path d="M2 36q0-14 14-14t14 14z"/><circle cx="30" cy="28" r="10"/><path d="M30 22v6l4 2"/></svg>Kontakt z inżynierem</dt><dd>Ustalamy godziny wsparcia, czas reakcji i sposób eskalacji.</dd></div>
+<div><dt><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="16" cy="12" r="8"/><path d="M2 36q0-14 14-14t14 14z"/><circle cx="30" cy="28" r="10"/><path d="M30 22v6l4 2"/></svg>Sloty z inżynierem</dt><dd>Stałe spotkania z podsumowaniem prac, np. wtorek i czwartek 10–12.</dd></div>
 </dl></div></section>
 <section id="odpowiedzialnosc"><div><div class="label">Odpowiedzialność</div><h2>Odpowiadam za to, co dostarcza agent</h2></div>
-<div><p>Przejmuję odpowiedzialność za funkcje, które dowozi mój agent, a także za błędy i nieudane wdrożenia, np. błędny deployment. Jeśli coś nie zadziała, wystarczy, że zgłosisz błąd; Inference Polska poprawia go w ramach abonamentu.</p>
-<p>Dlatego uważam, że oferta jest wyjątkowo atrakcyjna cenowo i mam nadzieję, że będzie satysfakcjonująca produktowo.</p></div></section>
+<div><p>Inżynier odpowiada za wykonanie agenta i jego nadzór. W CopilotScope obserwuje, czy agent nie wpada w pętle, nie halucynuje i nie generuje błędów.</p>
+<p>Umowę podpisujesz z firmą, która jest ubezpieczona i przejmuje odpowiedzialność w ustalonym zakresie. Błędy wynikające z naszej zmiany poprawiamy w ramach abonamentu.</p></div></section>
 <details id="mcp"><summary>Gdzie pracuje agent i kto ma dostęp do kodu?</summary>
-<p>Każdy agent ma osobną maszynę fizyczną w Inference Polska. W pilotażu Hermes Agent korzysta wyłącznie z Anthropic API. Twoje IT zatwierdza zakres danych, retencję, VPN i uprawnienia MCP do repozytorium, zgłoszeń i CI.</p>
-<p>Agent nie ma dostępu do produkcji. Po Twojej akceptacji inżynier scala kod, wdraża, sprawdza wynik i ustawia Done. Obserwacja trwa przez uzgodniony czas, bez domyślnego dyżuru 24/7.</p></details>
-<details id="autonomia"><summary>Opcjonalnie: agent uczy się Twojej firmy</summary>
-<p>Uwagi inżyniera zamieniamy w reguły i testy tylko dla Twojego projektu. Nie trenujemy modelu. Cel, nie gwarancja: automatyzacja 100% uzgodnionych, powtarzalnych zadań. Decyzje biznesowe i zgody na wydania zostają po Twojej stronie.</p>
-<p>Po osiągnięciu celu możesz przejąć agenta i środowisko (VM lub maszynę fizyczną). Proponowana opłata: 3× miesięczny abonament. Szczegóły ustalamy w umowie.</p></details>
+<p>Każdy agent ma osobne, zamknięte środowisko Ubuntu z pakietami potrzebnymi do zbudowania Twojego projektu, np. .NET 10. Jeśli chcesz, możesz dodać w swoim Entra ID tożsamość, którą agent będzie się posługiwał w domenie Twojej firmy. W pilotażu korzysta wyłącznie z Anthropic API. Twoje IT zatwierdza zakres danych, VPN i uprawnienia MCP.</p>
+<p>Testy od unit po E2E są bramką jakości. Po zielonych testach agent wydaje wersję testową; wydanie produkcyjne zatwierdza człowiek. Monitorujemy skutki naszej zmiany, a inne błędy naprawiamy na Twoje życzenie.</p></details>
+<details id="autonomia"><summary>Na życzenie: agent uczy się Twojej firmy</summary>
+<p>W izolowanym środowisku Hermes Agent spisuje, jak reagował na błędy i uwagi. Z czasem ten spis reguł odpowiada roli, której potrzebuje Twoja firma. Nie trenujemy modelu.</p>
+<p>Po zakończeniu umowy i osiągnięciu pełnej automatyzacji możesz wykupić stanowisko po uzgodnionej cenie.</p></details>
 <section id="ceny"><div><div class="label">Abonament B2B</div><h2>Pakiety</h2><small>Netto za miesiąc</small><p><a href="cennik/#offer">Oblicz koszt współpracy →</a></p></div>
-<div><dl><div><dt>Maintenance<span>5 900 zł</span></dt><dd>Poprawki i testy. W cenie szacowane 500 USD zużycia API miesięcznie.</dd></div>
-<div><dt>Engineering<span>9 900 zł</span></dt><dd>Nowe funkcje i integracje .NET.</dd></div>
-<div><dt>Dedicated<span>14 900 zł</span></dt><dd>Priorytet i równoległa realizacja zadań.</dd></div>
-<div><dt>Enterprise<span>Wycena indywidualna</span></dt><dd>Indywidualne zabezpieczenia, integracje i SLA.</dd></div></dl>
-<p><small>Poza Maintenance API rozliczamy osobno. Dodatkowe wydatki wymagają Twojej zgody.</small></p></div></section>
-<section id="pilot"><div><div class="label">Płatny pilotaż</div><h2>Jeden moduł. Dwa tygodnie.</h2></div>
-<div><p>Na bezpłatnej rozmowie omówimy zadanie bez udostępniania kodu. Cenę i kryteria odbioru ustalimy przed startem.</p>
+<div><dl><div><dt>Maintenance<span>5 900 zł</span></dt><dd>1 zadanie utrzymaniowe naraz.</dd></div>
+<div><dt>Engineering<span>9 900 zł</span></dt><dd>1 zadanie rozwojowe lub utrzymaniowe naraz.</dd></div>
+<div><dt>Dedicated<span>14 900 zł</span></dt><dd>2 zadania naraz i priorytetowy dostęp inżyniera.</dd></div>
+<div><dt>Enterprise<span>Wycena indywidualna</span></dt><dd>Indywidualne dostosowanie, inżynier na wyłączność, wiele zadań naraz, agent 24/7.</dd></div></dl>
+<p><small>Maintenance i Engineering: w cenie szacowane 500 USD miesięcznie na API. W pozostałych pakietach API rozliczamy osobno. Dodatkowe wydatki wymagają Twojej zgody.</small></p></div></section>
+<section id="pilot"><div><div class="label">Jak zacząć</div><h2>Dwa tygodnie na Twoim zadaniu</h2></div>
+<div><p>Płatny pilotaż przed abonamentem: jedno realne zadanie z Twojego backlogu. Na bezpłatnej rozmowie ustalimy zadanie, cenę i kryteria odbioru.</p>
 <div class="actions"><a class="cta" href="https://calendar.app.google/HVZyAXuq3Zz44hgc6">Umów rozmowę wstępną</a><a href="mailto:{{EMAIL_KONTAKT}}?subject=Super%20zespo%C5%82y">{{EMAIL_KONTAKT}}</a></div></div></section>
 </main>
 <footer><span>{{FIRMA_NAZWA_CEIDG}} · NIP {{NIP}}</span><span><a href="prezentacja/">Prezentacja usługi ↗</a> · <a href="v2/">v2 · Azure AI Foundry</a> · <a href="../prywatnosc/">Informacja o przetwarzaniu danych</a></span></footer>

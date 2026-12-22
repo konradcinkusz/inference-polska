@@ -6,7 +6,7 @@ Strona statyczna nie odbiera wiadomości. Kod wykonawczy należy do osobnego, pr
 
 Managed AI Software Engineering obejmuje realizację zadania od analizy po obserwację wdrożonej aplikacji. Klient ustala priorytety, kryteria odbioru i zatwierdza wydanie. Inżynier Inference Polska nadzoruje agentów, scala i wdraża zaakceptowaną wersję z imiennego konta. Agenci nie zatwierdzają własnych zmian.
 
-Inference Polska przejmuje odpowiedzialność za funkcje dostarczone przez agenta, a także za błędy i nieudane wdrożenia, np. błędny deployment. Klient może po prostu zgłosić błąd; poprawiamy go w ramach abonamentu.
+Klient dostarcza analizę biznesową. Agent prowadzi dalszy cykl: tworzy zadanie, dyskutuje z analitykiem, pisze kod i brakujące testy (od unit po E2E), wydaje wersję testową po zielonych testach i monitoruje skutki zmiany. Wydanie produkcyjne zatwierdza człowiek. Inżynier odpowiada za wykonanie agenta i nadzór (m.in. CopilotScope: pętle, halucynacje, błędy). Umowę podpisuje ubezpieczona firma, która przejmuje odpowiedzialność w ustalonym zakresie; błędy wynikające z naszej zmiany poprawiamy w ramach abonamentu, inne na życzenie klienta.
 
 ## 2. Dostęp do infrastruktury przez dedykowane MCP
 
@@ -54,7 +54,9 @@ W pilotażu powierzchnia klienta to trzy elementy: czat z agentem w Teams, read-
 
 To opcjonalna, docelowa ścieżka współpracy — nie warunek startu ani domyślny element każdego pakietu. Klient może zacząć od standardowego abonamentu i pilotażu, a opcję włączyć później. Agent zbiera w środowisku klienta reguły, testy, wyjątki i playbooki wynikające z akceptacji, odrzuceń i poprawek inżyniera. To pamięć i konfiguracja środowiska, nie trenowanie modelu Anthropic ani przenoszenie wiedzy między klientami. Przed startem ustalamy domenę, kryteria odbioru i sposób pomiaru. Celem jest 100% automatyzacji powtarzalnych zadań w tej domenie, nie pełna autonomia firmy: decyzje biznesowe, dostępy produkcyjne i zatwierdzenie wydania pozostają po stronie ludzi.
 
-Po osiągnięciu celu klient może przejąć agenta razem ze środowiskiem wykonawczym (VM lub maszyna fizyczna). Proponowana opłata za przekazanie to 3× miesięczny abonament; umowa określa zakres przekazania, własność danych, sprzęt, klucze API i ewentualne wsparcie utrzymaniowe.
+Po zakończeniu umowy i osiągnięciu pełnej automatyzacji klient może wykupić stanowisko (maszyna wirtualna lub fizyczna) po uzgodnionej cenie. Umowa określa zakres przekazania, własność danych, klucze API i ewentualne wsparcie utrzymaniowe.
+
+Dostępność agenta w Teams ustalamy w umowie, np. pon.–pt. 8–16; tryb 24/7 tylko w pakiecie Enterprise. Opcjonalnie klient dodaje w swoim Entra ID tożsamość, którą agent posługuje się w domenie firmy. Środowisko Ubuntu zawiera pakiety potrzebne do zbudowania projektu, np. .NET 10. CopilotScope pełni rolę bramy jakości nadzoru i jest dostosowywany do projektu w trakcie współpracy.
 
 ## 3. Automatyczne wykonywanie workflow ticket-delivery
 
@@ -130,9 +132,9 @@ Jeżeli klient potrzebuje niższego progu cenowego, można zaproponować osobną
 
 ## 5. Budżet modeli i rozliczenia
 
-Abonament netto miesięcznie: Maintenance 5 900 zł, Engineering 9 900 zł, Dedicated 14 900 zł, Enterprise indywidualnie.
+Abonament netto miesięcznie: Maintenance 5 900 zł (1 zadanie utrzymaniowe naraz), Engineering 9 900 zł (1 zadanie rozwojowe lub utrzymaniowe naraz), Dedicated 14 900 zł (2 zadania naraz, priorytetowy dostęp inżyniera), Enterprise indywidualnie (inżynier na wyłączność, wiele zadań naraz).
 
-Maintenance uwzględnia w cenie szacowane 500 USD zużycia Anthropic API miesięcznie. To nie gwarantowana pula ani automatyczna dopłata. W innych pakietach API osobno. Limit ustalamy w umowie; po jego osiągnięciu nowe wywołania czekają na zgodę na dalsze koszty.
+Maintenance i Engineering uwzględniają w cenie szacowane 500 USD zużycia Anthropic API miesięcznie. To nie gwarantowana pula ani automatyczna dopłata. W innych pakietach API osobno. Limit ustalamy w umowie; po jego osiągnięciu nowe wywołania czekają na zgodę na dalsze koszty.
 
 Klucze dostawców modeli zostają po stronie Inference Polska. Klient nie musi zakładać konta u Anthropic ani u innego dostawcy. To jest techniczny proxy: bramka modeli wybiera dostawcę, wymusza limit projektu i zadania, loguje zużycie oraz przekazuje tylko dozwolony kontekst. Klient widzi w panelu koszt każdego zadania, zużycie i pozostały budżet. Ukrywanie zużycia przed klientem byłoby błędem: niepewność co do kosztu niszczy zaufanie i utrudnia rozliczenie. Ukrywamy złożoność konsoli dostawcy i zarządzanie kluczami, nie fakt zużycia.
 

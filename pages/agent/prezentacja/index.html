@@ -56,59 +56,92 @@ article:not([hidden]) section{animation:appear .32s ease-out}
 </defs></svg>
 <main>
 <article id="start" class="dark"><header>Rozwój aplikacji .NET</header>
-<section class="split"><div><h1>Managed AI<br>Software<br><em>Engineering</em></h1><p>Od zgłoszenia po działającą zmianę.</p></div>
-<svg viewBox="0 0 450 420" aria-hidden="true"><circle cx="224" cy="210" r="183" fill="#205746"/><g class="wire" stroke="#bceacb"><path d="M79 112v131q0 26 26 26h243q24 0 24 24v45M323 85h34q15 0 15 15v126M78 320v30q0 15 15 15h160"/><circle cx="253" cy="365" r="5"/><circle cx="323" cy="85" r="5"/></g><use href="#screen" x="92" y="73" width="274" height="274"/><use href="#ticket" x="9" y="8" width="129" height="129" transform="rotate(-10 74 73)"/><use href="#person" x="294" y="252" width="146" height="146"/></svg></section></article>
-<article id="mapa"><header>Podział ról</header><section><h2>Ty wybierasz <em>cel.</em></h2>
-<svg class="figure" viewBox="0 0 1000 300" role="img" aria-label="Ty wybierasz zadanie. Agent implementuje, inżynier sprawdza, Ty zatwierdzasz wydanie."><use href="#ticket" x="33" y="42" width="150" height="150"/><use href="#link" x="193" y="108" width="96" height="20"/><use href="#screen" x="302" y="42" width="150" height="150"/><use href="#link" x="463" y="108" width="88" height="20"/><use href="#person" x="562" y="42" width="150" height="150"/><use href="#link" x="724" y="108" width="85" height="20"/><use href="#box" x="822" y="42" width="150" height="150"/><text x="108" y="237">Ty</text><text x="377" y="237">Agent AI</text><text x="637" y="237">Inżynier</text><text x="897" y="237">Ty</text><g class="minor"><text class="minor" x="108" y="270">Cel zadania</text><text class="minor" x="377" y="270">Kod i testy</text><text class="minor" x="637" y="270">Kontrola jakości</text><text class="minor" x="897" y="270">Zgoda na wydanie</text></g></svg>
-  </section><footer></footer></article>
-<article id="bramki" class="mint wide"><header>Jak pracujemy</header><section><h2>Gdy brakuje <em>wymagania</em></h2>
-<svg class="figure" viewBox="0 0 1000 320" role="img" aria-label="Agent pyta analityka klienta i wraca do analizy po odpowiedzi."><use href="#ticket" x="58" y="12" width="140" height="140"/><use href="#talk" x="430" y="12" width="140" height="140"/><use href="#person" x="802" y="12" width="140" height="140"/><use href="#link" x="260" y="72" width="110" height="22"/><use href="#link" x="636" y="72" width="110" height="22"/><text x="128" y="194">Analiza zadania</text><text x="500" y="194">Pytanie agenta</text><text x="872" y="194">Twój analityk</text><path class="return" d="M872 217v25q0 28-28 28H156q-28 0-28-28v-25m-8 9 8-9 8 9"/><rect x="297" y="250" width="406" height="40" fill="#bceacb"/><text x="500" y="278">Odpowiedź wraca do analizy</text></svg>
-  </section><footer></footer></article>
-<article id="testy" class="dark"><header>Przed przeglądem</header>
-<section class="split"><div><h2>Testujemy<br><em>całą aplikację.</em></h2><p>Lokalnie, na osobnej maszynie.</p></div>
-<svg viewBox="0 0 460 400" role="img" aria-label="Aplikacja, baza danych i testy na jednym stanowisku">
-<circle cx="226" cy="200" r="185" fill="#205746"/>
-<g class="art"><path stroke="#bceacb" stroke-dasharray="5 8" d="M59 120V62h329v269H106"/>
-<rect x="65" y="94" width="315" height="208" rx="17" class="white"/><path class="green" d="M65 136v-25q0-17 17-17h281q17 0 17 17v25Z"/>
-<path stroke-width="8" d="M89 115h.1m16 0h.1m16 0h.1"/>
-<rect x="89" y="157" width="113" height="119" rx="8" class="solid"/>
-<path stroke="#bceacb" stroke-width="5" d="M120 189l-14 14 14 14m49-28 14 14-14 14m-18-22-12 44"/>
-<path stroke-width="6" d="M256 178h90m-90 37h68m-68 37h81"/>
-<path stroke="#d84a21" stroke-width="5" d="M224 176l7 7 12-15m-19 45 7 7 12-15m-19 45 7 7 12-15"/>
-<path class="green" d="M16 270h99v74c0 26-99 26-99 0Z"/><ellipse cx="65.5" cy="270" rx="49.5" ry="17" class="white"/><path d="M16 294c0 24 99 24 99 0m-99 24c0 24 99 24 99 0"/>
-<circle cx="363" cy="297" r="63" class="orange"/><path stroke="white" stroke-width="12" d="M332 297l22 21 41-47"/></g></svg></section><footer></footer></article>
+<section class="split"><div><h1>Managed AI<br>Software<br><em>Engineering</em></h1><p>Pełny cykl rozwoju oprogramowania<br>pod nadzorem inżyniera.</p></div>
+<svg viewBox="0 0 450 420" aria-hidden="true"><circle cx="224" cy="210" r="183" fill="#205746"/><g class="wire" stroke="#bceacb"><path d="M79 112v131q0 26 26 26h243q24 0 24 24v45M323 85h34q15 0 15 15v126M78 320v30q0 15 15 15h160"/><circle cx="253" cy="365" r="5"/><circle cx="323" cy="85" r="5"/></g><use href="#screen" x="92" y="73" width="274" height="274"/><use href="#ticket" x="9" y="8" width="129" height="129" transform="rotate(-10 74 73)"/><use href="#talk" x="294" y="252" width="146" height="146"/></svg></section></article>
+
+<article id="cykl" class="wide"><header>Pełny cykl</header><section><h2>Ty dajesz analizę. <em>Resztę prowadzi agent.</em></h2>
+<svg class="figure" viewBox="0 0 1000 310" role="img" aria-label="Klient dostarcza analizę biznesową. Agent tworzy zadanie, dyskutuje z analitykiem, pisze kod i testy, wydaje i monitoruje. Cały cykl odbywa się w ramie nadzoru inżyniera, z człowiekiem w pętli.">
+<rect x="6" y="0" width="156" height="200" rx="18" fill="#bceacb"/>
+<rect x="176" y="0" width="818" height="306" rx="20" fill="#eef3ee" stroke="#103d31" stroke-width="2"/>
+<path d="M176 246h818v40q0 20-20 20H196q-20 0-20-20Z" fill="#103d31"/>
+<use href="#book" x="34" y="14" width="100" height="100"/><use href="#ticket" x="196" y="14" width="100" height="100"/><use href="#talk" x="361" y="14" width="100" height="100"/><use href="#screen" x="526" y="14" width="100" height="100"/><use href="#box" x="691" y="14" width="100" height="100"/><use href="#pulse" x="856" y="14" width="100" height="100"/>
+<use href="#link" x="142" y="56" width="40" height="18"/><use href="#link" x="309" y="56" width="40" height="18"/><use href="#link" x="474" y="56" width="40" height="18"/><use href="#link" x="639" y="56" width="40" height="18"/><use href="#link" x="804" y="56" width="40" height="18"/>
+<text x="84" y="150">Analiza</text><text x="84" y="176" class="minor">biznesowa</text>
+<text x="246" y="150">Zadanie</text><text x="411" y="150">Dyskusja</text><text x="411" y="176" class="minor">z analitykiem</text><text x="576" y="150">Kod i testy</text><text x="741" y="150">Wydanie</text><text x="906" y="150">Monitoring</text>
+<path class="return" d="M200 196v12h760v-12"/><text x="580" y="234">Agent AI prowadzi cały cykl</text>
+<text x="84" y="236">Ty</text>
+<text x="585" y="284" style="fill:#fffdf6">Inżynier: nadzór i human in the loop przez cały cykl</text></svg>
+</section><footer></footer></article>
+
+<article id="bramki" class="mint wide"><header>Pętla wymagań</header><section><h2>Agent dyskutuje <em>z Twoim analitykiem</em></h2>
+<svg class="figure" viewBox="0 0 1000 320" role="img" aria-label="Agent tworzy zadanie, pyta analityka w Teams lub w zgłoszeniu i aktualizuje swoje instrukcje na podstawie odpowiedzi."><use href="#ticket" x="58" y="12" width="140" height="140"/><use href="#talk" x="430" y="12" width="140" height="140"/><use href="#person" x="802" y="12" width="140" height="140"/><use href="#link" x="260" y="72" width="110" height="22"/><use href="#link" x="636" y="72" width="110" height="22"/><text x="128" y="194">Zadanie agenta</text><text x="500" y="194">Pytanie w Teams</text><text x="872" y="194">Twój analityk</text><path class="return" d="M872 217v25q0 28-28 28H156q-28 0-28-28v-25m-8 9 8-9 8 9"/><rect x="250" y="250" width="500" height="40" fill="#bceacb"/><text x="500" y="278">Odpowiedź aktualizuje instrukcje agenta</text></svg>
+</section><footer></footer></article>
+
+<article id="inzynier" class="wide"><header>Inżynier nadzorujący</header><section><h2>Agent pracuje <em>na płaszczyźnie inżyniera</em></h2>
+<svg class="figure" viewBox="0 0 1000 300" role="img" aria-label="Inżynier jest płaszczyzną, na której pracuje agent. CopilotScope to brama jakości wykrywająca pętle, halucynacje i błędy.">
+<g class="art"><path class="solid" d="M70 222h860l-46 72H116Z"/></g>
+<text x="500" y="266" style="fill:#fffdf6">Inżynier · wykonanie, nadzór, odpowiedzialność</text>
+<use href="#screen" x="420" y="30" width="170" height="170"/>
+<g class="wire" stroke-dasharray="6 7"><path d="M272 62h132M272 122h132M272 182h132"/><path d="M606 112h118"/></g>
+<g fill="#fffdf6" stroke="#103d31" stroke-width="2"><rect x="70" y="40" width="200" height="44" rx="22"/><rect x="70" y="100" width="200" height="44" rx="22"/><rect x="70" y="160" width="200" height="44" rx="22"/></g>
+<text x="170" y="70">Pętle</text><text x="170" y="130">Halucynacje</text><text x="170" y="190">Błędy</text>
+<rect x="728" y="0" width="210" height="212" rx="18" fill="#ffdfca" stroke="#ec6538" stroke-width="2.5" stroke-dasharray="8 6"/>
+<use href="#pulse" x="773" y="8" width="120" height="120"/><text x="833" y="160">Brama jakości</text><text x="833" y="190" class="minor">CopilotScope</text></svg>
+<p class="caption">Innowacyjne podejście: bramę jakości dostosowujemy do Twojego projektu w trakcie współpracy.</p>
+</section><footer></footer></article>
+
+<article id="testy" class="dark"><header>Bramka jakości</header>
+<section class="split"><div><h2>Testy decydują,<br><em>czy zadanie jest gotowe.</em></h2><p>Od unit testów po E2E, np. Playwright.</p></div>
+<svg viewBox="0 0 460 400" role="img" aria-label="Piramida testów: unit, integracyjne i E2E"><circle cx="226" cy="210" r="185" fill="#205746"/>
+<g class="art"><path class="orange" d="M180 100h100l30 75H150Z"/><path class="green" d="M145 187h170l30 75H115Z"/><path class="white" d="M110 274h240l30 75H80Z"/>
+<circle class="green" cx="370" cy="104" r="44"/><path stroke-width="8" d="M350 104l14 14 26-30"/></g>
+<text x="230" y="147" style="fill:#fffdf6">E2E</text><text x="230" y="234" style="fill:#103d31">Integracyjne</text><text x="230" y="321" style="fill:#103d31">Unit</text></svg></section><footer></footer></article>
+
 <article id="workflow-2" class="wide"><header>Przegląd kodu</header><section><h2>Pull request to <em>etap kontroli</em></h2>
-<svg class="figure" viewBox="0 0 1000 320" role="img" aria-label="Przegląd, poprawki, ponowne testy i powrót do przeglądu przed odbiorem."><use href="#pr" x="28" y="65" width="138" height="138"/><use href="#screen" x="433" y="0" width="114" height="114"/><use href="#ticket" x="433" y="168" width="114" height="114"/><use href="#person" x="826" y="65" width="138" height="138"/><path class="return" d="M146 80Q180 42 220 42H414l-9-8m9 8-9 8M430 221H234Q170 221 159 181l-4 11m4-11 11 5"/><path class="wire" d="M559 57h35q15 0 15 15v130q0 18-18 18h-32l9-8m-9 8 9 8M627 136h175l-9-8m9 8-9 8"/><text x="100" y="241">Przegląd</text><text x="490" y="143">Poprawki</text><text x="490" y="311">Testy lokalne</text><text x="893" y="241">Twój odbiór</text><text class="minor" x="293" y="30">Uwagi</text><text class="minor" x="301" y="254">Ponowny przegląd</text><text class="minor" x="712" y="114">Po akceptacji</text></svg>
-  </section><footer></footer></article>
-<article id="wydanie" class="dark"><header>Po Twojej zgodzie</header><section class="split"><div><h2>Wdrażamy.<br><em>Obserwujemy.</em></h2><p>Po statusie Done nadal sprawdzamy działanie aplikacji.</p></div>
-<svg viewBox="0 0 450 390" aria-hidden="true"><circle cx="222" cy="180" r="165" fill="#205746"/><use href="#pulse" x="100" y="40" width="250" height="250"/><path class="return" d="M394 160v113q0 56-56 56H115q-56 0-56-56V160l-8 9m8-9 8 9"/><text x="225" y="370">Powrót do zgłoszenia</text></svg></section><footer></footer></article>
+<svg class="figure" viewBox="0 0 1000 320" role="img" aria-label="Pull request z przeglądem inżyniera, poprawki, ponowne testy i powrót do pull requesta przed akceptacją."><rect x="6" y="52" width="188" height="230" rx="18" fill="#bceacb"/><use href="#pr" x="31" y="65" width="138" height="138"/><use href="#screen" x="433" y="0" width="114" height="114"/><use href="#ticket" x="433" y="168" width="114" height="114"/><use href="#person" x="826" y="65" width="138" height="138"/><path class="return" d="M146 80Q180 42 220 42H414l-9-8m9 8-9 8M430 221H234Q170 221 159 181l-4 11m4-11 11 5"/><path class="wire" d="M559 57h35q15 0 15 15v130q0 18-18 18h-32l9-8m-9 8 9 8M627 136h175l-9-8m9 8-9 8"/><text x="100" y="236">Pull request</text><text x="100" y="264" class="minor">przegląd inżyniera</text><text x="490" y="143">Poprawki</text><text x="490" y="311">Testy</text><text x="893" y="241">Akceptacja</text><text class="minor" x="293" y="30">Uwagi</text><text class="minor" x="301" y="254">Ponowny przegląd</text><text class="minor" x="712" y="114">Testy zielone</text></svg>
+</section><footer></footer></article>
+
+<article id="bramki-wydania" class="mint wide"><header>Wydanie</header><section><h2>Testy wydaje agent. <em>Produkcję zatwierdza człowiek.</em></h2>
+<svg class="figure" viewBox="0 0 1000 270" role="img" aria-label="Po zielonych testach agent wydaje wersję testową. Wydanie produkcyjne zatwierdza człowiek."><use href="#ticket" x="80" y="10" width="140" height="140"/><use href="#link" x="262" y="70" width="110" height="22"/><use href="#box" x="430" y="10" width="140" height="140"/><use href="#link" x="628" y="70" width="110" height="22"/><use href="#person" x="780" y="10" width="140" height="140"/>
+<text x="150" y="196">Testy zielone</text><text x="500" y="196">Wydanie testowe</text><text x="850" y="196">Produkcja</text><text x="500" y="230" class="minor">decyzja agenta</text><text x="850" y="230" class="minor">decyzja człowieka</text></svg>
+</section><footer></footer></article>
+
+<article id="wydanie" class="dark"><header>Po wdrożeniu</header><section class="split"><div><h2>Monitorujemy<br><em>naszą zmianę.</em></h2><p>Inne błędy naprawiamy na Twoje życzenie.</p></div>
+<svg viewBox="0 0 450 390" aria-hidden="true"><circle cx="222" cy="180" r="165" fill="#205746"/><use href="#pulse" x="100" y="40" width="250" height="250"/><path class="return" d="M394 160v113q0 56-56 56H115q-56 0-56-56V160l-8 9m8-9 8 9"/><text x="225" y="370">Regresja wraca do zadania</text></svg></section><footer></footer></article>
+
 <article id="odpowiedzialnosc" class="peach"><header>Konrad Cinkusz · Inżynier nadzorujący</header>
-<section class="split"><div><h2>Za pracę agenta<br><em>odpowiadam ja.</em></h2><p>Nasze błędy poprawiamy w ramach abonamentu.</p></div>
+<section class="split"><div><h2>Za pracę agenta<br><em>odpowiadam ja.</em></h2><p>Umowa z ubezpieczoną firmą, w ustalonym zakresie.</p></div>
 <svg viewBox="0 0 460 400" role="img" aria-label="Inżynier odpowiada za dostarczoną zmianę"><g class="art"><circle cx="227" cy="194" r="180" fill="#ffc19f" stroke="none"/>
 <path class="solid" d="M230 32Q158 86 82 88v84q0 135 148 204 148-69 148-204V88Q302 86 230 32Z"/>
 <path class="white" d="M230 57q-65 47-125 50v65q0 119 125 178 125-59 125-178v-65q-60-3-125-50Z"/>
 <circle class="green" cx="230" cy="193" r="91"/><circle class="white" cx="230" cy="164" r="31"/><path class="white" d="M161 251q12-43 69-43t69 43q-69 67-138 0Z"/>
 <circle class="orange" cx="339" cy="269" r="56"/><path stroke="white" stroke-width="10" d="M312 269l19 18 36-42"/></g></svg></section><footer></footer></article>
-<article id="dostep" class="wide"><header>Bezpieczeństwo pilotażu</header><section><h2>Osobna maszyna <em>dla agenta</em></h2>
-<svg class="figure" viewBox="0 0 1000 315" role="img" aria-label="Hermes Agent w Inference Polska łączy się przez VPN i MCP z systemami klienta. Do Anthropic API trafiają tylko uzgodnione dane."><rect x="3" y="14" width="310" height="282" rx="20" fill="#e2ece4"/><use href="#screen" x="79" y="31" width="158" height="158"/><text x="158" y="225">Hermes Agent</text><text x="158" y="258" class="minor">Inference Polska</text><path class="wire" d="M313 155h60q22 0 22-22V98q0-24 24-24h212l-8-8m8 8-8 8"/><path class="return" d="M373 155q22 0 22 22v35q0 24 24 24h212l-8-8m8 8-8 8"/><text x="513" y="54">VPN + MCP</text><text x="513" y="215" class="minor">Uzgodnione dane</text><use href="#pr" x="647" y="21" width="104" height="104"/><use href="#talk" x="647" y="186" width="104" height="104"/><text x="877" y="68">Twoje systemy</text><text x="877" y="99" class="minor">Jira · Git · CI/CD</text><text x="877" y="245">Anthropic API</text></svg>
-<p>Twoje IT ustala dostęp. Agent nie ma uprawnień produkcyjnych.</p></section><footer></footer></article>
-<article id="dla-klienta"><header>Pilotaż</header><section><h2>Co widzisz <em>po swojej stronie?</em></h2>
-<svg class="figure" viewBox="0 0 1000 283" role="img" aria-label="Czat w Teams, panel tylko do odczytu i kontakt z inżynierem."><path class="wire" opacity=".3" d="M327 16v242M673 16v242"/><use href="#talk" x="83" y="20" width="146" height="146"/><use href="#pulse" x="427" y="20" width="146" height="146"/><use href="#person" x="771" y="20" width="146" height="146"/><text x="156" y="215">Teams</text><text x="500" y="215">Panel telemetrii</text><text x="844" y="215">Inżynier</text><text class="minor" x="156" y="249">Zadania i pytania</text><text class="minor" x="500" y="249">Testy, PR i wdrożenia</text><text class="minor" x="844" y="249">Wsparcie i eskalacja</text></svg>
-<p>Panel tylko do odczytu. Tylko Twój projekt.</p></section><footer></footer></article>
-<article id="autonomia" class="mint"><header>Opcjonalnie · po pilotażu</header><section><h2>Agent uczy się <em>Twojej firmy</em></h2>
-<svg class="figure" viewBox="0 0 1000 230" role="img" aria-label="Uwaga inżyniera staje się regułą i testem stosowanym w kolejnych zadaniach."><use href="#talk" x="90" y="8" width="142" height="142"/><use href="#link" x="280" y="70" width="100" height="20"/><use href="#book" x="429" y="8" width="142" height="142"/><use href="#link" x="620" y="70" width="100" height="20"/><use href="#ticket" x="768" y="8" width="142" height="142"/><text x="161" y="198">Uwaga inżyniera</text><text x="500" y="198">Reguła i test</text><text x="839" y="198">Kolejne zadanie</text></svg>
-<p>Cel: automatyzacja 100% uzgodnionych, powtarzalnych zadań.</p></section><footer></footer></article>
-<article id="przejecie" class="dark"><header>Opcja po osiągnięciu celu</header><section class="split">
-<div><h2>Możesz przejąć<br><em>stanowisko.</em></h2><p>Agent i środowisko wykonawcze</p><p class="handover"><strong>3×</strong> miesięczny abonament<br>Proponowana opłata</p></div>
+
+<article id="dostep" class="wide"><header>Izolowane stanowisko</header><section><h2>Zamknięte środowisko <em>dla Twojego projektu</em></h2>
+<svg class="figure" viewBox="0 0 1000 315" role="img" aria-label="Izolowane Ubuntu z Hermes Agent i pakietami Twojego projektu, np. .NET 10. Opcjonalnie agent używa tożsamości dodanej w Twoim Entra ID. Łączy się przez VPN i MCP z Twoimi systemami. Do Anthropic API trafiają tylko uzgodnione dane."><rect x="3" y="6" width="330" height="304" rx="20" fill="#e2ece4"/><use href="#screen" x="94" y="16" width="150" height="150"/><circle cx="246" cy="40" r="24" fill="#ec6538"/><g class="wire" stroke="#fffdf6" stroke-width="3"><rect x="236" y="38" width="20" height="15" rx="2"/><path d="M240 38v-5a6 6 0 0 1 12 0v5"/></g><text x="168" y="196">Ubuntu · Hermes Agent</text><text x="168" y="232" class="minor" style="font-size:18px">Opcja: tożsamość w Twoim Entra</text><text x="168" y="266" class="minor" style="font-size:18px">Pakiety projektu, np. .NET 10</text><path class="wire" d="M333 155h40q22 0 22-22V98q0-24 24-24h212l-8-8m8 8-8 8"/><path class="return" d="M373 155q22 0 22 22v35q0 24 24 24h212l-8-8m8 8-8 8"/><text x="513" y="54">VPN + MCP</text><text x="513" y="215" class="minor">Uzgodnione dane</text><use href="#pr" x="647" y="21" width="104" height="104"/><use href="#talk" x="647" y="186" width="104" height="104"/><text x="877" y="68">Twoje systemy</text><text x="877" y="99" class="minor">Jira · Git · CI/CD</text><text x="877" y="245">Anthropic API</text></svg>
+</section><footer></footer></article>
+
+<article id="dla-klienta"><header>Kontakt</header><section><h2>Co widzisz <em>po swojej stronie?</em></h2>
+<svg class="figure" viewBox="0 0 1000 283" role="img" aria-label="Agent w Teams w uzgodnionych godzinach, panel tylko do odczytu i stałe sloty z inżynierem."><path class="wire" opacity=".3" d="M327 16v242M673 16v242"/><use href="#talk" x="83" y="20" width="146" height="146"/><use href="#pulse" x="427" y="20" width="146" height="146"/><use href="#person" x="771" y="20" width="146" height="146"/><text x="156" y="215">Agent w Teams</text><text x="500" y="215">Panel telemetrii</text><text x="844" y="215">Inżynier</text><text class="minor" x="156" y="249">np. pon.–pt. 8–16</text><text class="minor" x="500" y="249">Testy, PR i wdrożenia</text><text class="minor" x="844" y="249">Sloty, np. wt. i czw. 10–12</text></svg>
+<p>Agent 24/7 tylko w pakiecie Enterprise.</p></section><footer></footer></article>
+
+<article id="autonomia" class="mint"><header>Opcja na życzenie</header><section><h2>Agent uczy się <em>Twojej firmy</em></h2>
+<svg class="figure" viewBox="0 0 1000 230" role="img" aria-label="Przebieg pracy Hermes Agent zamienia się w spis reguł, który z czasem odpowiada roli potrzebnej Twojej firmie."><use href="#screen" x="90" y="8" width="142" height="142"/><use href="#link" x="280" y="70" width="100" height="20"/><use href="#book" x="429" y="8" width="142" height="142"/><use href="#link" x="620" y="70" width="100" height="20"/><use href="#person" x="768" y="8" width="142" height="142"/><text x="161" y="198">Reakcje na błędy</text><text x="500" y="198">Spis reguł</text><text x="839" y="198">Rola w Twojej firmie</text></svg>
+<p>W izolowanym środowisku, tylko dla Ciebie.</p></section><footer></footer></article>
+
+<article id="przejecie" class="dark"><header>Po zakończeniu umowy</header><section class="split">
+<div><h2>Możesz wykupić<br><em>stanowisko.</em></h2><p>Po zakończeniu umowy i osiągnięciu pełnej automatyzacji.</p><p>Cenę ustalamy indywidualnie.</p></div>
 <svg viewBox="0 0 460 400" role="img" aria-label="Przekazanie agenta z maszyną wirtualną lub fizyczną"><circle cx="226" cy="196" r="178" fill="#205746"/><use href="#box" x="68" y="49" width="306" height="306"/>
 <g class="art" transform="translate(302 255) rotate(-35)"><path class="orange" d="M0-19h129v41h-28V8H82v14H57V9H0Z"/><circle r="52" class="orange"/><circle cx="-14" r="16" class="solid"/></g></svg></section><footer></footer></article>
+
 <article id="pakiety"><header>Abonament B2B · netto / miesiąc</header><section><h2>Zakres <em>i cena</em></h2><div class="rows">
-<div><b><svg class="price-art" aria-hidden="true"><use href="#ticket"/></svg>Maintenance</b><span>Poprawki i testy</span><strong>5 900 zł</strong></div>
-<div><b><svg class="price-art" aria-hidden="true"><use href="#screen"/></svg>Engineering</b><span>Funkcje i integracje .NET</span><strong>9 900 zł</strong></div>
-<div><b><svg class="price-art" aria-hidden="true"><use href="#pr"/></svg>Dedicated</b><span>Priorytet i praca równoległa</span><strong>14 900 zł</strong></div>
-<div><b><svg class="price-art" aria-hidden="true"><use href="#person"/></svg>Enterprise</b><span>Bezpieczeństwo i SLA</span><strong>Wycena indywidualna</strong></div></div>
-<p class="caption">Maintenance: w cenie szacowane 500 USD miesięcznie na API. W pozostałych pakietach API osobno.</p></section><footer></footer></article>
-<article id="pilot" class="dark"><header>Płatny pilotaż</header><section class="split"><div><h2>Jeden moduł.<br><em>Dwa tygodnie.</em></h2><p>Konrad Cinkusz<br><a href="mailto:{{EMAIL_KONTAKT}}">{{EMAIL_KONTAKT}}</a></p><p><a class="accent" href="https://calendar.app.google/HVZyAXuq3Zz44hgc6">Umów bezpłatną rozmowę ↗</a></p></div>
+<div><b><svg class="price-art" aria-hidden="true"><use href="#ticket"/></svg>Maintenance</b><span>1 zadanie utrzymaniowe naraz</span><strong>5 900 zł</strong></div>
+<div><b><svg class="price-art" aria-hidden="true"><use href="#screen"/></svg>Engineering</b><span>1 zadanie rozwojowe lub utrzymaniowe naraz</span><strong>9 900 zł</strong></div>
+<div><b><svg class="price-art" aria-hidden="true"><use href="#pr"/></svg>Dedicated</b><span>2 zadania naraz · priorytetowy dostęp inżyniera</span><strong>14 900 zł</strong></div>
+<div><b><svg class="price-art" aria-hidden="true"><use href="#person"/></svg>Enterprise</b><span>Wiele zadań naraz · inżynier na wyłączność · agent 24/7</span><strong>Wycena indywidualna</strong></div></div>
+<p class="caption">Maintenance i Engineering: w cenie szacowane 500 USD miesięcznie na API.</p></section><footer></footer></article>
+
+<article id="pilot" class="dark"><header>Jak zacząć</header><section class="split"><div><h2>Dwa tygodnie<br><em>na Twoim zadaniu.</em></h2><p>Płatny pilotaż przed abonamentem.</p><p>Konrad Cinkusz<br><a href="mailto:{{EMAIL_KONTAKT}}">{{EMAIL_KONTAKT}}</a></p><p><a class="accent" href="https://calendar.app.google/HVZyAXuq3Zz44hgc6">Umów bezpłatną rozmowę ↗</a></p></div>
 <svg viewBox="0 0 440 380" aria-hidden="true"><g class="art"><rect x="50" y="65" width="335" height="277" rx="24" class="green" transform="rotate(-7 218 204)"/><rect x="53" y="46" width="335" height="277" rx="24" class="white"/><path d="M54 110h332M120 28v42m200-42v42" stroke-width="9"/><g fill="#bceacb" stroke="none"><rect x="80" y="140" width="280" height="52" rx="26"/><rect x="80" y="212" width="280" height="52" rx="26"/></g><path stroke-width="19" stroke-dasharray=".1 40" d="M100 166h242M100 238h242"/></g><use href="#ticket" x="284" y="205" width="152" height="152"/></svg></section><footer></footer></article>
 </main>
 <progress aria-label="Postęp prezentacji"></progress>
@@ -117,12 +150,14 @@ article:not([hidden]) section{animation:appear .32s ease-out}
 const slides=[...document.querySelectorAll('article')],prev=document.querySelector('#prev'),next=document.querySelector('#next'),bar=document.querySelector('progress');
 // Reuse the artwork in a vertical reading order on portrait screens.
 const portrait={
- mapa:['Ty ustalasz cel','Agent pisze kod i testy','Inżynier sprawdza zmianę','Ty zatwierdzasz wydanie'],
- bramki:['Analiza zadania','Pytanie do Twojego analityka','Odpowiedź wraca do analizy'],
- 'workflow-2':['Przegląd kodu','Poprawki agenta','Testy i ponowny przegląd','Twój odbiór'],
- dostep:['Hermes Agent w Inference Polska','VPN i MCP do Twoich systemów','Uzgodnione dane do Anthropic API'],
- 'dla-klienta':['Teams: zadania i pytania','Panel: testy, PR i wdrożenia','Inżynier: wsparcie i eskalacja'],
- autonomia:['Uwaga inżyniera','Reguła i test','Zastosowanie w kolejnym zadaniu']
+ cykl:['Ty: analiza biznesowa','Agent: zadanie','Agent: dyskusja z analitykiem','Agent: kod i testy','Agent: wydanie','Agent: monitoring, inżynier nadzoruje cały cykl'],
+ bramki:['Zadanie agenta','Pytanie w Teams','Odpowiedź aktualizuje instrukcje agenta'],
+ inzynier:['Agent na płaszczyźnie inżyniera','Brama jakości: CopilotScope'],
+ 'workflow-2':['Pull request: przegląd inżyniera','Poprawki agenta','Testy i ponowny przegląd','Akceptacja'],
+ 'bramki-wydania':['Testy zielone','Wydanie testowe: decyzja agenta','Produkcja: decyzja człowieka'],
+ dostep:['Ubuntu, Hermes, pakiety projektu (np. .NET 10)','VPN i MCP do Twoich systemów','Uzgodnione dane do Anthropic API'],
+ 'dla-klienta':['Agent w Teams w uzgodnionych godzinach','Panel: testy, PR i wdrożenia','Inżynier: stałe sloty'],
+ autonomia:['Reakcje na błędy','Spis reguł','Rola w Twojej firmie']
 };
 for(const figure of document.querySelectorAll('.figure')){
  const list=document.createElement('ol');list.className='mobile';
