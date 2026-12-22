@@ -27,9 +27,41 @@ h2{font-size:5.7cqw;line-height:1.04}.split h2{font-size:6.25cqw}
 .price-art{width:3.4cqw;height:3.4cqw;flex:none}.rows b{display:flex;align-items:center;gap:1.25cqw}
 .rows div{padding:1cqw 0}.rows strong{font-variant-numeric:tabular-nums}
 .handover{display:flex;align-items:center;gap:1.4cqw}.handover strong{font:normal 6cqw Georgia,serif;letter-spacing:-.05em}
-article:not([hidden]) section{animation:appear .32s ease-out}
-@keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce),print{article:not([hidden]) section{animation:none}}
+/* Motion: only when JS added html.motion (respects reduced motion; print stays static). */
+html.motion article.play{animation:slide-in .55s cubic-bezier(.2,.7,.2,1) backwards}
+html.motion article.play>header,html.motion article.play>footer{animation:fade .6s .15s backwards}
+html.motion article.play section>h1,html.motion article.play section>h2,html.motion article.play .split>div>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+html.motion article.play .split>div>*:nth-child(2){animation-delay:.14s}html.motion article.play .split>div>*:nth-child(3){animation-delay:.26s}html.motion article.play .split>div>*:nth-child(4){animation-delay:.38s}
+html.motion article.play section>p,html.motion article.play section>.caption{animation:rise .7s 1.25s cubic-bezier(.2,.7,.2,1) backwards}
+html.motion article.play section svg>*{animation:pop .6s var(--d,.3s) cubic-bezier(.2,.8,.25,1.25) backwards;transform-box:fill-box;transform-origin:center}
+html.motion article.play section svg>.fx-fade{animation-name:fade}
+html.motion article.play section svg>use[href="#link"]{animation-name:grow;transform-origin:left center}
+html.motion article.play section svg>path.fx-draw{stroke-dasharray:1;animation:draw .9s var(--d,.3s) ease-in-out backwards}
+html.motion article.play section svg>path.return.fx-draw{animation:draw .9s var(--d,.3s) ease-in-out backwards,flow 1.8s calc(var(--d,.3s) + 1s) linear infinite}
+html.motion article.play .split>svg{animation:float 7s 1.6s ease-in-out infinite}
+html.motion article.play .rows>div{animation:slide-row .6s cubic-bezier(.2,.7,.2,1) backwards}
+html.motion article.play .rows>div:nth-child(1){animation-delay:.35s}html.motion article.play .rows>div:nth-child(2){animation-delay:.5s}html.motion article.play .rows>div:nth-child(3){animation-delay:.65s}html.motion article.play .rows>div:nth-child(4){animation-delay:.8s}
+html.motion article.play .mobile li{animation:rise .6s backwards}html.motion article.play .mobile li:nth-child(2){animation-delay:.15s}html.motion article.play .mobile li:nth-child(3){animation-delay:.3s}html.motion article.play .mobile li:nth-child(4){animation-delay:.45s}html.motion article.play .mobile li:nth-child(5){animation-delay:.6s}html.motion article.play .mobile li:nth-child(6){animation-delay:.75s}
+html.motion article.play .frame-glow{animation:pop .6s .2s backwards,glow 3.2s 2.2s ease-in-out infinite}
+html.motion article.play .ring{animation:fade .6s var(--d,.3s) backwards,march 1.2s calc(var(--d,.3s) + .6s) linear infinite}
+html.motion .beat{stroke-dasharray:1 .15;stroke-dashoffset:1.15;animation:beat 2.6s linear infinite}
+html.motion .blink{animation:blink 1.1s steps(2,start) infinite}
+html.motion section svg>use:not([href="#link"]):not([transform]){transition:transform .25s ease;cursor:pointer}
+html.motion section svg>use:not([href="#link"]):not([transform]):hover{transform:scale(1.07)}
+@keyframes slide-in{from{opacity:0;transform:translateX(calc(var(--dir,1)*2.5%))}}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.9)}}
+@keyframes grow{from{opacity:0;transform:scaleX(0)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes flow{from{stroke-dasharray:.035 .02;stroke-dashoffset:0}to{stroke-dasharray:.035 .02;stroke-dashoffset:-.055}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes slide-row{from{opacity:0;transform:translateX(-24px)}}
+@keyframes glow{50%{stroke:#ec6538;stroke-width:4}}
+@keyframes march{to{stroke-dashoffset:-28}}
+@keyframes beat{to{stroke-dashoffset:0}}
+@keyframes blink{50%{opacity:0}}
+@media print{html.motion *{animation:none!important}}
 @media screen and (max-aspect-ratio:1/1){
  header,footer{font-size:2.4cqw}h2,.split h2{font-size:9cqw}.split svg{width:min(78vw,38vh)}
  .figure,.wide .figure{display:none}.mobile{display:grid;list-style:none;padding:0;gap:3vw;margin:6vw 0 0}
@@ -62,7 +94,7 @@ article:not([hidden]) section{animation:appear .32s ease-out}
 <article id="cykl" class="wide"><header>Pełny cykl</header><section><h2>Ty dajesz analizę. <em>Resztę prowadzi agent.</em></h2>
 <svg class="figure" viewBox="0 0 1000 310" role="img" aria-label="Klient dostarcza analizę biznesową. Agent tworzy zadanie, dyskutuje z analitykiem, pisze kod i testy, wydaje i monitoruje. Cały cykl odbywa się w ramie nadzoru inżyniera, z człowiekiem w pętli.">
 <rect x="6" y="0" width="156" height="200" rx="18" fill="#bceacb"/>
-<rect x="176" y="0" width="818" height="306" rx="20" fill="#eef3ee" stroke="#103d31" stroke-width="2"/>
+<rect class="frame-glow" x="176" y="0" width="818" height="306" rx="20" fill="#eef3ee" stroke="#103d31" stroke-width="2"/>
 <path d="M176 246h818v40q0 20-20 20H196q-20 0-20-20Z" fill="#103d31"/>
 <use href="#book" x="34" y="14" width="100" height="100"/><use href="#ticket" x="196" y="14" width="100" height="100"/><use href="#talk" x="361" y="14" width="100" height="100"/><use href="#screen" x="526" y="14" width="100" height="100"/><use href="#box" x="691" y="14" width="100" height="100"/><use href="#pulse" x="856" y="14" width="100" height="100"/>
 <use href="#link" x="142" y="56" width="40" height="18"/><use href="#link" x="309" y="56" width="40" height="18"/><use href="#link" x="474" y="56" width="40" height="18"/><use href="#link" x="639" y="56" width="40" height="18"/><use href="#link" x="804" y="56" width="40" height="18"/>
@@ -85,7 +117,7 @@ article:not([hidden]) section{animation:appear .32s ease-out}
 <g class="wire" stroke-dasharray="6 7"><path d="M272 62h132M272 122h132M272 182h132"/><path d="M606 112h118"/></g>
 <g fill="#fffdf6" stroke="#103d31" stroke-width="2"><rect x="70" y="40" width="200" height="44" rx="22"/><rect x="70" y="100" width="200" height="44" rx="22"/><rect x="70" y="160" width="200" height="44" rx="22"/></g>
 <text x="170" y="70">Pętle</text><text x="170" y="130">Halucynacje</text><text x="170" y="190">Błędy</text>
-<rect x="728" y="0" width="210" height="212" rx="18" fill="#ffdfca" stroke="#ec6538" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect class="ring" x="728" y="0" width="210" height="212" rx="18" fill="#ffdfca" stroke="#ec6538" stroke-width="2.5" stroke-dasharray="8 6"/>
 <use href="#pulse" x="773" y="8" width="120" height="120"/><text x="833" y="160">Brama jakości</text><text x="833" y="190" class="minor">CopilotScope</text></svg>
 <p class="caption">Innowacyjne podejście: bramę jakości dostosowujemy do Twojego projektu w trakcie współpracy.</p>
 </section><footer></footer></article>
@@ -173,9 +205,33 @@ for(const figure of document.querySelectorAll('.figure')){
 slides.forEach((s,i)=>{const f=s.querySelector('footer');if(f)f.dataset.num=String(i+1).padStart(2,'0')});
 const key='inference.managed.slide';let current=0;
 bar.max=slides.length;
+// Animated entrance: stagger every piece of artwork in reading order and redraw arrows.
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.toggle('motion',motion);
+document.querySelectorAll('#pulse path[stroke="#ec6538"]').forEach(p=>{p.setAttribute('pathLength','1');p.classList.add('beat')});
+document.querySelectorAll('#screen path[stroke="#ff885b"]').forEach(p=>p.classList.add('blink'));
+function stage(slide){
+ if(!motion)return;
+ slide.classList.remove('play');
+ slide.querySelectorAll('section svg').forEach(svg=>{
+  const vb=svg.viewBox.baseVal;if(!vb||!vb.width)return;
+  const W=vb.width,H=vb.height,figure=svg.classList.contains('figure');
+  for(const el of svg.children){
+   let b;try{b=el.getBBox()}catch{continue}
+   const d=figure?.25+b.x/W*1.3+b.y/H*.2:.3+b.y/H*.7+b.x/W*.2;
+   if(!el.style.getPropertyValue('--d'))el.style.setProperty('--d',d.toFixed(2)+'s');
+   if(el.hasAttribute('transform'))el.classList.add('fx-fade');
+   else if(el.matches('path.return,path.wire')&&!el.hasAttribute('stroke-dasharray')){el.setAttribute('pathLength','1');el.classList.add('fx-draw')}
+  }
+ });
+ void slide.offsetWidth;slide.classList.add('play');
+}
 function show(index){
+ const before=current;
  current=Math.min(slides.length-1,Math.max(0,index));
- slides.forEach((s,i)=>s.hidden=i!==current);
+ document.documentElement.style.setProperty('--dir',current<before?-1:1);
+ slides.forEach((s,i)=>{s.hidden=i!==current;if(i!==current)s.classList.remove('play')});
+ stage(slides[current]);
  document.querySelector('output').textContent=`${current+1} / ${slides.length}`;
  bar.value=current+1;prev.disabled=!current;next.disabled=current===slides.length-1;
  try{localStorage.setItem(key,slides[current].id)}catch{}
@@ -191,9 +247,11 @@ full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.d
 document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?'Zakończ':'Pełny ekran');
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='r'||e.key==='R'){stage(slides[current]);return}
  const target={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:slides.length-1};
  if(Object.hasOwn(target,e.key)){e.preventDefault();show(target[e.key])}
 });
+document.querySelector('main').addEventListener('click',e=>{if(e.target.closest('section svg'))stage(slides[current])});
 let start;
 document.addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true});
 document.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=start.clientX-t.clientX;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(start.clientY-t.clientY))show(current+Math.sign(dx));start=null});
