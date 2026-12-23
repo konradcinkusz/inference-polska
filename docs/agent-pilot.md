@@ -6,7 +6,7 @@ Strona statyczna nie odbiera wiadomości. Kod wykonawczy należy do osobnego, pr
 
 Managed AI Software Engineering obejmuje realizację zadania od analizy po obserwację wdrożonej aplikacji. Klient ustala priorytety, kryteria odbioru i zatwierdza wydanie. Inżynier Inference Polska nadzoruje agentów, scala i wdraża zaakceptowaną wersję z imiennego konta. Agenci nie zatwierdzają własnych zmian.
 
-Klient dostarcza analizę biznesową. Agent prowadzi dalszy cykl: tworzy zadanie, dyskutuje z analitykiem, pisze kod i brakujące testy (od unit po E2E), przygotowuje zmianę do wersji testowej i monitoruje skutki zmiany. Wersję testową wydaje inżynier po sprawdzeniu kodu i zielonych testów; wydanie produkcyjne zatwierdza klient. Inżynier odpowiada za wykonanie agenta i nadzór (m.in. CopilotScope: pętle, halucynacje, błędy). Umowę podpisuje ubezpieczona firma, która przejmuje odpowiedzialność w ustalonym zakresie; błędy wynikające z naszej zmiany poprawiamy w ramach abonamentu, inne na życzenie klienta.
+Klient dostarcza analizę biznesową. Agent prowadzi dalszy cykl: tworzy zadanie, dyskutuje z analitykiem, pisze kod i brakujące testy (od unit po E2E), przygotowuje zmianę do wersji testowej i monitoruje skutki zmiany. Wersję testową wydaje inżynier po sprawdzeniu kodu i zielonych testów; wydanie produkcyjne zatwierdza klient. Inżynier odpowiada za wykonanie agenta i nadzór (m.in. CopilotScope: pętle, halucynacje, błędy). Konrad Cinkusz bierze pełną odpowiedzialność za zmiany dostarczone przez agenta; błędy wynikające z naszej zmiany poprawiamy w ramach abonamentu, inne na życzenie klienta.
 
 ## 2. Dostęp do infrastruktury przez dedykowane MCP
 
@@ -132,7 +132,7 @@ Jeżeli klient potrzebuje niższego progu cenowego, można zaproponować osobną
 
 ## 5. Budżet modeli i rozliczenia
 
-Abonament netto miesięcznie: Maintenance 5 900 zł (1 zadanie o niższej złożoności naraz), Engineering 9 900 zł (1 zadanie o dowolnej złożoności naraz), Dedicated 14 900 zł (2 zadania o dowolnej złożoności naraz, priorytetowy dostęp inżyniera), Enterprise indywidualnie (inżynier na wyłączność, wiele zadań naraz). Rodzaj zadania to stopień złożoności, a nie podział na utrzymanie i rozwój: trudny błąd bywa bardziej złożony niż nowa funkcja.
+Abonament netto miesięcznie: Maintenance 5 900 zł (1 zadanie o niższej złożoności naraz), Engineering 9 900 zł (1 zadanie o dowolnej złożoności naraz; orientacyjnie jedno zadanie ok. 13 SP dziennie, w Maintenance ok. 5 SP), Dedicated 14 900 zł (2 zadania o dowolnej złożoności naraz, priorytetowy dostęp inżyniera), Enterprise indywidualnie (inżynier na wyłączność, wiele zadań naraz). Rodzaj zadania to stopień złożoności, a nie podział na utrzymanie i rozwój: trudny błąd bywa bardziej złożony niż nowa funkcja.
 
 Maintenance i Engineering uwzględniają w cenie szacowane 500 USD zużycia Anthropic API miesięcznie. To nie gwarantowana pula ani automatyczna dopłata. W innych pakietach API osobno. Limit ustalamy w umowie; po jego osiągnięciu nowe wywołania czekają na zgodę na dalsze koszty.
 

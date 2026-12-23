@@ -4,29 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Managed AI Software Engineering | Inference Polska</title>
-<meta name="description" content="Wynajmij nadzorcę z zespołem agentów AI w cenie około jednej czwartej programisty. Rozwój i utrzymanie aplikacji .NET według kryteriów jakości ustalonych na starcie umowy.">
+<meta name="description" content="Zespół agentów AI pod okiem inżyniera, od 5 900 zł miesięcznie. Inżynier prowadzi agentów, sprawdza kod i odpowiada za wynik; zadania zlecasz w Teams lub Jirze.">
 <link rel="canonical" href="{{SITE_URL}}agent/">
 <style>
-:root{--paper:#f7f6f3;--ink:#14171a;--green:#1c5a48;--blue:#284e80;--tint:#eceee8;--rule:#d9d6ce;--muted:#505953;--glow:rgba(70,160,120,.20);color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--paper:#101412;--ink:#f1f0ea;--green:#86d3b6;--blue:#accfff;--tint:#19211d;--rule:#38403b;--muted:#bdc6c1;--glow:rgba(110,200,160,.24)}}
+:root{--paper:#f7f6f3;--ink:#14171a;--green:#1c5a48;--deep:#123d31;--mid:#2f7a5f;--tint:#eceee8;--rule:#d9d6ce;--muted:#505953;--glow:rgba(70,160,120,.20);--bubble:#ffffff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--paper:#101412;--ink:#f1f0ea;--green:#86d3b6;--deep:#cdeee0;--mid:#5fae8f;--tint:#19211d;--rule:#38403b;--muted:#bdc6c1;--glow:rgba(110,200,160,.24);--bubble:#1f2924}}
 *{box-sizing:border-box}
 html{scroll-snap-type:y proximity;scroll-padding-top:64px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;color:var(--ink);background:radial-gradient(ellipse 85% 90vh at 0% 0%,var(--glow),transparent 75%) fixed,var(--paper);font:18px/1.53 'Segoe UI',sans-serif;overflow-wrap:anywhere}
 a{color:var(--green);text-underline-offset:.25em}a:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:4px}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px;padding:0 5vw;background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
-.brand{font:bold 1.3rem Georgia,serif;text-decoration:none;color:var(--ink)}
-.progress{flex:1;display:flex;align-items:center;justify-content:center;gap:.8rem;font-size:.9rem;color:var(--muted)}
-.progress ol{display:flex;gap:.45rem;list-style:none;margin:0;padding:0}
-.progress a{display:block;width:.7rem;height:.7rem;border-radius:50%;border:2px solid var(--green);transition:background .3s}
-.progress a[aria-current]{background:var(--green)}
+.brand{font:bold 1.3rem Georgia,serif;text-decoration:none;color:var(--ink);white-space:nowrap}
+.menu{flex:1;display:flex;justify-content:center;gap:.2rem 1.4rem;font-size:.95rem}
+.menu a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+.menu a:hover{color:var(--ink)}.menu a[aria-current]{color:var(--green);border-color:var(--green);font-weight:600}
 .cta{display:inline-flex;align-items:center;min-height:44px;background:var(--green);color:var(--paper);padding:.6em 1.1em;border-radius:4px;text-decoration:none;font-weight:600}
-.cta:hover{text-decoration:underline}.top .cta{font-size:.95rem}
+.cta:hover{text-decoration:underline}.top .cta{font-size:.95rem;white-space:nowrap}
 .step{scroll-snap-align:start;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px);display:flex;flex-direction:column;justify-content:center;max-width:1240px;margin:auto;padding:clamp(2rem,5vh,4rem) 5vw;border-bottom:1px solid var(--rule)}
 .step:last-of-type{border:0}
 .label{letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--green);font-size:.8rem}
 h1,h2{font:normal clamp(2.1rem,4.2vw,3.6rem)/1.06 Georgia,serif;letter-spacing:-.035em;margin:.35em 0 .4em;max-width:22ch;text-wrap:balance}
-h1{font-size:clamp(2.6rem,6.2vw,5.6rem);max-width:16ch}
+h1{font-size:clamp(2.5rem,5.2vw,4.8rem);max-width:14ch}
 h1 em,h2 em{color:var(--green);font-style:italic}
 p{margin:.5em 0 1em;max-width:60ch;text-wrap:pretty}.lead{font-size:1.2em}
 small,.note{color:var(--muted);font-size:.92rem}
@@ -34,39 +33,73 @@ small,.note{color:var(--muted);font-size:.92rem}
 .next:hover{text-decoration:underline}
 .next span{display:inline-block}html.motion .next span{animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(4px)}}
-/* krok 2: umowa, piramida pracy, wynik */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin:1.2rem 0 .6rem}
+.actions .next{margin:0}
+/* ekran 1: hasło + makieta Teams */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center}
+.teams{border:1px solid var(--rule);border-radius:12px;background:var(--tint);box-shadow:0 18px 40px rgba(0,0,0,.08);overflow:hidden;font-size:.95rem}
+.teams-bar{display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;background:#464775;color:#fff;font-weight:600;font-size:.9rem}
+.teams-bar i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#464775;font:700 .8rem 'Segoe UI';font-style:normal}
+.chat{display:grid;gap:.8rem;padding:1.1rem}
+.msg{max-width:88%;padding:.6rem .85rem;border-radius:10px;background:var(--bubble);border:1px solid var(--rule)}
+.msg b{display:block;font-size:.78rem;color:var(--muted);margin-bottom:.15rem}
+.msg.me{justify-self:end;background:color-mix(in srgb,var(--green) 14%,var(--bubble))}
+.pr{display:flex;align-items:center;gap:.6rem;margin-top:.5rem;padding:.5rem .65rem;border:1px solid var(--rule);border-radius:8px;background:var(--paper);font-size:.88rem}
+.pr svg{width:22px;height:22px;flex:none;stroke:#8250df;fill:none;stroke-width:2;stroke-linecap:round}
+.pr span{color:var(--muted)}
+.teams figcaption{padding:0 1.1rem .9rem;font-size:.82rem;color:var(--muted)}
+html.motion .msg{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+html.motion .seen .msg{opacity:1;transform:none}
+html.motion .seen .msg:nth-child(2){transition-delay:.7s}html.motion .seen .msg:nth-child(3){transition-delay:1.4s}
+/* ekran 2: umowa, piramida, wynik */
 .work{display:grid;grid-template-columns:1fr minmax(300px,1.35fr) 1fr;gap:1.6rem;align-items:center;margin-top:1.2rem}
 .work .card ol{margin:.4rem 0 0;padding-left:1.2rem}.work .card li{font-size:1rem;margin:.3rem 0}
 .who{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--green)}
-.pyramid{width:100%;max-width:520px;justify-self:center}
+.pyramid{width:100%;max-width:540px;justify-self:center}
 .pyramid text{font-family:'Segoe UI',sans-serif;text-anchor:middle}
 details{margin-top:1.8rem;border-block:1px solid var(--rule);max-width:860px}
 summary{cursor:pointer;color:var(--green);font-weight:600;min-height:44px;padding:.65rem 0}
 details ul{margin:0 0 1rem;padding-left:1.2rem}details li{margin:.35rem 0;font-size:1rem}
-/* krok 3 i 4: karty */
+/* ekran 3: przykład zadania */
+.proof{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:start;margin-top:.6rem}
+.timeline{list-style:none;margin:1rem 0;padding:0;border-left:2px solid var(--rule)}
+.timeline li{position:relative;display:grid;grid-template-columns:4.2rem 1fr;gap:.8rem;padding:.45rem 0 .45rem 1.2rem;font-size:1rem}
+.timeline li:before{content:'';position:absolute;left:-7px;top:.85rem;width:12px;height:12px;border-radius:50%;background:var(--green)}
+.timeline time{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
+.stats{display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0 1rem;padding:0;list-style:none}
+.stats li{padding:.35rem .75rem;border-radius:999px;background:var(--tint);border:1px solid var(--rule);font-size:.92rem;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:0 1.4rem}.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+/* karty */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.4rem}
 .card{border:1px solid var(--rule);border-radius:10px;padding:1.2rem 1.3rem;background:var(--tint)}
 .card svg{width:42px;height:42px;stroke:var(--green);fill:var(--paper);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .card b{display:block;font:1.25rem/1.2 Georgia,serif;margin:.5rem 0 .35rem;color:var(--ink)}
 .card p{font-size:1rem;margin:0}
+.proof .card b{font-size:1.15rem}
+/* ekran 5: kafelki bezpieczeństwa */
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:1.4rem;align-items:start}
 details.tile{margin:0;max-width:none;border:1px solid var(--rule);border-radius:10px;background:var(--tint);transition:border-color .2s}
 details.tile[open]{border-color:var(--green)}
-.tile summary{list-style:none;display:grid;justify-items:center;text-align:center;gap:.6rem;padding:1.4rem 1rem 1.1rem;color:var(--ink)}
+.tile summary{list-style:none;display:grid;justify-items:center;text-align:center;gap:.5rem;padding:1.4rem 1rem 1rem;color:var(--ink);font-weight:400}
 .tile summary::-webkit-details-marker{display:none}
 .tile summary:hover svg{transform:translateY(-3px)}
-.tile svg{width:88px;height:88px;stroke:var(--green);fill:var(--paper);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.tile svg{width:80px;height:80px;stroke:var(--green);fill:var(--paper);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .tile .accent{fill:var(--green);stroke:none}
-.tile b{font:1.25rem/1.2 Georgia,serif}
+.tile b{font:1.2rem/1.2 Georgia,serif}
+.tile .short{font-size:.95rem;color:var(--ink)}
 .tile .more{font-size:.85rem;color:var(--green);font-weight:600}.tile .more:after{content:' +'}.tile[open] .more:after{content:' −'}
-.tile p{font-size:1rem;margin:0;padding:0 1.2rem 1.2rem}
-/* krok 5: pakiety */
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:1.4rem}
-.plan{border-top:3px solid var(--green);padding-top:.9rem}
-.plan b{display:block;font:1.3rem Georgia,serif}.plan strong{display:block;font:normal 1.9rem/1.2 Georgia,serif;color:var(--green);margin:.2rem 0 .4rem}
-.plan p{font-size:1rem;margin:0}
-/* krok 6 */
-#start .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin:1.4rem 0}
+.tile p{font-size:.95rem;margin:0;padding:0 1.2rem 1.2rem;color:var(--muted)}
+/* ekran 6: pakiety */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:1.4rem;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:10px;padding:1.3rem 1.3rem 1.2rem;background:var(--tint)}
+.plan b{font:1.3rem Georgia,serif}
+.plan strong{display:block;font:normal 1.9rem/1.2 Georgia,serif;color:var(--green);margin:.2rem 0 .1rem}
+.plan .per{font-size:.85rem;color:var(--muted)}
+.plan p{font-size:.97rem;margin:.7rem 0 0}
+.plans+.note{margin-top:1.2rem}.plan .api{margin-top:auto;padding-top:.8rem;font-size:.85rem;color:var(--muted)}
+.plan.best{border:2px solid var(--green);background:color-mix(in srgb,var(--green) 9%,var(--tint));box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.badge{position:absolute;top:-.8rem;left:1.1rem;padding:.15rem .6rem;border-radius:999px;background:var(--green);color:var(--paper);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+/* ekran 7 */
 #start .cta{font-size:1.15rem;padding:.8em 1.4em}
 .downloads{display:flex;flex-wrap:wrap;gap:.8rem 1rem;margin:.4rem 0 1.2rem}
 .dl{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.6em 1.1em;border:2px solid var(--green);border-radius:4px;font-weight:600;text-decoration:none}
@@ -77,109 +110,141 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 1.2rem}footer a{display:inline-flex
 html.motion .step>*{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 html.motion .step.seen>*{opacity:1;transform:none}
 html.motion .step.seen>*:nth-child(2){transition-delay:.08s}html.motion .step.seen>*:nth-child(3){transition-delay:.16s}html.motion .step.seen>*:nth-child(4){transition-delay:.24s}html.motion .step.seen>*:nth-child(n+5){transition-delay:.32s}
-@media(max-width:980px){.cards,.tiles,.plans{grid-template-columns:1fr 1fr}.work{grid-template-columns:1fr}.pyramid{max-width:440px}}
-@media(max-width:640px){body{font-size:17px}.progress span,.progress ol{display:none}.top{padding:0 4vw}.top .cta{font-size:.85rem;padding:.5em .8em;white-space:nowrap}.top .wide{display:none}.brand{font-size:1.05rem;white-space:nowrap}
-.cards,.tiles,.plans{grid-template-columns:1fr}.step{min-height:0}}
-@media print{html.motion .step>*{opacity:1;transform:none}.top,.next,footer nav{display:none}html{scroll-snap-type:none}.step{min-height:0;break-inside:avoid}details{display:block}}
+@media(max-width:1100px){.menu{display:none}}
+@media(max-width:980px){.hero,.work,.proof{grid-template-columns:1fr}.cards,.tiles,.plans{grid-template-columns:1fr 1fr}.pyramid{max-width:460px}.plans{gap:1.6rem 1.2rem}}
+@media(max-width:640px){body{font-size:17px}.top{padding:0 4vw}.top .cta{font-size:.85rem;padding:.5em .8em}.top .wide{display:none}.brand{font-size:1.05rem}
+.cards,.tiles,.plans{grid-template-columns:1fr}.step{min-height:0}.timeline li{grid-template-columns:3.6rem 1fr}}
+@media print{html.motion .step>*,html.motion .msg{opacity:1;transform:none}.top,.next,footer nav{display:none}html{scroll-snap-type:none}.step{min-height:0;break-inside:avoid}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!matchMedia('print').matches)document.documentElement.classList.add('motion')</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="../">Inference Polska</a>
-<nav class="progress" aria-label="Kroki oferty"><span id="krok">Krok 1 z 6</span><ol>
-<li><a href="#start-oferty" aria-label="Krok 1: Oferta"></a></li>
-<li><a href="#jak" aria-label="Krok 2: Jak to działa"></a></li>
-<li><a href="#dostajesz" aria-label="Krok 3: Teams i telemetria"></a></li>
-<li><a href="#bezpieczenstwo" aria-label="Krok 4: Bezpieczeństwo i odpowiedzialność"></a></li>
-<li><a href="#ceny" aria-label="Krok 5: Cena"></a></li>
-<li><a href="#start" aria-label="Krok 6: Bezpłatna rozmowa"></a></li></ol></nav>
+<nav class="menu" aria-label="Sekcje oferty">
+<a href="#jak">Jak to działa</a><a href="#przyklad">Przykład</a><a href="#dostajesz">Teams i telemetria</a><a href="#bezpieczenstwo">Bezpieczeństwo</a><a href="#ceny">Cennik</a></nav>
 <a class="cta" href="https://calendar.app.google/HVZyAXuq3Zz44hgc6"><span>Umów <span class="wide">bezpłatną </span>rozmowę</span></a></header>
 <main>
 
-<section class="step" id="start-oferty" data-step="1">
+<section class="step" id="start-oferty">
+<div class="hero">
+<div>
 <div class="label">Managed AI Software Engineering · .NET</div>
-<h1>Wynajmij nadzorcę z zespołem agentów AI. <em>W cenie ¼ programisty.</em></h1>
-<p class="lead">Dowozimy tyle, co programista .NET, za około jedną czwartą jego kosztu. Inżynier Inference Polska prowadzi agentów AI, odpowiada za jakość i dostarcza zmiany według zasad ustalonych na starcie umowy.</p>
-<small>Od 5 900 zł netto miesięcznie</small>
-<a class="next" href="#jak">Zobacz, jak to działa <span aria-hidden="true">↓</span></a>
+<h1>Zespół agentów AI pod okiem inżyniera. <em>Od&nbsp;5&nbsp;900&nbsp;zł miesięcznie.</em></h1>
+<p class="lead">Inżynier prowadzi agentów, sprawdza kod i odpowiada za wynik. Ty zlecasz zadania w Teams lub Jirze.</p>
+<div class="actions"><a class="cta" href="https://calendar.app.google/HVZyAXuq3Zz44hgc6">Umów bezpłatną rozmowę</a><a class="next" href="#jak">Zobacz, jak to działa <span aria-hidden="true">↓</span></a></div>
+</div>
+<figure class="teams" aria-label="Ilustracja rozmowy z agentem w Teams">
+<div class="teams-bar"><i>A</i>Aurelius · agent .NET</div>
+<div class="chat">
+<div class="msg me"><b>Ty</b>Dodaj do authservice logowanie OAuth 2.1 dla konektorów AI. Obecni użytkownicy nie mogą odczuć zmiany.</div>
+<div class="msg"><b>Aurelius</b>Analiza gotowa. Mam 3 pytania blokujące, zanim zacznę: B1–B3 w analizie.</div>
+<div class="msg"><b>Aurelius</b>Gotowe i scalone po przeglądzie inżyniera. 201 testów zaliczonych, 8 z 8 kontroli CI.
+<div class="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M6 7.5v9M18 16.5V10q0-3-3-3h-4m2-2-2 2 2 2"/></svg><div>Pull request #66 <span>· scalony · v0.3.2</span></div></div></div>
+</div>
+<figcaption>Ilustracja na podstawie prawdziwego zadania z mojego projektu authservice (PR #66).</figcaption>
+</figure>
+</div>
 </section>
 
-<section class="step" id="jak" data-step="2">
-<div class="label">Krok 2 · Jak to działa</div>
-<h2>Nadzorca i agent pracują razem. <em>Ty dostajesz wynik.</em></h2>
+<section class="step" id="jak">
+<div class="label">Jak to działa</div>
+<h2>Inżynier i agent pracują razem. <em>Ty dostajesz wynik.</em></h2>
 <div class="work">
 <div class="card"><span class="who">Na starcie umowy</span><b>Ustalamy zasady</b><ol>
 <li>Czy i jak wdrażamy zmiany: CI/CD, środowiska, kto uruchamia wydanie.</li>
 <li>Kryteria jakości: kiedy zadanie spełnia wymagania i jest gotowe.</li></ol></div>
-<svg class="pyramid" viewBox="0 0 480 400" role="img" aria-label="Piramida pracy: na szczycie nadzorca, człowiek. Pod nim agent AI, który prowadzi wiele sesji na ciężkim modelu. U podstawy wiele sub-sesji z zadaniami atomowymi na lekkich modelach. Nadzorca i agent stale współpracują.">
-<polygon points="240,10 307,120 173,120" style="fill:var(--blue)"/>
-<text x="240" y="90" style="fill:var(--paper);font-size:17px;font-weight:700">Nadzorca</text>
-<text x="240" y="109" style="fill:var(--paper);font-size:12px">człowiek</text>
-<text x="240" y="140" style="fill:var(--muted);font-size:13px">↕ zadania, pytania, akceptacja</text>
-<polygon points="155,150 325,150 391,260 89,260" style="fill:var(--green)"/>
-<text x="240" y="183" style="fill:var(--paper);font-size:20px;font-weight:700">Agent AI</text>
-<text x="240" y="204" style="fill:var(--paper);font-size:14px">wiele sesji · ciężki model</text>
-<g style="fill:none;stroke:var(--paper);stroke-width:2"><rect x="168" y="221" width="30" height="20" rx="4"/><rect x="208" y="221" width="30" height="20" rx="4"/><rect x="248" y="221" width="30" height="20" rx="4"/><rect x="288" y="221" width="30" height="20" rx="4"/></g>
-<text x="240" y="280" style="fill:var(--muted);font-size:13px">↕ zadania atomowe i wyniki</text>
+<svg class="pyramid" viewBox="0 0 480 400" role="img" aria-label="Piramida pracy: na szczycie inżynier, człowiek. Pod nim agent AI, który prowadzi wiele sesji na ciężkim modelu. U podstawy wiele sub-sesji z zadaniami atomowymi na lekkich modelach. Inżynier i agent stale współpracują.">
+<polygon points="240,10 307,120 173,120" style="fill:var(--deep)"/>
+<text x="240" y="92" style="fill:var(--paper);font-size:19px;font-weight:700">Inżynier</text>
+<text x="240" y="111" style="fill:var(--paper);font-size:14px">człowiek</text>
+<text x="240" y="141" style="fill:var(--ink);font-size:15px">↕ zadania, pytania, akceptacja</text>
+<polygon points="155,150 325,150 391,260 89,260" style="fill:var(--mid)"/>
+<text x="240" y="185" style="fill:var(--paper);font-size:23px;font-weight:700">Agent AI</text>
+<text x="240" y="208" style="fill:var(--paper);font-size:16px">wiele sesji · ciężki model</text>
+<g style="fill:none;stroke:var(--paper);stroke-width:2"><rect x="168" y="223" width="30" height="20" rx="4"/><rect x="208" y="223" width="30" height="20" rx="4"/><rect x="248" y="223" width="30" height="20" rx="4"/><rect x="288" y="223" width="30" height="20" rx="4"/></g>
+<text x="240" y="281" style="fill:var(--ink);font-size:15px">↕ zadania atomowe i wyniki</text>
 <polygon points="71,290 409,290 470,390 10,390" style="fill:var(--tint);stroke:var(--green);stroke-width:2"/>
-<text x="240" y="321" style="fill:var(--ink);font-size:18px;font-weight:700">Sub-sesje</text>
-<text x="240" y="341" style="fill:var(--ink);font-size:14px">zadania atomowe · lekkie modele</text>
-<g style="fill:var(--green)"><circle cx="90" cy="368" r="5"/><circle cx="110" cy="368" r="5"/><circle cx="130" cy="368" r="5"/><circle cx="150" cy="368" r="5"/><circle cx="170" cy="368" r="5"/><circle cx="190" cy="368" r="5"/><circle cx="210" cy="368" r="5"/><circle cx="230" cy="368" r="5"/><circle cx="250" cy="368" r="5"/><circle cx="270" cy="368" r="5"/><circle cx="290" cy="368" r="5"/><circle cx="310" cy="368" r="5"/><circle cx="330" cy="368" r="5"/><circle cx="350" cy="368" r="5"/><circle cx="370" cy="368" r="5"/><circle cx="390" cy="368" r="5"/></g>
+<text x="240" y="322" style="fill:var(--ink);font-size:20px;font-weight:700">Sub-sesje</text>
+<text x="240" y="344" style="fill:var(--ink);font-size:16px">zadania atomowe · lekkie modele</text>
+<g style="fill:var(--green)"><circle cx="90" cy="370" r="5"/><circle cx="110" cy="370" r="5"/><circle cx="130" cy="370" r="5"/><circle cx="150" cy="370" r="5"/><circle cx="170" cy="370" r="5"/><circle cx="190" cy="370" r="5"/><circle cx="210" cy="370" r="5"/><circle cx="230" cy="370" r="5"/><circle cx="250" cy="370" r="5"/><circle cx="270" cy="370" r="5"/><circle cx="290" cy="370" r="5"/><circle cx="310" cy="370" r="5"/><circle cx="330" cy="370" r="5"/><circle cx="350" cy="370" r="5"/><circle cx="370" cy="370" r="5"/><circle cx="390" cy="370" r="5"/></g>
 </svg>
 <div class="card"><span class="who">Każde zadanie</span><b>Zlecasz i dostajesz wynik</b><ol>
 <li>Zlecasz zadanie w Teams albo wskazujesz zgłoszenie w Jirze lub Azure Boards.</li>
-<li>Nadzorca i agent dowożą zmianę, która spełnia ustalone kryteria jakości, i wdrażają ją według uzgodnionych zasad.</li></ol></div>
+<li>Inżynier i agent dowożą zmianę, która spełnia ustalone kryteria jakości, i wdrażają ją według uzgodnionych zasad.</li></ol></div>
 </div>
 <details><summary>A jeśli coś pójdzie nie tak?</summary><ul>
-<li><strong>Brakuje decyzji biznesowej.</strong> Agent zadaje Ci konkretne pytanie w Teams. Po odpowiedzi poprawia plan, a nadzorca zatwierdza go ponownie.</li>
-<li><strong>Zmiana nie spełnia kryteriów.</strong> Agent poprawia kod i ponawia testy. Nadzorca sprawdza wynik, zanim zmiana pójdzie dalej.</li>
+<li><strong>Brakuje decyzji biznesowej.</strong> Agent zadaje Ci konkretne pytanie w Teams. Po odpowiedzi poprawia plan, a inżynier zatwierdza go ponownie.</li>
+<li><strong>Zmiana nie spełnia kryteriów.</strong> Agent poprawia kod i ponawia testy. Inżynier sprawdza wynik, zanim zmiana pójdzie dalej.</li>
 <li><strong>Regresja po wdrożeniu.</strong> Wznawiamy zadanie i wracamy do testów i przeglądu.</li></ul></details>
+<a class="next" href="#przyklad">Zobacz prawdziwe zadanie <span aria-hidden="true">↓</span></a>
+</section>
+
+<section class="step" id="przyklad">
+<div class="label">Przykład zadania · projekt własny, kod publiczny</div>
+<h2>Od analizy do scalenia <em>w 5 godzin.</em></h2>
+<div class="proof">
+<div>
+<p><strong>Zlecenie:</strong> dodać do działającej usługi .NET bezpieczne logowanie dla konektorów AI (OAuth 2.1), bez zmian dla obecnych użytkowników.</p>
+<ol class="timeline">
+<li><time>10:51</time><span>Agent oddaje analizę i zadaje 3 pytania blokujące.</span></li>
+<li><time>13:16</time><span>Inżynier odpowiada; decyzja: wdrażamy.</span></li>
+<li><time>14:24</time><span>Kod i testy gotowe.</span></li>
+<li><time>15:35</time><span>Przegląd bezpieczeństwa: 5 znalezionych problemów naprawionych, każdy z testem.</span></li>
+<li><time>15:49</time><span>Zmiana scalona; tego samego dnia wydana jako v0.3.2.</span></li>
+</ol>
+<ul class="stats"><li>201 testów zaliczonych</li><li>8 z 8 kontroli CI</li><li>0 otwartych problemów bezpieczeństwa</li></ul>
+<div class="links"><a href="https://github.com/konradcinkusz/authservice/pull/66">Zobacz pull request ↗</a><a href="https://github.com/konradcinkusz/authservice/blob/main/docs/analysis/AUTH-MCP-01.md">Zobacz analizę ↗</a></div>
+<small>Godziny z commitów z 23 września 2026, czas polski. Tego samego dnia dwie drobne poprawki po wydaniu weszły w PR #68 i #70, tak jak poprawki w ramach abonamentu.</small>
+</div>
+<div class="card"><span class="who">Mniejsze zadanie · testy</span><b>667 nowych testów i 8 naprawionych błędów</b>
+<p>Agent uzupełnił brakujące testy (z 241 do 908) i przy okazji znalazł i naprawił 8 błędów. Od pierwszego commita do scalenia: niecałe 2,5 godziny.</p>
+<div class="links"><a href="https://github.com/konradcinkusz/authservice/pull/72">Zobacz pull request #72 ↗</a></div></div>
+</div>
 <a class="next" href="#dostajesz">Dalej <span aria-hidden="true">↓</span></a>
 </section>
 
-<section class="step" id="dostajesz" data-step="3">
-<div class="label">Krok 3 · Po Twojej stronie</div>
+<section class="step" id="dostajesz">
+<div class="label">Po Twojej stronie</div>
 <h2>Rozmawiasz z agentem w Teams. <em>Widzisz każdy jego krok.</em></h2>
 <div class="cards">
 <div class="card"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M4 6h33v23H19L8 37v-8H4zM11 14h19m-19 7h12"/></svg><b>Agent w Teams</b><p>Zlecasz zadania i odpowiadasz na pytania agenta w uzgodnionych godzinach, np. pon.–pt. 8–16. Tryb 24/7 tylko w pakiecie Enterprise.</p></div>
-<div class="card" id="telemetria"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22h7l4-11 6 20 5-13 3 4h11"/></svg><b>Pełna telemetria agenta</b><p>Sesje, wywołania narzędzi, decyzje, błędy, czasy i statusy zadań. Dane możesz podłączyć do własnych narzędzi, np. Grafany.</p></div>
+<div class="card" id="telemetria"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22h7l4-11 6 20 5-13 3 4h11"/></svg><b>Pełna telemetria agenta</b><p>Każda sesja, decyzja i błąd agenta; możesz ją podłączyć do własnych narzędzi, np. Grafany.</p></div>
 <div class="card"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="16" cy="12" r="8"/><path d="M2 36q0-14 14-14t14 14z"/><circle cx="30" cy="28" r="10"/><path d="M30 22v6l4 2"/></svg><b>Stałe spotkania z inżynierem</b><p>Podsumowanie prac w ustalonych terminach, np. wtorek i czwartek 10–12.</p></div>
 </div>
 <a class="next" href="#bezpieczenstwo">Dalej <span aria-hidden="true">↓</span></a>
 </section>
 
-<section class="step" id="bezpieczenstwo" data-step="4">
-<div class="label">Krok 4 · Bezpieczeństwo i odpowiedzialność</div>
-<h2>Kod jest odizolowany, <em>a za naszą zmianę odpowiadamy.</em></h2>
-<small>Kliknij kafelek, aby zobaczyć szczegóły.</small>
+<section class="step" id="bezpieczenstwo">
+<div class="label">Bezpieczeństwo i odpowiedzialność</div>
+<h2>Kod jest odizolowany, <em>a za zmiany odpowiadam ja.</em></h2>
 <div class="tiles">
-<details class="tile"><summary><svg viewBox="0 0 88 88" aria-hidden="true"><rect x="16" y="12" width="56" height="20" rx="4"/><rect x="16" y="36" width="56" height="20" rx="4"/><rect x="16" y="60" width="56" height="16" rx="4"/><circle class="accent" cx="27" cy="22" r="3"/><circle class="accent" cx="27" cy="46" r="3"/><path d="M40 22h22M40 46h22M40 68h22"/></svg><b>Osobna maszyna</b><span class="more">Szczegóły</span></summary>
-<p>Każdy agent pracuje na osobnej maszynie fizycznej Inference Polska, której nie współdzielimy z innymi klientami, w zamkniętym środowisku Ubuntu z pakietami Twojego projektu.</p></details>
-<details class="tile"><summary><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="20" cy="22" r="7"/><circle cx="20" cy="66" r="7"/><circle cx="60" cy="40" r="7"/><path d="M20 29v30M20 50q0-10 33-10"/><circle cx="66" cy="66" r="15"/><path d="M56 56l20 20"/></svg><b>Bez dostępu do produkcji</b><span class="more">Szczegóły</span></summary>
-<p>Agent pracuje na osobnej gałęzi. Zakres danych, VPN i uprawnienia do Twoich systemów zatwierdza Twoje IT.</p></details>
-<details class="tile"><summary><svg viewBox="0 0 88 88" aria-hidden="true"><path d="M44 14c-12 0-20 8-20 18-6 2-10 8-10 15 0 9 7 16 16 16h28c9 0 16-7 16-16 0-7-4-13-10-15 0-10-8-18-20-18z"/><path d="M44 30v26M34 40h20"/><path d="M14 14l60 60"/></svg><b>Bez trenowania modeli</b><span class="more">Szczegóły</span></summary>
-<p>Nie trenujemy modeli na Twoim kodzie. W pilotażu korzystamy z Anthropic API, które domyślnie nie służy do trenowania modeli. Dostawcę modeli ustalamy zależnie od polityk prywatności w Twojej firmie.</p></details>
-<details class="tile"><summary><svg viewBox="0 0 88 88" aria-hidden="true"><path d="M44 10Q30 20 14 21v20c0 20 13 32 30 37 17-5 30-17 30-37V21Q58 20 44 10z"/><path d="M31 44l9 9 18-19"/></svg><b>Ubezpieczona firma</b><span class="more">Szczegóły</span></summary>
-<p>Umowę podpisujesz z firmą, która odpowiada w ustalonym zakresie. Błędy wynikające z naszej zmiany poprawiamy w ramach abonamentu.</p></details>
+<details class="tile"><summary><svg viewBox="0 0 88 88" aria-hidden="true"><rect x="16" y="12" width="56" height="20" rx="4"/><rect x="16" y="36" width="56" height="20" rx="4"/><rect x="16" y="60" width="56" height="16" rx="4"/><circle class="accent" cx="27" cy="22" r="3"/><circle class="accent" cx="27" cy="46" r="3"/><path d="M40 22h22M40 46h22M40 68h22"/></svg><b>Osobna maszyna</b><span class="short">Nie współdzielimy jej z innymi klientami.</span><span class="more">Szczegóły</span></summary>
+<p>Każdy agent pracuje na osobnej maszynie fizycznej Inference Polska, w zamkniętym środowisku Ubuntu z pakietami Twojego projektu.</p></details>
+<details class="tile"><summary><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="20" cy="22" r="7"/><circle cx="20" cy="66" r="7"/><circle cx="60" cy="40" r="7"/><path d="M20 29v30M20 50q0-10 33-10"/><circle cx="66" cy="66" r="15"/><path d="M56 56l20 20"/></svg><b>Bez dostępu do produkcji</b><span class="short">Agent pracuje na osobnej gałęzi.</span><span class="more">Szczegóły</span></summary>
+<p>Zakres danych, VPN i uprawnienia do Twoich systemów zatwierdza Twoje IT.</p></details>
+<details class="tile"><summary><svg viewBox="0 0 88 88" aria-hidden="true"><path d="M44 14c-12 0-20 8-20 18-6 2-10 8-10 15 0 9 7 16 16 16h28c9 0 16-7 16-16 0-7-4-13-10-15 0-10-8-18-20-18z"/><path d="M44 30v26M34 40h20"/><path d="M14 14l60 60"/></svg><b>Bez trenowania modeli</b><span class="short">Twój kod nie trenuje żadnego modelu.</span><span class="more">Szczegóły</span></summary>
+<p>W pilotażu korzystamy z Anthropic API, które domyślnie nie służy do trenowania modeli. Dostawcę modeli ustalamy zależnie od polityk prywatności w Twojej firmie.</p></details>
+<details class="tile"><summary><svg viewBox="0 0 88 88" aria-hidden="true"><path d="M44 10Q30 20 14 21v20c0 20 13 32 30 37 17-5 30-17 30-37V21Q58 20 44 10z"/><path d="M31 44l9 9 18-19"/></svg><b>Biorę pełną odpowiedzialność</b><span class="short">Za zmiany dostarczone przez agenta odpowiadam osobiście.</span><span class="more">Szczegóły</span></summary>
+<p>Błędy wynikające z naszej zmiany poprawiamy w ramach abonamentu. Inne błędy w aplikacji naprawiamy na Twoje życzenie.</p></details>
 </div>
 <a class="next" href="#ceny">Dalej <span aria-hidden="true">↓</span></a>
 </section>
 
-<section class="step" id="ceny" data-step="5">
-<div class="label">Krok 5 · Abonament B2B, netto za miesiąc</div>
+<section class="step" id="ceny">
+<div class="label">Cennik · abonament B2B, netto za miesiąc</div>
 <h2>Płacisz za rodzaj zadania <em>i liczbę zadań prowadzonych naraz.</em></h2>
 <div class="plans">
-<div class="plan"><b>Maintenance</b><strong>5 900 zł</strong><p>1 zadanie o niższej złożoności naraz.</p></div>
-<div class="plan"><b>Engineering</b><strong>9 900 zł</strong><p>1 zadanie o dowolnej złożoności naraz.</p></div>
-<div class="plan"><b>Dedicated</b><strong>14 900 zł</strong><p>2 zadania o dowolnej złożoności naraz i priorytetowy dostęp inżyniera.</p></div>
-<div class="plan"><b>Enterprise</b><strong>Wycena</strong><p>Inżynier na wyłączność, wiele zadań naraz, agent 24/7.</p></div>
+<div class="plan"><b>Maintenance</b><strong>5 900 zł</strong><span class="per">netto / miesiąc</span><p>1 zadanie o niższej złożoności naraz. Orientacyjnie jedno zadanie ok.&nbsp;5&nbsp;SP dziennie.</p><span class="api">W cenie ok. 500 USD na API modeli miesięcznie.</span></div>
+<div class="plan best"><span class="badge">Polecany</span><b>Engineering</b><strong>9 900 zł</strong><span class="per">netto / miesiąc</span><p>1 zadanie o dowolnej złożoności naraz. Orientacyjnie jedno zadanie ok.&nbsp;13&nbsp;SP dziennie.</p><span class="api">W cenie ok. 500 USD na API modeli miesięcznie.</span></div>
+<div class="plan"><b>Dedicated</b><strong>14 900 zł</strong><span class="per">netto / miesiąc</span><p>2 zadania o dowolnej złożoności naraz i priorytetowy dostęp inżyniera.</p><span class="api">API rozliczane osobno.</span></div>
+<div class="plan"><b>Enterprise</b><strong>Wycena</strong><span class="per">indywidualna</span><p>Inżynier na wyłączność, wiele zadań naraz, agent 24/7.</p><span class="api">API rozliczane osobno.</span></div>
 </div>
-<p class="note">Rodzaj zadania to jego stopień złożoności, a nie podział na utrzymanie i rozwój: trudny błąd bywa bardziej złożony niż nowa funkcja. Złożoność oceniamy razem przy zleceniu zadania. Maintenance i Engineering: w cenie szacowane 500 USD miesięcznie na API modeli; w pozostałych pakietach API rozliczamy osobno. Dodatkowe wydatki wymagają Twojej zgody.</p>
+<p class="note">Rodzaj zadania to jego złożoność w story pointach (SP), którą oceniamy razem przy zleceniu, a nie podział na utrzymanie i rozwój.</p>
 <a class="next" href="#start">Jak zacząć <span aria-hidden="true">↓</span></a>
 </section>
 
-<section class="step" id="start" data-step="6">
-<div class="label">Krok 6 · Jak zacząć</div>
+<section class="step" id="start">
+<div class="label">Jak zacząć</div>
 <h2>Zacznij od <em>bezpłatnej rozmowy.</em></h2>
 <p class="lead">Wystarczy opis jednego zadania z Twojego backlogu, bez kodu i danych. Ustalimy zakres, kryteria jakości i cenę pilotażu.</p>
 <div class="actions"><a class="cta" href="https://calendar.app.google/HVZyAXuq3Zz44hgc6">Umów bezpłatną rozmowę</a><a href="mailto:{{EMAIL_KONTAKT}}?subject=Managed%20AI%20Software%20Engineering">{{EMAIL_KONTAKT}}</a></div>
@@ -193,9 +258,9 @@ html.motion .step.seen>*:nth-child(2){transition-delay:.08s}html.motion .step.se
 <footer><span>{{FIRMA_NAZWA_CEIDG}} · NIP {{NIP}}</span>
 <nav aria-label="Więcej informacji"><a href="cennik/#offer">Kalkulator ceny</a><a href="przeplyw/">Kto o czym decyduje</a><a href="mapa/">Mapa pracy</a><a href="prezentacja/">Prezentacja</a><a href="v2/">Wariant Azure AI Foundry</a><a href="../prywatnosc/">Informacja o przetwarzaniu danych</a></nav></footer>
 <script>
-const steps=[...document.querySelectorAll('.step')],dots=[...document.querySelectorAll('.progress a')],label=document.getElementById('krok');
+const steps=[...document.querySelectorAll('.step')],links=[...document.querySelectorAll('.menu a')];
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{threshold:.15});
-const current=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=steps.indexOf(e.target);label.textContent='Krok '+(i+1)+' z '+steps.length;dots.forEach((d,j)=>j===i?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -50% 0px'});
+const current=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id='#'+e.target.id;links.forEach(a=>a.getAttribute('href')===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -50% 0px'});
 steps.forEach(s=>{seen.observe(s);current.observe(s)});
 </script>
 </body></html>
