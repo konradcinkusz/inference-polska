@@ -26,10 +26,6 @@ jobs:
         env:
           SITE_TEMPLATE: ${{ vars.SITE_TEMPLATE }}
           SITE_URL: ${{ vars.SITE_URL }}
-          FIRMA_NAZWA_CEIDG: ${{ vars.FIRMA_NAZWA_CEIDG }}
-          NIP: ${{ vars.NIP }}
-          REGON: ${{ vars.REGON }}
-          ADRES_BIURA: ${{ vars.ADRES_BIURA }}
           TELEFON: ${{ vars.TELEFON }}
           EMAIL_KONTAKT: ${{ vars.EMAIL_KONTAKT }}
           SHOW_ANALIZA: ${{ vars.SHOW_ANALIZA }}

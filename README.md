@@ -62,7 +62,7 @@ Workflow `deploy-pages.yml` publikuje stronę przy każdym pushu do `main` (oraz
 | Zmienna | Znaczenie |
 |---|---|
 | `EMAIL_KONTAKT` | adres kontaktowy (docelowo we własnej domenie); używany w stopce, w kontakcie i w przycisku „Kopiuj adres” |
-| `FIRMA_NAZWA_CEIDG`, `NIP`, `REGON`, `ADRES_BIURA`, `TELEFON` | dane firmy ze stopki i JSON-LD |
+| `TELEFON` | telefon w stopce i JSON-LD (strona nie podaje danych firmy: Inference Polska to projekt, JDG zawieszona) |
 | `SITE_URL` | adres strony z `https://` (canonical, `og:url`, sitemap); domyślnie adres github.io |
 
 Adres rezerwacji w Kalendarzu Google jest w obiekcie `CONFIG` (`BOOKING_URL`) na początku skryptu szablonu; `CONFIG.EMAIL` jest podstawiany ze zmiennej `EMAIL_KONTAKT`.

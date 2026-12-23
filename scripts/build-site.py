@@ -36,20 +36,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TEMPLATE = "klasyczny"
 
-# Dane firmy i adresu. Wartość można podać zmienną środowiskową o tej samej
+# Dane kontaktowe. Wartość można podać zmienną środowiskową o tej samej
 # nazwie (w workflow: zmienna repozytorium, Settings -> Secrets and variables ->
 # Actions -> Variables) albo wpisać tutaj. Puste pole = znacznik [[TODO: ...]].
 SITE = {
     "SITE_URL": "https://konradcinkusz.github.io/inference-polska/",  # DOMENA: gdy jest własna, ustaw zmienną SITE_URL
-    # Dane stałe (CEIDG), zahardkodowane. Zmienna środowiskowa o tej samej nazwie je nadpisuje.
-    "FIRMA_NAZWA_CEIDG": "Inżynieria Oprogramowania Konrad Cinkusz",
-    "NIP": "7322050993",
-    "REGON": "364549089",
-    "ADRES_BIURA": "ul. 1 Maja 30/40/6, 95-100 Zgierz",
+    # Inference Polska to projekt Konrada Cinkusza; strona nie podaje danych firmy (JDG zawieszona).
     "TELEFON": "+48 732 582 477",
     "EMAIL_KONTAKT": "konradcinkusz@gmail.com",  # docelowo adres we własnej domenie
 }
-TODO_FIELDS = ("FIRMA_NAZWA_CEIDG", "NIP", "REGON", "ADRES_BIURA", "TELEFON", "EMAIL_KONTAKT")
+TODO_FIELDS = ("TELEFON", "EMAIL_KONTAKT")
 
 # klucz znacznika w szablonie -> człon nazwy zmiennej
 OFFER = {
@@ -109,16 +105,10 @@ def json_ld(v):
         "areaServed": "PL",
         "founder": {"@type": "Person", "name": "Konrad Cinkusz"},
     }
-    if v["FIRMA_NAZWA_CEIDG"]:
-        data["legalName"] = v["FIRMA_NAZWA_CEIDG"]
-    if v["NIP"]:
-        data["taxID"] = v["NIP"]
     if v["EMAIL_KONTAKT"]:
         data["email"] = v["EMAIL_KONTAKT"]
     if v["TELEFON"]:
         data["telephone"] = v["TELEFON"]
-    if v["ADRES_BIURA"]:
-        data["address"] = {"@type": "PostalAddress", "streetAddress": v["ADRES_BIURA"], "addressCountry": "PL"}
     body = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
     return '<script type="application/ld+json">\n' + body + "\n</script>"
 
