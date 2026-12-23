@@ -19,6 +19,11 @@ a{color:var(--green);text-underline-offset:.25em}a:focus-visible,summary:focus-v
 .menu{flex:1;display:flex;justify-content:center;gap:.2rem 1.4rem;font-size:.95rem}
 .menu a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
 .menu a:hover{color:var(--ink)}.menu a[aria-current]{color:var(--green);border-color:var(--green);font-weight:600}
+.dots{position:fixed;right:clamp(.6rem,1.6vw,1.6rem);top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:.15rem;list-style:none;margin:0;padding:0}
+.dots a{display:grid;place-items:center;width:28px;height:28px}
+.dots a:before{content:'';width:.7rem;height:.7rem;border-radius:50%;border:2px solid var(--green);transition:background .3s,transform .3s}
+.dots a[aria-current]:before{background:var(--green);transform:scale(1.25)}
+.dots a:hover:before{background:color-mix(in srgb,var(--green) 40%,transparent)}
 .cta{display:inline-flex;align-items:center;min-height:44px;background:var(--green);color:var(--paper);padding:.6em 1.1em;border-radius:4px;text-decoration:none;font-weight:600}
 .cta:hover{text-decoration:underline}.top .cta{font-size:.95rem;white-space:nowrap}
 .step{scroll-snap-align:start;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px);display:flex;flex-direction:column;justify-content:center;max-width:1240px;margin:auto;padding:clamp(2rem,5vh,4rem) 5vw;border-bottom:1px solid var(--rule)}
@@ -112,9 +117,9 @@ html.motion .step.seen>*{opacity:1;transform:none}
 html.motion .step.seen>*:nth-child(2){transition-delay:.08s}html.motion .step.seen>*:nth-child(3){transition-delay:.16s}html.motion .step.seen>*:nth-child(4){transition-delay:.24s}html.motion .step.seen>*:nth-child(n+5){transition-delay:.32s}
 @media(max-width:1100px){.menu{display:none}}
 @media(max-width:980px){.hero,.work,.proof{grid-template-columns:1fr}.cards,.tiles,.plans{grid-template-columns:1fr 1fr}.pyramid{max-width:460px}.plans{gap:1.6rem 1.2rem}}
-@media(max-width:640px){body{font-size:17px}.top{padding:0 4vw}.top .cta{font-size:.85rem;padding:.5em .8em}.top .wide{display:none}.brand{font-size:1.05rem}
+@media(max-width:640px){.dots{display:none}body{font-size:17px}.top{padding:0 4vw}.top .cta{font-size:.85rem;padding:.5em .8em}.top .wide{display:none}.brand{font-size:1.05rem}
 .cards,.tiles,.plans{grid-template-columns:1fr}.step{min-height:0}.timeline li{grid-template-columns:3.6rem 1fr}}
-@media print{html.motion .step>*,html.motion .msg{opacity:1;transform:none}.top,.next,footer nav{display:none}html{scroll-snap-type:none}.step{min-height:0;break-inside:avoid}}
+@media print{.dots{display:none}html.motion .step>*,html.motion .msg{opacity:1;transform:none}.top,.next,footer nav{display:none}html{scroll-snap-type:none}.step{min-height:0;break-inside:avoid}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!matchMedia('print').matches)document.documentElement.classList.add('motion')</script>
 </head>
@@ -123,6 +128,14 @@ html.motion .step.seen>*:nth-child(2){transition-delay:.08s}html.motion .step.se
 <nav class="menu" aria-label="Sekcje oferty">
 <a href="#jak">Jak to działa</a><a href="#przyklad">Przykład</a><a href="#dostajesz">Teams i telemetria</a><a href="#bezpieczenstwo">Bezpieczeństwo</a><a href="#ceny">Cennik</a></nav>
 <a class="cta" href="https://calendar.app.google/HVZyAXuq3Zz44hgc6"><span>Umów <span class="wide">bezpłatną </span>rozmowę</span></a></header>
+<ol class="dots" aria-label="Postęp na stronie">
+<li><a href="#start-oferty" title="Oferta" aria-label="Oferta"></a></li>
+<li><a href="#jak" title="Jak to działa" aria-label="Jak to działa"></a></li>
+<li><a href="#przyklad" title="Przykład" aria-label="Przykład"></a></li>
+<li><a href="#dostajesz" title="Teams i telemetria" aria-label="Teams i telemetria"></a></li>
+<li><a href="#bezpieczenstwo" title="Bezpieczeństwo" aria-label="Bezpieczeństwo"></a></li>
+<li><a href="#ceny" title="Cennik" aria-label="Cennik"></a></li>
+<li><a href="#start" title="Bezpłatna rozmowa" aria-label="Bezpłatna rozmowa"></a></li></ol>
 <main>
 
 <section class="step" id="start-oferty">
@@ -258,7 +271,7 @@ html.motion .step.seen>*:nth-child(2){transition-delay:.08s}html.motion .step.se
 <footer><span>{{FIRMA_NAZWA_CEIDG}} · NIP {{NIP}}</span>
 <nav aria-label="Więcej informacji"><a href="cennik/#offer">Kalkulator ceny</a><a href="przeplyw/">Kto o czym decyduje</a><a href="mapa/">Mapa pracy</a><a href="prezentacja/">Prezentacja</a><a href="v2/">Wariant Azure AI Foundry</a><a href="../prywatnosc/">Informacja o przetwarzaniu danych</a></nav></footer>
 <script>
-const steps=[...document.querySelectorAll('.step')],links=[...document.querySelectorAll('.menu a')];
+const steps=[...document.querySelectorAll('.step')],links=[...document.querySelectorAll('.menu a,.dots a')];
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{threshold:.15});
 const current=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id='#'+e.target.id;links.forEach(a=>a.getAttribute('href')===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -50% 0px'});
 steps.forEach(s=>{seen.observe(s);current.observe(s)});
