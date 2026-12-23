@@ -21,9 +21,7 @@
    url (wtedy wersja i sha256 są wymagane); "widoczna": false ukrywa odnośnik w
    menu i w sitemap i ustawia noindex.
 6. Zapisuje index.html, prywatnosc/, aplikacja/, assets/, filmy/, sitemap.xml,
-   robots.txt i .nojekyll w podanym katalogu. Film 10 „Rynek spraw” w filmy/index.html
-   zostaje tylko przy SHOW_RYNEK_OPIS=true; inaczej wycinane są trzy fragmenty między
-   znacznikami RYNEK:START i RYNEK:END (sceny, tekst lektora, wpis w FILMS).
+   robots.txt i .nojekyll w podanym katalogu.
 
 Użycie: build-site.py _site
 """
@@ -68,9 +66,6 @@ EMPTY_OFFER = re.compile(r'<div class="offer">\s*</div>')
 HIDDEN_PHRASES = ("prototyp", "książk", "kontrakt programistyczny", "szybkie pytanie", "RATE_SHORT",
                   "rynek", "rynku", "ogłoszenie sprawy", "abonament", "prowizj")
 TODO_RE = re.compile(r"\[\[TODO: [^\]]+\]\]")
-# znaczniki w filmy/index.html otaczające wszystko, co dotyczy filmu o rynku spraw (patrz main())
-RYNEK_START = "/*RYNEK:START*/"
-RYNEK_END = "/*RYNEK:END*/"
 
 
 def enabled(name):
@@ -242,7 +237,6 @@ def main(dst):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding="utf-8")
     shutil.copytree(ROOT / "assets", out / "assets", dirs_exist_ok=True)
-    rynek_film = False
     if (ROOT / "filmy").is_dir():
         shutil.copytree(ROOT / "filmy", out / "filmy", dirs_exist_ok=True)
         # film o aplikacji jest w menu dopiero, gdy aplikacja jest widoczna (inaczej tylko po adresie #aplikacja)
@@ -250,17 +244,7 @@ def main(dst):
         text = films.read_text(encoding="utf-8")
         if text.count("/*APP_HIDDEN*/true") != 1:
             sys.exit("filmy/index.html: brak znacznika /*APP_HIDDEN*/true (dokładnie jeden).")
-        text = text.replace("/*APP_HIDDEN*/true", "false" if app["widoczna"] else "true")
-        # film o rynku spraw (sceny, tekst lektora i wpis w FILMS) jest w stronie tylko przy włączonym opisie rynku;
-        # przy ukrytym jest wycinany z pliku, a nie tylko z menu, żeby jego treść nie była w źródle strony
-        if text.count(RYNEK_START) != 3 or text.count(RYNEK_END) != 3:
-            sys.exit("filmy/index.html: oczekuję trzech par znaczników %s ... %s (sceny, lektor, film)." % (RYNEK_START, RYNEK_END))
-        rynek_film = enabled("SHOW_RYNEK_OPIS")
-        if rynek_film:
-            text = text.replace(RYNEK_START, "").replace(RYNEK_END, "")
-        else:
-            text = re.sub(re.escape(RYNEK_START) + r".*?" + re.escape(RYNEK_END), "", text, flags=re.S)
-        films.write_text(text, encoding="utf-8")
+        films.write_text(text.replace("/*APP_HIDDEN*/true", "false" if app["widoczna"] else "true"), encoding="utf-8")
 
     base = v["SITE_URL"]
     urls = [base, base + "prywatnosc/", base + "filmy/"] + ([base + "aplikacja/"] if app["widoczna"] else [])
@@ -274,7 +258,6 @@ def main(dst):
     print("Szablon: " + TEMPLATE)
     print("Aplikacja: " + ("widoczna" if app["widoczna"] else "ukryta (noindex, bez menu)") + ", instalator " + ("podany" if app["url"] else "jeszcze nie"))
     print("Ukryte: " + (", ".join(sorted(set(hide))) if hide else "nic"))
-    print("Film o rynku spraw: " + ("w menu filmów" if rynek_film else "wycięty (SHOW_RYNEK_OPIS wyłączone)"))
     todos = sorted({t for text in pages.values() for t in TODO_RE.findall(text)})
     print("Znaczniki do uzupełnienia: " + (", ".join(todos) if todos else "brak"))
 
