@@ -487,7 +487,6 @@ const S = {
    ${V(3, L("M1130 280H1300","ln ac"), "")}
    ${V(3, P(1470,280,2.4,I.report), "pop", .6)}${V(3, T(1470,515,"Twoja praktyka")+T(1470,561,"siła zespołu, Twoje koszty","sm"), "up", .8)}
  `)}),
- /*RYNEK:START*/
  /* ----- film 10: rynek spraw ----- */
  j1: f => ({cls:"panel dark side", html:`
    <div class="col" style="flex:1"><p class="eyebrow base">${esc(f.e)}</p><h1 class="base" style="font-size:88px">${f.h}</h1><p class="it" data-s="3">${esc(f.p)}</p></div>
@@ -525,7 +524,6 @@ const S = {
    ${V(5, [330,490].map(y=>P(1300,y-45,.6,I.cross)+T(1340,y+56,"bez dostępu","sm").replace('class="sm"','class="sm" style="text-anchor:start"')).join(""), "pop")}
    ${V(5, pill(900,560,"po pobraniu dokumenty znikają","g"), "up", .3)}
  `)}; }
- /*RYNEK:END*/
 };
 
 const N = {
@@ -617,7 +615,6 @@ const N = {
     "I granice samego narzędzia. Agent nie da Ci uprawnień: reprezentowanie klienta przed sądem w wielu sprawach wymaga wpisu na listę adwokatów albo radców prawnych. Nie przyprowadzi klientów. I nie jest nieomylny: każdy cytat, przepis i termin trzeba sprawdzić przed wysłaniem.",
     "Inference Polska daje agenta, który działa na Twoim komputerze. Licencja kosztuje dwieście dziewięćdziesiąt dziewięć złotych na rok. Przed zakupem instalator bezpłatnie sprawdzi, czy komputer da radę: potrzeba co najmniej trzydziestu dwóch gigabajtów pamięci, a bez karty graficznej analiza trwa dłużej. Agent przygotowuje materiał, decyzja należy do Ciebie.",
     "Jeśli chcesz zbudować własną praktykę w modelu poziomym i pracować z AI bez wysyłania akt na cudze serwery, umów bezpłatną rozmowę wstępną. Link jest w opisie. Dziękuję za uwagę."],
- /*RYNEK:START*/
  j:["Szukasz pomocy prawnej, ale nie chcesz od razu podawać nazwiska i telefonu? Pokażę rynek spraw: platformę, na której opisujesz sprawę anonimowo, a oferty składają wyłącznie zweryfikowani adwokaci i radcowie prawni. Platforma jest w przygotowaniu, więc od razu powiem, na jakim jest etapie.",
     "Zacznijmy od problemu. Nie wiesz, do kogo się zwrócić. Żeby w ogóle dostać odpowiedź, musisz się ujawnić. A cenę często poznajesz dopiero po rozmowie, więc trudno porównać kilka propozycji. Rynek spraw odwraca kolejność: najpierw sprawa i oferty, dopiero potem kontakt.",
     "Krok pierwszy: ogłoszenie. Opisujesz sprawę własnymi słowami, bez nazwisk i adresów. Zanim ogłoszenie zostanie opublikowane, skaner sprawdza tekst i zatrzymuje dane osobowe, takie jak numer PESEL. Ogłoszenie, które widzą prawnicy, nie zdradza, czyje jest.",
@@ -628,9 +625,8 @@ const N = {
     "Dla prawników. Zamiast prowizji jest stały abonament, więc platforma nie zarabia na wysokości honorarium. Wyceniasz sam: ryczałt albo stawka godzinowa, zakres i termin. Ogłoszenia filtrujesz po dziedzinie prawa i województwie.",
     "Kto pilnuje porządku? Każdy może zgłosić ogłoszenie albo ofertę, także bez konta, i dostaje numer zgłoszenia. Administrator decyduje i zawsze podaje uzasadnienie, które widzi autor treści. Nawet zmiana roli konta wymaga uzasadnienia i zostaje w dzienniku.",
     "Jak to zbudowano. Całość uruchamia jedno polecenie: baza danych, logowanie, usługi, strona i skrzynka pocztowa. Logowanie obsługuje osobny serwis tożsamości, więc platforma nie przechowuje haseł. A każda zmiana przechodzi pięćset dziewięćdziesiąt sześć testów usług i pięćdziesiąt pięć testów w przeglądarce. Stan na dwudziestego trzeciego grudnia dwa tysiące dwudziestego szóstego.",
-    "Uczciwie o tym, gdzie jesteśmy. Dziś platforma działa wyłącznie na danych testowych, prawdziwych spraw w niej nie ma. Zanim ruszy, potrzebne są: stanowisko samorządów zawodowych, ocena skutków dla ochrony danych, regulamin i przegląd prawnika. Teraz zbieram zapisy.",
-    "Jeśli jesteś prawnikiem albo szukasz pomocy prawnej i chcesz skorzystać z takiej platformy, zapisz się jednym e-mailem. Dam znać, gdy ruszy. Link jest w opisie. Dziękuję za uwagę."]
- /*RYNEK:END*/
+    "Uczciwie o tym, gdzie jesteśmy. Dziś platforma działa wyłącznie na danych testowych, prawdziwych spraw w niej nie ma. Zanim ruszy, potrzebne są: stanowisko samorządów zawodowych, ocena skutków dla ochrony danych, regulamin i przegląd prawnika. Teraz zbieram zgłoszenia osób zainteresowanych.",
+    "Jeśli jesteś prawnikiem albo szukasz pomocy prawnej i chcesz skorzystać z takiej platformy, napisz do mnie. Dam znać, gdy ruszy. Dane kontaktowe są na stronie i w opisie filmu. Dziękuję za uwagę."]
 };
 
 const FILMS = [
@@ -872,7 +868,6 @@ const FILMS = [
     {k:"none", big:"32 GB", h:"Pamięć RAM", p:"Minimum. Bez karty graficznej analiza trwa dłużej."}]},
   {t:"cta", e:"Pierwszy krok", h:"Twoja praktyka w&nbsp;modelu poziomym", a:"Rozmowa wstępna: bezpłatna"}
 ]}
-/*RYNEK:START*/
 ,{ id:"rynek", tag:"Film 10", name:"Rynek spraw", desc:"Anonimowe ogłoszenia i oferty od zweryfikowanych prawników", k:"j", frames:[
   {t:"j1", e:"Rynek spraw · platforma w przygotowaniu", h:"Ogłoszenie anonimowo, oferty od&nbsp;zweryfikowanych", p:"Opisujesz sprawę bez ujawniania, kim jesteś. Odpowiadają adwokaci i radcowie prawni, a Ty wybierasz.", pill:"anonimowo · po weryfikacji"},
   {t:"cards", e:"Problem", h:"Szukanie prawnika po omacku", foot:"Rynek spraw odwraca kolejność: najpierw sprawa i oferty, dopiero potem kontakt.", cards:[
@@ -901,13 +896,12 @@ const FILMS = [
     {k:"none", big:"1", h:"Jedno polecenie", p:"Baza, logowanie, usługi, strona i skrzynka pocztowa startują razem."},
     {k:"none", big:"596", h:"Testów usług", p:"Każda zmiana przechodzi je na serwerze CI, razem z 55 testami w przeglądarce."},
     {k:"none", big:"0", h:"Haseł u nas", p:"Logowanie obsługuje osobny serwis tożsamości. Platforma nie przechowuje haseł."}]},
-  {t:"cards", e:"Uczciwie", h:"Gdzie jesteśmy", foot:"Zapis niczego nie kosztuje i do niczego nie zobowiązuje.", cards:[
+  {t:"cards", e:"Uczciwie", h:"Gdzie jesteśmy", foot:"Wiadomość do niczego Cię nie zobowiązuje.", cards:[
     {k:"hy", tg:"Dziś", h:"Dane testowe", p:"Platforma działa na danych syntetycznych. Prawdziwych spraw jeszcze w niej nie ma."},
     {k:"hy", tg:"Przed startem", h:"Warunki", p:"Stanowisko samorządów zawodowych, ocena skutków dla ochrony danych, regulamin i przegląd prawnika."},
-    {k:"ok", tg:"Teraz", h:"Zapisy", p:"Zapisujesz się jednym e-mailem. Dam znać, gdy platforma ruszy."}]},
-  {t:"cta", e:"Zapisy", h:"Daj znać, że chcesz korzystać", a:"Zapis: jeden e-mail"}
+    {k:"ok", tg:"Teraz", h:"Kontakt", p:"Napisz, jeśli chcesz skorzystać. Dam znać, gdy platforma ruszy."}]},
+  {t:"cta", e:"Kontakt", h:"Daj znać, że chcesz korzystać", a:"Napisz: dane kontaktowe są na stronie"}
 ]}
-/*RYNEK:END*/
 ];
 FILMS.forEach(f=>{ if(N[f.k].length!==f.frames.length) console.error("lektor: zła liczba tekstów", f.id); f.frames.forEach((fr,i)=>fr.n=N[f.k][i]); });
 
