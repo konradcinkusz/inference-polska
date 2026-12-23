@@ -132,7 +132,7 @@ Jeżeli klient potrzebuje niższego progu cenowego, można zaproponować osobną
 
 ## 5. Budżet modeli i rozliczenia
 
-Abonament netto miesięcznie: Maintenance 5 900 zł (1 zadanie utrzymaniowe naraz), Engineering 9 900 zł (1 zadanie rozwojowe lub utrzymaniowe naraz), Dedicated 14 900 zł (2 zadania naraz, priorytetowy dostęp inżyniera), Enterprise indywidualnie (inżynier na wyłączność, wiele zadań naraz).
+Abonament netto miesięcznie: Maintenance 5 900 zł (1 zadanie o niższej złożoności naraz), Engineering 9 900 zł (1 zadanie o dowolnej złożoności naraz), Dedicated 14 900 zł (2 zadania o dowolnej złożoności naraz, priorytetowy dostęp inżyniera), Enterprise indywidualnie (inżynier na wyłączność, wiele zadań naraz). Rodzaj zadania to stopień złożoności, a nie podział na utrzymanie i rozwój: trudny błąd bywa bardziej złożony niż nowa funkcja.
 
 Maintenance i Engineering uwzględniają w cenie szacowane 500 USD zużycia Anthropic API miesięcznie. To nie gwarantowana pula ani automatyczna dopłata. W innych pakietach API osobno. Limit ustalamy w umowie; po jego osiągnięciu nowe wywołania czekają na zgodę na dalsze koszty.
 
