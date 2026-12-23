@@ -486,7 +486,46 @@ const S = {
    ${V(2, P(940,280,2,I.chip)+T(940,515,"Agent lokalny")+T(940,561,"research, projekty, przegląd akt","sm"), "up", .2)}
    ${V(3, L("M1130 280H1300","ln ac"), "")}
    ${V(3, P(1470,280,2.4,I.report), "pop", .6)}${V(3, T(1470,515,"Twoja praktyka")+T(1470,561,"siła zespołu, Twoje koszty","sm"), "up", .8)}
- `)})
+ `)}),
+ /*RYNEK:START*/
+ /* ----- film 10: rynek spraw ----- */
+ j1: f => ({cls:"panel dark side", html:`
+   <div class="col" style="flex:1"><p class="eyebrow base">${esc(f.e)}</p><h1 class="base" style="font-size:88px">${f.h}</h1><p class="it" data-s="3">${esc(f.p)}</p></div>
+   <svg class="sq" viewBox="0 0 640 640">
+     <rect x="40" y="90" width="560" height="460" rx="40" class="zone"/>
+     ${V(1, P(190,320,1.5,I.doc)+T(190,450,"ogłoszenie","sm"), "up")}
+     ${V(2, L("M265 295L375 215","ln ac")+L("M280 320H375","ln ac")+L("M265 345L375 425","ln ac"), "")}
+     ${V(2, P(450,210,.8,I.offer)+P(450,320,.8,I.offer)+P(450,430,.8,I.offer), "pop", .3)}
+     ${V(3, pill(320,600,f.pill,"g"), "up", .2)}
+   </svg>`}),
+ j2: f => ({cls:"", html: head(f)+dg(`
+   ${V(1, P(150,290,1.5,I.person)+T(150,430,"Ty")+T(150,476,"opisujesz sprawę","sm"), "up")}
+   ${V(1, L("M250 290H360","ln ac"), "", .3)}
+   ${V(1, P(470,290,1.4,I.doc)+T(470,430,"Opis sprawy")+T(470,476,"bez nazwisk","sm"), "up", .2)}
+   ${V(2, L("M560 290H690","ln ac")+P(800,290,1.4,I.scan)+T(800,430,"Skaner")+T(800,476,"zatrzymuje dane osobowe","sm"), "up")}
+   ${V(3, pill(800,100,"PESEL i adres: stop","w"), "up")}
+   ${V(3, P(800,172,.7,I.cross), "pop", .3)}
+   ${V(4, L("M915 290H1010","ln ac"), "")}
+   ${V(4, `<rect x="1030" y="40" width="630" height="560" rx="36" class="zone"/>`+T(1070,92,"Rynek spraw","zl")+[1130,1345,1560].map(x=>P(x,290,.95,I.doc)+P(x+38,240,.5,I.lock)).join("")+pill(1345,470,"nie zdradza, czyje jest","g"), "up")}
+ `)}),
+ j3: f => ({cls:"", html: head(f)+dg(`
+   ${V(1, P(140,200,1.3,I.person)+T(140,320,"Adwokat lub","sm")+T(140,358,"radca prawny","sm"), "up")}
+   ${V(2, L("M240 200H360","ln ac")+`<rect x="370" y="100" width="380" height="200" rx="28" class="fw"/>`+T(560,180,"Wpis w rejestrze")+T(560,228,"sprawdza administrator","sm")+P(705,135,.5,I.check), "up")}
+   ${V(3, L("M760 200H870","ln ac")+`<rect x="880" y="100" width="400" height="200" rx="28" class="fw"/>`+T(1080,180,"Abonament")+T(1080,228,"stała opłata, bez prowizji","sm")+P(1235,135,.5,I.check), "up")}
+   ${V(4, L("M1290 200H1370","ln ac")+P(1500,200,1.4,I.offer)+T(1500,330,"Składa oferty"), "up")}
+   ${V(5, P(140,470,1.1,I.person)+P(184,430,.6,I.cross)+L("M240 470H440","dash")+pill(820,470,"bez weryfikacji lub abonamentu: odmowa","w"), "up")}
+ `)}),
+ j6: f => { const al = (x,y,t) => T(x,y,t).replace('class="lb"','class="lb" style="text-anchor:start"');
+   return {cls:"", html: head(f)+dg(`
+   ${V(1, `<rect x="20" y="40" width="560" height="560" rx="36" class="zone"/>`+T(60,92,"Klient","zl")+P(300,290,1.7,I.folder)+P(390,230,.8,I.lock)+T(300,440,"Dokumenty sprawy")+T(300,486,"zaszyfrowane","sm"), "up")}
+   ${V(2, [170,330,490].map((y,i)=>P(1250,y,1,I.person)+al(1340,y+10,"Prawnik "+"ABC"[i])).join(""), "up")}
+   ${V(3, L("M600 290C780 290 900 170 1180 170","ln ac"), "")}
+   ${V(3, P(1300,125,.6,I.check), "pop", .4)}${V(3, pill(900,100,"potwierdza brak konfliktu","g"), "up", .3)}
+   ${V(4, pill(900,420,"jednorazowy, zaszyfrowany link","g"), "up")}
+   ${V(5, [330,490].map(y=>P(1300,y-45,.6,I.cross)+T(1340,y+56,"bez dostępu","sm").replace('class="sm"','class="sm" style="text-anchor:start"')).join(""), "pop")}
+   ${V(5, pill(900,560,"po pobraniu dokumenty znikają","g"), "up", .3)}
+ `)}; }
+ /*RYNEK:END*/
 };
 
 const N = {
@@ -577,7 +616,21 @@ const N = {
     "Uczciwie: płaski rynek ma swoje reguły. Narzędzie ma każdy, także Twój były szef, więc przewagą jest to, jak z nim pracujesz. Ceny będą spadać i część zysku trafi do klientów. A hierarchia nie znika, tylko się zmienia: liczy się marka osobista, nie struktura firmy. To moja ocena, nie pewność.",
     "I granice samego narzędzia. Agent nie da Ci uprawnień: reprezentowanie klienta przed sądem w wielu sprawach wymaga wpisu na listę adwokatów albo radców prawnych. Nie przyprowadzi klientów. I nie jest nieomylny: każdy cytat, przepis i termin trzeba sprawdzić przed wysłaniem.",
     "Inference Polska daje agenta, który działa na Twoim komputerze. Licencja kosztuje dwieście dziewięćdziesiąt dziewięć złotych na rok. Przed zakupem instalator bezpłatnie sprawdzi, czy komputer da radę: potrzeba co najmniej trzydziestu dwóch gigabajtów pamięci, a bez karty graficznej analiza trwa dłużej. Agent przygotowuje materiał, decyzja należy do Ciebie.",
-    "Jeśli chcesz zbudować własną praktykę w modelu poziomym i pracować z AI bez wysyłania akt na cudze serwery, umów bezpłatną rozmowę wstępną. Link jest w opisie. Dziękuję za uwagę."]
+    "Jeśli chcesz zbudować własną praktykę w modelu poziomym i pracować z AI bez wysyłania akt na cudze serwery, umów bezpłatną rozmowę wstępną. Link jest w opisie. Dziękuję za uwagę."],
+ /*RYNEK:START*/
+ j:["Szukasz pomocy prawnej, ale nie chcesz od razu podawać nazwiska i telefonu? Pokażę rynek spraw: platformę, na której opisujesz sprawę anonimowo, a oferty składają wyłącznie zweryfikowani adwokaci i radcowie prawni. Platforma jest w przygotowaniu, więc od razu powiem, na jakim jest etapie.",
+    "Zacznijmy od problemu. Nie wiesz, do kogo się zwrócić. Żeby w ogóle dostać odpowiedź, musisz się ujawnić. A cenę często poznajesz dopiero po rozmowie, więc trudno porównać kilka propozycji. Rynek spraw odwraca kolejność: najpierw sprawa i oferty, dopiero potem kontakt.",
+    "Krok pierwszy: ogłoszenie. Opisujesz sprawę własnymi słowami, bez nazwisk i adresów. Zanim ogłoszenie zostanie opublikowane, skaner sprawdza tekst i zatrzymuje dane osobowe, takie jak numer PESEL. Ogłoszenie, które widzą prawnicy, nie zdradza, czyje jest.",
+    "Krok drugi: ofertę może złożyć tylko zweryfikowany prawnik. Najpierw wniosek o weryfikację: zawód, izba i numer wpisu, które sprawdza administrator. Potem abonament, czyli stała opłata bez prowizji od spraw. Bez któregoś z tych dwóch kroków platforma odmawia, i to po stronie serwera, a nie tylko w przeglądarce.",
+    "Krok trzeci: porównujesz oferty. Każda ma zakres, cenę i termin: ryczałt albo stawkę za godzinę. Pokazane tu przykłady są syntetyczne. Dane kontaktowe przekazujesz dopiero osobie, którą wybierzesz.",
+    "Cała droga to cztery kroki. Anonimowe ogłoszenie po sprawdzeniu przez skaner. Oferty od zweryfikowanych prawników. Twój wybór. I sprawa, w której dokumenty trafiają tylko do wybranej osoby.",
+    "Krok czwarty: dokumenty. Po Twoim wyborze prawnik potwierdza, że nie ma konfliktu interesów. Dopiero wtedy przekazujesz dokumenty jednym zaszyfrowanym i wygasającym linkiem, który działa raz. Pozostali prawnicy nie mają do nich dostępu, a po pobraniu dokumenty znikają z platformy.",
+    "Dla prawników. Zamiast prowizji jest stały abonament, więc platforma nie zarabia na wysokości honorarium. Wyceniasz sam: ryczałt albo stawka godzinowa, zakres i termin. Ogłoszenia filtrujesz po dziedzinie prawa i województwie.",
+    "Kto pilnuje porządku? Każdy może zgłosić ogłoszenie albo ofertę, także bez konta, i dostaje numer zgłoszenia. Administrator decyduje i zawsze podaje uzasadnienie, które widzi autor treści. Nawet zmiana roli konta wymaga uzasadnienia i zostaje w dzienniku.",
+    "Jak to zbudowano. Całość uruchamia jedno polecenie: baza danych, logowanie, usługi, strona i skrzynka pocztowa. Logowanie obsługuje osobny serwis tożsamości, więc platforma nie przechowuje haseł. A każda zmiana przechodzi pięćset dziewięćdziesiąt sześć testów usług i pięćdziesiąt pięć testów w przeglądarce. Stan na dwudziestego trzeciego grudnia dwa tysiące dwudziestego szóstego.",
+    "Uczciwie o tym, gdzie jesteśmy. Dziś platforma działa wyłącznie na danych testowych, prawdziwych spraw w niej nie ma. Zanim ruszy, potrzebne są: stanowisko samorządów zawodowych, ocena skutków dla ochrony danych, regulamin i przegląd prawnika. Teraz zbieram zapisy.",
+    "Jeśli jesteś prawnikiem albo szukasz pomocy prawnej i chcesz skorzystać z takiej platformy, zapisz się jednym e-mailem. Dam znać, gdy ruszy. Link jest w opisie. Dziękuję za uwagę."]
+ /*RYNEK:END*/
 };
 
 const FILMS = [
@@ -819,6 +872,42 @@ const FILMS = [
     {k:"none", big:"32 GB", h:"Pamięć RAM", p:"Minimum. Bez karty graficznej analiza trwa dłużej."}]},
   {t:"cta", e:"Pierwszy krok", h:"Twoja praktyka w&nbsp;modelu poziomym", a:"Rozmowa wstępna: bezpłatna"}
 ]}
+/*RYNEK:START*/
+,{ id:"rynek", tag:"Film 10", name:"Rynek spraw", desc:"Anonimowe ogłoszenia i oferty od zweryfikowanych prawników", k:"j", frames:[
+  {t:"j1", e:"Rynek spraw · platforma w przygotowaniu", h:"Ogłoszenie anonimowo, oferty od&nbsp;zweryfikowanych", p:"Opisujesz sprawę bez ujawniania, kim jesteś. Odpowiadają adwokaci i radcowie prawni, a Ty wybierasz.", pill:"anonimowo · po weryfikacji"},
+  {t:"cards", e:"Problem", h:"Szukanie prawnika po omacku", foot:"Rynek spraw odwraca kolejność: najpierw sprawa i oferty, dopiero potem kontakt.", cards:[
+    {k:"none", h:"Nie wiesz, do kogo", p:"Pytasz znajomych albo przeglądasz strony kancelarii, nie wiedząc, kto zajmuje się Twoją sprawą."},
+    {k:"none", h:"Musisz się ujawnić", p:"Żeby dostać odpowiedź, podajesz nazwisko i telefon, zanim wiesz, czy ktoś Ci pomoże."},
+    {k:"none", h:"Cena po rozmowie", p:"Koszt często poznajesz dopiero po spotkaniu, więc trudno porównać kilka propozycji."}]},
+  {t:"j2", e:"Krok 1", h:"Ogłoszenie bez danych osobowych"},
+  {t:"j3", e:"Krok 2", h:"Ofertę składa tylko zweryfikowany prawnik"},
+  {t:"cards", e:"Krok 3", h:"Porównujesz oferty", foot:"Przykładowe oferty, dane syntetyczne. Dane kontaktowe przekazujesz dopiero wybranej osobie.", cards:[
+    {k:"hy", tg:"Przykład", big:"450 zł", h:"Ryczałt, 5 dni", p:"Analiza dokumentów reklamacji i pismo do sprzedawcy."},
+    {k:"hy", tg:"Przykład", big:"220 zł/h", h:"Godzinowo, 10 dni", p:"Reprezentacja w sporze z przeglądem umowy sprzedaży."},
+    {k:"hy", tg:"Przykład", big:"600 zł", h:"Ryczałt, 3 dni", p:"Pismo przedsądowe i krótka opinia w jednym pakiecie."}]},
+  {t:"line4", e:"Cała droga", h:"Od ogłoszenia do sprawy", nodes:[
+    {icon:I.doc,t:"Ogłoszenie",d:"anonimowe, po skanie"},{icon:I.offer,t:"Oferty",d:"od zweryfikowanych"},
+    {icon:I.person,t:"Wybór",d:"decyduje klient"},{icon:I.folder,t:"Sprawa",d:"dokumenty dla wybranego"}]},
+  {t:"j6", e:"Krok 4", h:"Dokumenty tylko dla wybranego"},
+  {t:"cards", e:"Dla prawników", h:"Abonament zamiast prowizji", foot:"Platforma nie zarabia na wysokości honorarium.", cards:[
+    {k:"none", h:"Stała opłata", p:"Płacisz abonament. Nie oddajesz części honorarium od każdego zlecenia."},
+    {k:"none", h:"Oferta na Twoich zasadach", p:"Sam wyceniasz: ryczałt albo stawka godzinowa, zakres i termin."},
+    {k:"none", h:"Sprawy dla Ciebie", p:"Ogłoszenia filtrujesz po dziedzinie prawa i województwie."}]},
+  {t:"cards", e:"Zaufanie", h:"Kto pilnuje porządku", cards:[
+    {k:"none", h:"Zgłoś treść", p:"Każdy może zgłosić ogłoszenie albo ofertę, także bez konta. Zgłoszenie dostaje numer."},
+    {k:"none", h:"Decyzja z uzasadnieniem", p:"Administrator zawsze podaje powód. Autor treści widzi, dlaczego została ograniczona."},
+    {k:"none", h:"Ślad zmian", p:"Zmiana roli konta wymaga uzasadnienia i zostaje w dzienniku."}]},
+  {t:"cards", e:"Pod maską", h:"Sprawdzane od pierwszej zmiany", foot:"Stan na 23 grudnia 2026. Platforma działa na danych syntetycznych.", cards:[
+    {k:"none", big:"1", h:"Jedno polecenie", p:"Baza, logowanie, usługi, strona i skrzynka pocztowa startują razem."},
+    {k:"none", big:"596", h:"Testów usług", p:"Każda zmiana przechodzi je na serwerze CI, razem z 55 testami w przeglądarce."},
+    {k:"none", big:"0", h:"Haseł u nas", p:"Logowanie obsługuje osobny serwis tożsamości. Platforma nie przechowuje haseł."}]},
+  {t:"cards", e:"Uczciwie", h:"Gdzie jesteśmy", foot:"Zapis niczego nie kosztuje i do niczego nie zobowiązuje.", cards:[
+    {k:"hy", tg:"Dziś", h:"Dane testowe", p:"Platforma działa na danych syntetycznych. Prawdziwych spraw jeszcze w niej nie ma."},
+    {k:"hy", tg:"Przed startem", h:"Warunki", p:"Stanowisko samorządów zawodowych, ocena skutków dla ochrony danych, regulamin i przegląd prawnika."},
+    {k:"ok", tg:"Teraz", h:"Zapisy", p:"Zapisujesz się jednym e-mailem. Dam znać, gdy platforma ruszy."}]},
+  {t:"cta", e:"Zapisy", h:"Daj znać, że chcesz korzystać", a:"Zapis: jeden e-mail"}
+]}
+/*RYNEK:END*/
 ];
 FILMS.forEach(f=>{ if(N[f.k].length!==f.frames.length) console.error("lektor: zła liczba tekstów", f.id); f.frames.forEach((fr,i)=>fr.n=N[f.k][i]); });
 
@@ -890,7 +979,7 @@ function start(i){
 function toMenu(){ film=null; menu.classList.remove("hide"); bar.style.width=0; try{history.replaceState(null,"","#");}catch(e){} }
 
 /* film z hidden:true nie ma przycisku ani skrótu; działa tylko po adresie #id (strona aplikacja/ osadza go w ramce). build-site.py ustawia hidden na false, gdy aplikacja jest widoczna */
-document.getElementById("films").innerHTML = FILMS.map((f,i)=>f.hidden?"":`<button data-i="${i}"><span>${f.tag} · klawisz ${i+1}</span><b>${f.name}</b><i>${f.desc}</i></button>`).join("");
+document.getElementById("films").innerHTML = FILMS.map((f,i)=>f.hidden?"":`<button data-i="${i}"><span>${f.tag} · klawisz ${(i+1)%10}</span><b>${f.name}</b><i>${f.desc}</i></button>`).join("");
 menu.addEventListener("click", e=>{ const b=e.target.closest("button"); if(b){ e.stopPropagation(); start(+b.dataset.i); } });
 document.getElementById("stage").addEventListener("click", next);
 let wheelAt = 0;
@@ -905,7 +994,7 @@ addEventListener("wheel", e=>{
 addEventListener("contextmenu", e=>{ if(film){ e.preventDefault(); prev(); } });
 addEventListener("keydown", e=>{
   const k = e.key;
-  if(!film){ if(k>="1"&&k<="9"&&FILMS[+k-1]&&!FILMS[+k-1].hidden) start(+k-1); return; }
+  if(!film){ const n = k==="0" ? 9 : (k>="1"&&k<="9" ? +k-1 : -1); if(n>=0&&FILMS[n]&&!FILMS[n].hidden) start(n); return; }
   if(k===" "||k==="ArrowRight"||k==="Enter"||k==="PageDown"){ e.preventDefault(); next(); }
   else if(k==="ArrowLeft"||k==="Backspace"||k==="PageUp"){ e.preventDefault(); prev(); }
   else if(k==="Escape") toMenu();
