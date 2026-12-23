@@ -89,29 +89,38 @@ html.motion section svg>use:not([href="#link"]):not([transform]):hover{transform
 </defs></svg>
 <main>
 <article id="start" class="dark"><header>Rozwój aplikacji .NET</header>
-<section class="split"><div><h1>Managed AI<br>Software<br><em>Engineering</em></h1><p>Pełny cykl rozwoju oprogramowania<br>pod nadzorem inżyniera.</p></div>
+<section class="split"><div><h1>Managed AI<br>Software<br><em>Engineering</em></h1><p>Zespół agentów AI<br>pod okiem inżyniera.</p></div>
 <svg viewBox="0 0 450 420" aria-hidden="true"><circle cx="224" cy="210" r="183" fill="#205746"/><g class="wire" stroke="#bceacb"><path d="M79 112v131q0 26 26 26h243q24 0 24 24v45M323 85h34q15 0 15 15v126M78 320v30q0 15 15 15h160"/><circle cx="253" cy="365" r="5"/><circle cx="323" cy="85" r="5"/></g><use href="#screen" x="92" y="73" width="274" height="274"/><use href="#ticket" x="9" y="8" width="129" height="129" transform="rotate(-10 74 73)"/><use href="#talk" x="294" y="252" width="146" height="146"/></svg></section></article>
 
-<article id="cykl" class="wide"><header>Pełny cykl</header><section><h2>Ty dajesz analizę. <em>Resztę prowadzi agent.</em></h2>
-<svg class="figure" viewBox="0 0 1000 310" role="img" aria-label="Klient dostarcza analizę biznesową. Agent tworzy zadanie, dyskutuje z analitykiem, pisze kod i testy, wydaje i monitoruje. Cały cykl odbywa się w ramie nadzoru inżyniera, z człowiekiem w pętli.">
-<rect x="6" y="0" width="156" height="200" rx="18" fill="#bceacb"/>
-<rect class="frame-glow" x="176" y="0" width="818" height="306" rx="20" fill="#eef3ee" stroke="#103d31" stroke-width="2"/>
-<path d="M176 246h818v40q0 20-20 20H196q-20 0-20-20Z" fill="#103d31"/>
-<use href="#book" x="34" y="14" width="100" height="100"/><use href="#ticket" x="196" y="14" width="100" height="100"/><use href="#talk" x="361" y="14" width="100" height="100"/><use href="#screen" x="526" y="14" width="100" height="100"/><use href="#box" x="691" y="14" width="100" height="100"/><use href="#pulse" x="856" y="14" width="100" height="100"/>
-<use href="#link" x="142" y="56" width="40" height="18"/><use href="#link" x="309" y="56" width="40" height="18"/><use href="#link" x="474" y="56" width="40" height="18"/><use href="#link" x="639" y="56" width="40" height="18"/><use href="#link" x="804" y="56" width="40" height="18"/>
-<text x="84" y="150">Analiza</text><text x="84" y="176" class="minor">biznesowa</text>
-<text x="246" y="150">Zadanie</text><text x="411" y="150">Dyskusja</text><text x="411" y="176" class="minor">z analitykiem</text><text x="576" y="150">Kod i testy</text><text x="741" y="150">Wydanie</text><text x="906" y="150">Monitoring</text>
-<path class="return" d="M200 196v12h760v-12"/><text x="580" y="234">Agent AI prowadzi cały cykl</text>
-<text x="84" y="236">Ty</text>
-<text x="585" y="284" style="fill:#fffdf6">Inżynier: nadzór i human in the loop przez cały cykl</text></svg>
+<article id="cykl" class="wide"><header>Jak pracujemy</header><section><h2>Inżynier i agent pracują razem. <em>Ty dostajesz wynik.</em></h2>
+<svg class="figure" viewBox="0 0 1000 310" role="img" aria-label="Piramida pracy: na szczycie inżynier, człowiek. Pod nim agent AI, który prowadzi wiele sesji na ciężkim modelu. U podstawy sub-sesje z zadaniami atomowymi na lekkich modelach. Zasady wdrożeń i kryteria jakości ustalamy na starcie umowy, a potem zlecasz zadania i dostajesz wynik.">
+<polygon points="500,5 590,95 410,95" fill="#103d31"/>
+<text x="500" y="70" style="fill:#fffdf6;font-size:20px">Inżynier</text>
+<text x="500" y="89" style="fill:#fffdf6;font-size:13px;font-weight:400">człowiek</text>
+<text x="500" y="113" style="font-size:15px;font-weight:400">↕ zadania, pytania, akceptacja</text>
+<polygon points="385,120 615,120 695,200 305,200" fill="#21694d"/>
+<text x="500" y="152" style="fill:#fffdf6;font-size:23px">Agent AI</text>
+<text x="500" y="174" style="fill:#fffdf6;font-size:16px;font-weight:400">wiele sesji · ciężki model</text>
+<g style="fill:none;stroke:#fffdf6;stroke-width:2"><rect x="436" y="181" width="24" height="12" rx="3"/><rect x="468" y="181" width="24" height="12" rx="3"/><rect x="500" y="181" width="24" height="12" rx="3"/><rect x="532" y="181" width="24" height="12" rx="3"/></g>
+<text x="500" y="218" style="font-size:15px;font-weight:400">↕ zadania atomowe i wyniki</text>
+<polygon points="280,225 720,225 800,305 200,305" fill="#bceacb" stroke="#103d31" stroke-width="2"/>
+<text x="500" y="253" style="font-size:20px">Sub-sesje</text>
+<text x="500" y="274" style="font-size:16px;font-weight:400">zadania atomowe · lekkie modele</text>
+<g fill="#ec6538"><circle cx="300" cy="291" r="5"/><circle cx="325" cy="291" r="5"/><circle cx="350" cy="291" r="5"/><circle cx="375" cy="291" r="5"/><circle cx="400" cy="291" r="5"/><circle cx="425" cy="291" r="5"/><circle cx="450" cy="291" r="5"/><circle cx="475" cy="291" r="5"/><circle cx="500" cy="291" r="5"/><circle cx="525" cy="291" r="5"/><circle cx="550" cy="291" r="5"/><circle cx="575" cy="291" r="5"/><circle cx="600" cy="291" r="5"/><circle cx="625" cy="291" r="5"/><circle cx="650" cy="291" r="5"/><circle cx="675" cy="291" r="5"/><circle cx="700" cy="291" r="5"/></g>
+<use href="#book" x="45" y="20" width="100" height="100"/>
+<text x="95" y="160">Na starcie umowy</text><text x="95" y="190" class="minor">CI/CD i kryteria jakości</text>
+<use href="#person" x="600" y="22" width="62" height="62"/><use href="#screen" x="705" y="128" width="62" height="62"/><use href="#pulse" x="812" y="236" width="62" height="62"/>
+<use href="#ticket" x="855" y="20" width="100" height="100"/>
+<text x="905" y="160">Każde zadanie</text><text x="905" y="190" class="minor">zlecasz → wynik</text>
+</svg>
 </section><footer></footer></article>
 
 <article id="bramki" class="mint wide"><header>Pętla wymagań</header><section><h2>Agent dyskutuje <em>z Twoim analitykiem</em></h2>
 <svg class="figure" viewBox="0 0 1000 320" role="img" aria-label="Agent tworzy zadanie, pyta analityka w Teams lub w zgłoszeniu i aktualizuje swoje instrukcje na podstawie odpowiedzi."><use href="#ticket" x="58" y="12" width="140" height="140"/><use href="#talk" x="430" y="12" width="140" height="140"/><use href="#person" x="802" y="12" width="140" height="140"/><use href="#link" x="260" y="72" width="110" height="22"/><use href="#link" x="636" y="72" width="110" height="22"/><text x="128" y="194">Zadanie agenta</text><text x="500" y="194">Pytanie w Teams</text><text x="872" y="194">Twój analityk</text><path class="return" d="M872 217v25q0 28-28 28H156q-28 0-28-28v-25m-8 9 8-9 8 9"/><rect x="250" y="250" width="500" height="40" fill="#bceacb"/><text x="500" y="278">Odpowiedź aktualizuje instrukcje agenta</text></svg>
 </section><footer></footer></article>
 
-<article id="inzynier" class="wide"><header>Inżynier nadzorujący</header><section><h2>Agent pracuje <em>na płaszczyźnie inżyniera</em></h2>
-<svg class="figure" viewBox="0 0 1000 300" role="img" aria-label="Inżynier jest płaszczyzną, na której pracuje agent. CopilotScope to brama jakości wykrywająca pętle, halucynacje i błędy.">
+<article id="inzynier" class="wide"><header>Inżynier nadzorujący</header><section><h2>Agent pracuje <em>pod okiem inżyniera</em></h2>
+<svg class="figure" viewBox="0 0 1000 300" role="img" aria-label="Agent pracuje pod okiem inżyniera. CopilotScope to brama jakości wykrywająca pętle, halucynacje i błędy.">
 <g class="art"><path class="solid" d="M70 222h860l-46 72H116Z"/></g>
 <text x="500" y="266" style="fill:#fffdf6">Inżynier · wykonanie, nadzór, odpowiedzialność</text>
 <use href="#screen" x="420" y="30" width="170" height="170"/>
@@ -124,7 +133,7 @@ html.motion section svg>use:not([href="#link"]):not([transform]):hover{transform
 </section><footer></footer></article>
 
 <article id="testy" class="dark"><header>Bramka jakości</header>
-<section class="split"><div><h2>Testy decydują,<br><em>czy zadanie jest gotowe.</em></h2><p>Od unit testów po E2E, np. Playwright.</p></div>
+<section class="split"><div><h2>Testy decydują,<br><em>czy zadanie jest gotowe.</em></h2><p>Od unit testów po E2E, np. Playwright. Kryteria jakości ustalamy w umowie.</p></div>
 <svg viewBox="0 0 460 400" role="img" aria-label="Piramida testów: unit, integracyjne i E2E"><circle cx="226" cy="210" r="185" fill="#205746"/>
 <g class="art"><path class="orange" d="M180 100h100l30 75H150Z"/><path class="green" d="M145 187h170l30 75H115Z"/><path class="white" d="M110 274h240l30 75H80Z"/>
 <circle class="green" cx="370" cy="104" r="44"/><path stroke-width="8" d="M350 104l14 14 26-30"/></g>
@@ -141,6 +150,12 @@ html.motion section svg>use:not([href="#link"]):not([transform]):hover{transform
 
 <article id="wydanie" class="dark"><header>Po wdrożeniu</header><section class="split"><div><h2>Monitorujemy<br><em>naszą zmianę.</em></h2><p>Inne błędy naprawiamy na Twoje życzenie.</p></div>
 <svg viewBox="0 0 450 390" aria-hidden="true"><circle cx="222" cy="180" r="165" fill="#205746"/><use href="#pulse" x="100" y="40" width="250" height="250"/><path class="return" d="M394 160v113q0 56-56 56H115q-56 0-56-56V160l-8 9m8-9 8 9"/><text x="225" y="370">Regresja wraca do zadania</text></svg></section><footer></footer></article>
+
+<article id="przyklad" class="wide"><header>Przykład zadania · projekt własny, kod publiczny</header><section><h2>Od analizy do scalenia <em>w 5 godzin.</em></h2>
+<svg class="figure" viewBox="0 0 1000 240" role="img" aria-label="Prawdziwe zadanie authservice, PR 66: o 10:51 analiza i 3 pytania blokujące, o 13:16 decyzja, o 14:24 kod i testy gotowe, o 15:35 przegląd bezpieczeństwa z pięcioma poprawkami, o 15:49 zmiana scalona i wydana jako v0.3.2.">
+<path class="wire" d="M100 150H900"/><text x="100" y="34" style="font-size:28px">10:51</text><use href="#book" x="60" y="50" width="80" height="80"/><circle cx="100" cy="150" r="9" fill="#ec6538"/><text x="100" y="192">Analiza</text><text x="100" y="222" class="minor">3 pytania blokujące</text><text x="300" y="34" style="font-size:28px">13:16</text><use href="#person" x="260" y="50" width="80" height="80"/><circle cx="300" cy="150" r="9" fill="#ec6538"/><text x="300" y="192">Decyzja</text><text x="300" y="222" class="minor">wdrażamy</text><text x="500" y="34" style="font-size:28px">14:24</text><use href="#screen" x="460" y="50" width="80" height="80"/><circle cx="500" cy="150" r="9" fill="#ec6538"/><text x="500" y="192">Kod i testy</text><text x="500" y="222" class="minor">gotowe</text><text x="700" y="34" style="font-size:28px">15:35</text><use href="#pr" x="660" y="50" width="80" height="80"/><circle cx="700" cy="150" r="9" fill="#ec6538"/><text x="700" y="192">Przegląd bezp.</text><text x="700" y="222" class="minor">5 poprawek</text><text x="900" y="34" style="font-size:28px">15:49</text><use href="#box" x="860" y="50" width="80" height="80"/><circle cx="900" cy="150" r="9" fill="#ec6538"/><text x="900" y="192">Scalone</text><text x="900" y="222" class="minor">wydane: v0.3.2</text></svg>
+<p class="caption">authservice, PR #66: logowanie OAuth 2.1 dla konektorów AI · 201 testów zaliczonych · 8 z 8 kontroli CI · <a href="https://github.com/konradcinkusz/authservice/pull/66">github.com/konradcinkusz/authservice/pull/66</a></p>
+</section><footer></footer></article>
 
 <article id="odpowiedzialnosc" class="peach"><header>Konrad Cinkusz · Inżynier nadzorujący</header>
 <section class="split"><div><h2>Za pracę agenta<br><em>odpowiadam ja.</em></h2><p>Biorę pełną odpowiedzialność za zmiany dostarczone przez agenta.</p></div>
@@ -184,9 +199,10 @@ html.motion section svg>use:not([href="#link"]):not([transform]):hover{transform
 const slides=[...document.querySelectorAll('article')],prev=document.querySelector('#prev'),next=document.querySelector('#next'),bar=document.querySelector('progress');
 // Reuse the artwork in a vertical reading order on portrait screens.
 const portrait={
- cykl:['Ty: analiza biznesowa','Agent: zadanie','Agent: dyskusja z analitykiem','Agent: kod i testy','Agent: wydanie','Agent: monitoring, inżynier nadzoruje cały cykl'],
+ cykl:['Na starcie umowy: CI/CD i kryteria jakości','Inżynier (człowiek): zadania, pytania, akceptacja','Agent AI: wiele sesji na ciężkim modelu','Sub-sesje: zadania atomowe na lekkich modelach','Każde zadanie: zlecasz i dostajesz wynik'],
+ przyklad:['10:51 analiza i 3 pytania blokujące','13:16 decyzja: wdrażamy','14:24 kod i testy gotowe','15:35 przegląd bezpieczeństwa: 5 poprawek','15:49 scalone, wydane jako v0.3.2'],
  bramki:['Zadanie agenta','Pytanie w Teams','Odpowiedź aktualizuje instrukcje agenta'],
- inzynier:['Agent na płaszczyźnie inżyniera','Brama jakości: CopilotScope'],
+ inzynier:['Agent pracuje pod okiem inżyniera','Brama jakości: CopilotScope'],
  'workflow-2':['Pull request: przegląd inżyniera','Poprawki agenta','Testy i ponowny przegląd','Akceptacja'],
  'bramki-wydania':['Testy zielone','Wydanie testowe: decyzja inżyniera','Produkcja: według zasad z umowy'],
  dostep:['Ubuntu, Hermes, pakiety projektu (np. .NET 10)','VPN i MCP do Twoich systemów','Uzgodnione dane do Anthropic API'],
